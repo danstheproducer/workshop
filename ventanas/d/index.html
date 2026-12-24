@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una ventana para ti</title><meta name="description" content="Tócala para abrirla.">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Una ventana para ti"><meta property="og:description" content="Tócala para abrirla."><meta property="og:type" content="website"><meta property="og:image" content="https://danstheproducer.github.io/workshop/ventanas/ventana.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icono.png"><link rel="apple-touch-icon" href="../icono.png">
+<style>html,body{height:100%;margin:0}body{background:#08070d url(../ventana.jpg) center/cover;color:#fff;font:600 20px/1.4 Georgia,serif;display:grid;place-items:end center}p{margin:0 24px calc(48px + env(safe-area-inset-bottom,0px));max-width:22em;text-align:center;text-shadow:0 1px 12px #000,0 0 3px #000}</style></head>
+<body><p id="t" role="status">Abriendo la ventana…</p><noscript><p>Esta página necesita JavaScript.</p></noscript>
+<script>(async()=>{const t=document.getElementById('t'),n='ventana-d';let k=location.hash.slice(1);try{k=k||localStorage.getItem(n)||''}catch(e){}
+if(!k){t.textContent='Esta ventana se abre con la liga completa. Pídesela a quien te la mandó.';return}
+let b;try{const r=await fetch('p.bin',{cache:'no-cache'});if(!r.ok)throw 0;b=await r.arrayBuffer()}catch(e){t.textContent='No se pudo cargar. Revisa tu conexión y vuelve a abrir la liga.';return}
+let h;try{const y=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)),'AES-GCM',false,['decrypt']);h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},y,b.slice(12)))}catch(e){t.textContent='La liga está incompleta. Cópiala otra vez, entera.';return}
+try{localStorage.setItem(n,k)}catch(e){}document.open();document.write(h);document.close()})()</script></body></html>
