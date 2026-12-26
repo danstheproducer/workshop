@@ -30,15 +30,15 @@ function gateVao(kind){RES.gv||(RES.gv={});if(RES.gv[kind])return RES.gv[kind];c
 // colour alpha 0 marks "look into the next year here"
 function drawOpening(f,VP,k=0,gain=1){const S=f.S;if(!S)return;const g=gateVao(S.st.gate),n=f.nextLook||LOOK[STAGES[(S.i+1)%STAGES.length].y].fill;gl.disable(gl.BLEND);FILLP().use().set({uVP:VP,uAt:[S.exit[0],0,S.exit[1]],uA:V.mul(n[0],gain),uB:V.mul(n[1],gain),uK:k});gl.bindVertexArray(g.a);gl.drawArrays(gl.TRIANGLES,0,g.n)}
 // --- smoke, spray, sparks and confetti: one buffer of camera-facing squares ---------------------------------------------
-const VS_FX=G_HEAD+`layout(location=0)in vec4 aP;layout(location=1)in vec4 aQ;uniform mat4 uVP;uniform vec3 uR,uU;uniform float uGrid;out vec2 vQ;flat out vec4 vK;out vec3 vP;
-void main(){vec2 c=vec2(float((gl_VertexID==1||gl_VertexID==2||gl_VertexID==4)?1:-1),float((gl_VertexID==2||gl_VertexID==4||gl_VertexID==5)?1:-1));float a=aQ.z*6.283;vec2 r=mat2(cos(a),sin(a),-sin(a),cos(a))*c;vQ=c;vK=aQ;
+const VS_FX=G_HEAD+`layout(location=0)in vec4 aP;layout(location=1)in vec4 aQ;layout(location=2)in vec2 c;uniform mat4 uVP;uniform vec3 uR,uU;uniform float uGrid;out vec2 vQ;flat out vec4 vK;out vec3 vP;
+void main(){float a=aQ.z*6.283;vec2 r=mat2(cos(a),sin(a),-sin(a),cos(a))*c;vQ=c;vK=aQ;
   vP=aP.xyz+(aQ.x>9.5&&aQ.x<10.5?vec3(r.x,0.,r.y):uR*r.x+uU*r.y)*aP.w;gl_Position=uVP*vec4(vP,1.);}`;
 // kinds: 0 green 1 white 2 red smoke, 3 spray, 4 gold spark, 5 dark smoke, 6-8 firework sparks, 9 confetti, 10 foam lying on the water
 const FX_IN=`in vec2 vQ;flat in vec4 vK;in vec3 vP;uniform vec4 uClip;uniform vec3 uCam;uniform float uT;
 vec3 fxc(float k){return k<.5?vec3(.0,.42,.20):k<1.5?vec3(.93,.92,.88):k<2.5?vec3(.80,.03,.06):k<3.5?vec3(.90,.95,1.):k<4.5?vec3(1.,.70,.15):k<5.5?vec3(.05,.045,.05):k<6.5?vec3(.10,1.,.32):k<7.5?vec3(1.,.92,.80):k<8.5?vec3(1.,.10,.12):k<9.5?(vK.z<.33?vec3(.0,.40,.2):vK.z<.66?vec3(.95):vec3(.85,.04,.08)):k<10.5?vec3(.92,.97,1.):vec3(1.,.42,.04);}
 `;
 const FXB={max:1100};
-function fxUpload(list){const G=gl;if(!FXB.b){FXB.d=new Float32Array(FXB.max*8);FXB.b=G.createBuffer();FXB.a=G.createVertexArray();G.bindVertexArray(FXB.a);G.bindBuffer(G.ARRAY_BUFFER,FXB.b);G.bufferData(G.ARRAY_BUFFER,FXB.d.byteLength,G.DYNAMIC_DRAW);for(const l of[0,1]){G.enableVertexAttribArray(l);G.vertexAttribPointer(l,4,G.FLOAT,false,32,l*16);G.vertexAttribDivisor(l,1)}G.bindVertexArray(null)}
+function fxUpload(list){const G=gl;if(!FXB.b){FXB.d=new Float32Array(FXB.max*8);FXB.b=G.createBuffer();FXB.a=G.createVertexArray();G.bindVertexArray(FXB.a);G.bindBuffer(G.ARRAY_BUFFER,FXB.b);G.bufferData(G.ARRAY_BUFFER,FXB.d.byteLength,G.DYNAMIC_DRAW);for(const l of[0,1]){G.enableVertexAttribArray(l);G.vertexAttribPointer(l,4,G.FLOAT,false,32,l*16);G.vertexAttribDivisor(l,1)}G.bindBuffer(G.ARRAY_BUFFER,GLX.quad.b);G.enableVertexAttribArray(2);G.vertexAttribPointer(2,2,G.FLOAT,false,0,0);G.bindVertexArray(null)}
   const n=Math.min(list.length,FXB.max),d=FXB.d;for(let i=0;i<n;i++){const p=list[i],o=i*8;d[o]=p.x;d[o+1]=p.y;d[o+2]=p.z;d[o+3]=p.r;d[o+4]=p.k;d[o+5]=p.a;d[o+6]=p.q;d[o+7]=p.o}G.bindBuffer(G.ARRAY_BUFFER,FXB.b);if(n)G.bufferSubData(G.ARRAY_BUFFER,0,d.subarray(0,n*8));FXB.n=n}
 // particles live in the plane's section; dz,dx carry them into the section being drawn
 function drawFx(P,f,o={}){if(!FXB.n)return;const VP=o.VP||f.VP,d=f.fxShift||[0,0],M=new Float32Array(VP);for(let r=0;r<4;r++)M[12+r]+=VP[r]*d[0]+VP[8+r]*d[1];
@@ -49,10 +49,10 @@ function drawScarf(P,f,o={}){const s=f.scarf;if(!s||f.plane.hide)return;const G=
   const d=RES.sc.d,sh=f.fxShift||[0,0];for(let i=0;i<n;i++){const p=s[i],w=.10*(1-.25*i/n);for(const e of[0,1]){const k=(i*2+e)*5,q=e?w:-w;d[k]=p[0]+p[3]*q+sh[0];d[k+1]=p[1]+p[4]*q;d[k+2]=p[2]+p[5]*q+sh[1];d[k+3]=e;d[k+4]=i/(n-1)}}G.bindBuffer(G.ARRAY_BUFFER,RES.sc.b);G.bufferSubData(G.ARRAY_BUFFER,0,d.subarray(0,n*10));
   P.use().set({uVP:o.VP||f.VP,uClip:f.clip,uT:f.T});G.bindVertexArray(RES.sc.a);G.drawArrays(G.TRIANGLE_STRIP,0,n*2)}
 // --- large flat square for water or ground, always under the camera -----------------------------------------------------
-const VS_FLOOR=G_HEAD+`uniform mat4 uVP;uniform vec3 uCam;uniform float uFar;out vec3 vP;void main(){vec2 c=vec2(float((gl_VertexID==1||gl_VertexID==2||gl_VertexID==4)?1:-1),float((gl_VertexID==2||gl_VertexID==4||gl_VertexID==5)?1:-1));vP=vec3(uCam.x+c.x*uFar,0.,uCam.z+c.y*uFar);gl_Position=uVP*vec4(vP,1.);}`;
-const floor6=()=>{gl.bindVertexArray(GLX.empty);gl.drawArrays(gl.TRIANGLES,0,6)};
+const VS_FLOOR=G_HEAD+`layout(location=0)in vec2 c;uniform mat4 uVP;uniform vec3 uCam;uniform float uFar;out vec3 vP;void main(){vP=vec3(uCam.x+c.x*uFar,0.,uCam.z+c.y*uFar);gl_Position=uVP*vec4(vP,1.);}`;
+const floor6=()=>{gl.bindVertexArray(GLX.quad.a);gl.drawArrays(gl.TRIANGLES,0,6)};
 // full screen with the direction of view, for skies
-const VS_SKY=G_HEAD+`uniform vec3 uR,uU,uF;uniform vec2 uTan;out vec3 vD;out vec2 vUV;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);vUV=p*.5+.5;vD=uF+uR*p.x*uTan.x+uU*p.y*uTan.y;gl_Position=vec4(p,.99999,1.);}`;
+const VS_SKY=G_HEAD+`layout(location=0)in vec2 p;uniform vec3 uR,uU,uF;uniform vec2 uTan;out vec3 vD;out vec2 vUV;void main(){vUV=p*.5+.5;vD=uF+uR*p.x*uTan.x+uU*p.y*uTan.y;gl_Position=vec4(p,.99999,1.);}`;
 const skyU=(f,o={})=>({uR:f.right,uU:f.up,uF:f.fwd,uTan:f.tan,uT:f.T,uCam:f.eye,...o});
 // The valley's two volcanoes, Popocatépetl and Iztaccíhuatl: height over the horizon at an angle, and how much of it is snow
 const G_RIDGE=`

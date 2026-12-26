@@ -13,7 +13,8 @@ function glInit(canvas){
   gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
   HDR=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(f);gl.deleteTexture(t);
   while(gl.getError());
-  GLX.empty=gl.createVertexArray();return true;
+  // corners of the full-screen triangle and of a square, as plain data: some older drivers do not number the corners themselves
+  const corner=v=>{const b=gl.createBuffer(),a=gl.createVertexArray();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null);return{a,b}};GLX.tri=corner([-1,-1,3,-1,-1,3]);GLX.quad=corner([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1]);return true;
 }
 class Prog{
   constructor(name,vs,fs){this.name=name;this.src=[vs,fs];this.p=null;this.ok=false}
@@ -54,8 +55,8 @@ function target(w,h,o={}){const G=gl,t={w,h,fb:G.createFramebuffer(),c:null,g:nu
   const s=G.checkFramebufferStatus(G.FRAMEBUFFER);if(s!==G.FRAMEBUFFER_COMPLETE)console.warn('target',w,h,JSON.stringify(o),s.toString(16));
   G.bindFramebuffer(G.FRAMEBUFFER,null);t.bind=()=>{G.bindFramebuffer(G.FRAMEBUFFER,t.fb);G.viewport(0,0,w,h)};
   t.free=()=>{G.deleteFramebuffer(t.fb);[t.c,t.g,t.d].forEach(x=>x&&G.deleteTexture(x))};return t}
-const tri=()=>{gl.bindVertexArray(GLX.empty);gl.drawArrays(gl.TRIANGLES,0,3)};
-const FSV=`precision highp float;out vec2 vUV;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);vUV=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
+const tri=()=>{gl.bindVertexArray(GLX.tri.a);gl.drawArrays(gl.TRIANGLES,0,3)};
+const FSV=`precision highp float;layout(location=0)in vec2 p;out vec2 vUV;void main(){vUV=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
 
 // Mesh builder. Vertex: position 3f, normal 3f, uv 2f, colour+shade 4ub, material 1f  (40 bytes)
 class Mesh{
