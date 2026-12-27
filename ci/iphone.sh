@@ -21,20 +21,22 @@ for r,l in d.items():
             k=(int(m[1]),int(m[2]),x['name'])
             if best is None or k>best[0]:best=(k,x['udid'])
 print(best[1]+'|'+best[0][2]+' iOS %d.%d'%best[0][:2] if best else '')" "$1"; }
-for W in 'iPhone.*Pro Max' 'iPad Pro 13'; do
-  D=$(pick "$W"); [ -n "$D" ] || { note "no simulator for $W"; continue; }; U=${D%%|*}; N=${D#*|}; T=$(echo "$W" | cut -c1-4)
-  note "== $N"; xcrun simctl boot $U; xcrun simctl bootstatus $U -b | tail -1; xcrun simctl status_bar $U override --time 9:41 --batteryState charged --batteryLevel 100
-  xcrun simctl install $U "$S"; xcrun simctl launch $U $ID && note "opens"; sleep 40; xcrun simctl io $U screenshot out/$T-menu.png
-  C=$(xcrun simctl get_app_container $U $ID app); H="$C/public/index.html"; cp "$H" /tmp/i.html
-  for Y in 1976 1990 1997 2006 2024 2026; do
+mem(){ ps -axo rss=,comm= | grep -E 'WebKit.(WebContent|GPU)' | sort -rn | head -2 | awk '{printf "%d MB ",$1/1024}'; }
+up(){ xcrun simctl boot $U 2>/dev/null; xcrun simctl bootstatus $U -b | tail -1; xcrun simctl status_bar $U override --time 9:41 --batteryState charged --batteryLevel 100; xcrun simctl install $U "$S"; }
+alive(){ xcrun simctl list devices | grep $U | grep -q Booted; }
+for W in 'iPad Pro 13|1997 2004 2006 2014 2024 2026 2076' 'iPhone.*Pro Max|1976 1983 2004 2014 2018 2026'; do
+  D=$(pick "${W%%|*}"); [ -n "$D" ] || { note "no simulator for $W"; continue; }; U=${D%%|*}; N=${D#*|}; T=$(echo "$W" | cut -c1-4)
+  note "== $N"; up; xcrun simctl launch $U $ID && note "opens"; sleep 30; xcrun simctl io $U screenshot out/$T-menu.png
+  for Y in ${W##*|}; do
+    alive || { note "the simulator went down before $Y, started again"; up; }
+    C=$(xcrun simctl get_app_container $U $ID app); H="$C/public/index.html"; [ -f /tmp/i.html ] || cp "$H" /tmp/i.html
     xcrun simctl terminate $U $ID; python3 - "$H" $Y <<'PY'
 import sys
-s=open('/tmp/i.html').read();i=s.index('<script>');open(sys.argv[1],'w').write(s[:i]+"<script>history.replaceState(null,'','?auto&y=%s')</script>\n"%sys.argv[2]+s[i:])
+s=open('/tmp/i.html').read();i=s.index('<script>');open(sys.argv[1],'w').write(s[:i]+"<script>history.replaceState(null,'','?auto&y=%s&s=70')</script>\n"%sys.argv[2]+s[i:])
 PY
-    xcrun simctl launch $U $ID; sleep 24; xcrun simctl io $U screenshot out/$T-$Y.png
+    xcrun simctl launch $U $ID; sleep 14; date +%T; xcrun simctl io $U screenshot out/$T-$Y.png; date +%T; note "$Y $(mem)"
   done
-  xcrun simctl spawn $U launchctl list 2>/dev/null | grep -c danstheproducer | xargs -I{} echo "still running: {}" | tee -a out/summary.txt
-  xcrun simctl shutdown $U
+  alive && note "still up at the end"; xcrun simctl shutdown $U
 done
 ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i '^App' | head -3 | sed 's/^/crash: /' | tee -a out/summary.txt
 for f in out/*.png; do sips -g pixelWidth -g pixelHeight "$f" | tr '\n' ' '; echo; done

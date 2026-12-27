@@ -219,7 +219,12 @@ h1{font:400 clamp(60px,18.6vw,168px)/.95 Monoton,Impact,sans-serif;letter-spacin
 <section id="over" class="scr"><p class="lab" data-t="reached"></p><p id="oy"></p><p id="op"></p><p id="on"></p><p id="os"></p><button id="again" class="big" style="margin-top:44px"></button><div class="row"><button id="first" class="sml" data-t="first"></button><button class="sml home" data-t="menu"></button></div></section>
 <section id="pause" class="scr"><h2 data-t="paused"></h2><button id="resume" class="big" style="margin-top:36px" data-t="go"></button><button class="sml home" data-t="menu"></button><p id="info"></p></section>
 <div id="load"><strong>MÉXICO</strong><div id="bar"></div><p data-t="load"></p></div>
-<script>window.TIENDA=1</script>
+<script>window.TIENDA=1;
+// Only in the editions for the app stores: hides the phone's bars and turns bumps into the phone's own vibration
+(()=>{const P=()=>window.Capacitor&&window.Capacitor.Plugins||{};const quiet=f=>{try{const r=f();r&&r.catch&&r.catch(()=>{})}catch(e){}};
+const bars=()=>quiet(()=>P().StatusBar&&P().StatusBar.hide());addEventListener('DOMContentLoaded',bars);document.addEventListener('visibilitychange',()=>document.hidden||bars());
+if(!navigator.vibrate)quiet(()=>Object.defineProperty(navigator,'vibrate',{value:ms=>{quiet(()=>P().Haptics&&P().Haptics.impact({style:(Array.isArray(ms)?ms[0]:ms)>40?'HEAVY':'LIGHT'}));return true}}))})();
+</script>
 <script>
 // The same pictures as img/*.jpg, for when the page is opened straight from a folder (a browser then refuses to read the files).
 const IMGDATA={};
@@ -1449,7 +1454,9 @@ async function boot(){if(Q0.has('cut'))DIR.cut=+Q0.get('cut');UI.init();const c=
   c.addEventListener('webglcontextlost',e=>{e.preventDefault();G.mode='boot';setTimeout(()=>location.reload(),400)});resize();addEventListener('resize',()=>{clearTimeout(resize.t);resize.t=setTimeout(resize,120)});
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)DIR.calm=true;if(matchMedia('(pointer:coarse)').matches)DIR.q=Q1=.8;{const v=store.get('q',null);if(v&&!Q0.has('cut')){DIR.q=v[0];if(v[1]<1){DIR.cut=v[1];resize()}}}progress(.05);
   const fonts=Promise.race([Promise.all(['400 40px "Alfa Slab One"','400 40px "Archivo Black"','400 40px "Monoton"'].map(f=>document.fonts.load(f,'MÉXICO').catch(()=>0))),wait(3500)]);
-  await loadRes('img/',p=>progress(.05+.25*p));await fonts;buildModels();progress(.34);await wait(0);await compile();await warm();attract();document.body.classList.add('ready');requestAnimationFrame(loop);
+  await loadRes('img/',p=>progress(.05+.25*p));await fonts;buildModels();progress(.34);await wait(0);await compile();await warm();attract();
+  // the first picture is drawn before the curtain goes up, so that the menu never opens on black
+  try{step(.016);render(.016);gl.finish()}catch(e){console.error(e)}last=0;document.body.classList.add('ready');requestAnimationFrame(loop);
   if(Q0.has('y')){const i=STAGES.findIndex(s=>s.y===+Q0.get('y'));SND.quiet=true;UI.play(i,Q0.has('auto'));if(Q0.has('s')){G.s=+Q0.get('s');const g=guide(sec(G.k),G.s);G.x=G.tx=g[0];G.y=G.ty=g[1];G.fresh=true}}}
 boot().catch(e=>{console.error(e);document.body.classList.add('nogl');$('#load p').textContent=String(e.message||e).slice(0,300)});
 </script>
