@@ -24,7 +24,7 @@ print(best[1]+'|'+best[0][2]+' iOS %d.%d'%best[0][:2] if best else '')" "$1"; }
 mem(){ ps -axo rss=,comm= | grep -E 'WebKit.(WebContent|GPU)' | sort -rn | head -2 | awk '{printf "%d MB ",$1/1024}'; }
 up(){ xcrun simctl boot $U 2>/dev/null; xcrun simctl bootstatus $U -b | tail -1; xcrun simctl status_bar $U override --time 9:41 --batteryState charged --batteryLevel 100; xcrun simctl install $U "$S"; }
 alive(){ xcrun simctl list devices | grep $U | grep -q Booted; }
-for W in 'iPad Pro 13|1997 2004 2006 2014 2024 2026 2076' 'iPhone.*Pro Max|1976 1983 2004 2014 2018 2026'; do
+for W in 'iPhone.*Pro Max|1976 1983 1990 2004 2014 2018 2026 2076' 'iPad Air 11|1976 2004 2014 2026'; do
   D=$(pick "${W%%|*}"); [ -n "$D" ] || { note "no simulator for $W"; continue; }; U=${D%%|*}; N=${D#*|}; T=$(echo "$W" | cut -c1-4)
   note "== $N"; up; xcrun simctl launch $U $ID && note "opens"; sleep 30; xcrun simctl io $U screenshot out/$T-menu.png
   for Y in ${W##*|}; do
@@ -41,4 +41,3 @@ done
 ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i '^App' | head -3 | sed 's/^/crash: /' | tee -a out/summary.txt
 for f in out/*.png; do sips -g pixelWidth -g pixelHeight "$f" | tr '\n' ' '; echo; done
 note done
-# second try: GitHub had no free Mac the first time
