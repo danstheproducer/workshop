@@ -41,3 +41,4 @@ done
 ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i '^App' | head -3 | sed 's/^/crash: /' | tee -a out/summary.txt
 for f in out/*.png; do sips -g pixelWidth -g pixelHeight "$f" | tr '\n' ' '; echo; done
 note done
+# second try: GitHub had no free Mac the first time
