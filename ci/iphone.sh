@@ -24,10 +24,13 @@ print(best[1]+'|'+best[0][2]+' iOS %d.%d'%best[0][:2] if best else '')" "$1"; }
 mem(){ ps -axo rss=,comm= | grep -E 'WebKit.(WebContent|GPU)' | sort -rn | head -2 | awk '{printf "%d MB ",$1/1024}'; }
 up(){ xcrun simctl boot $U 2>/dev/null; xcrun simctl bootstatus $U -b | tail -1; xcrun simctl status_bar $U override --time 9:41 --batteryState charged --batteryLevel 100; xcrun simctl install $U "$S"; }
 alive(){ xcrun simctl list devices | grep $U | grep -q Booted; }
-for W in 'iPhone.*Pro Max|1976 1983 1990 2004 2014 2018 2026 2076' 'iPad Air 11|1976 2004 2014 2026'; do
+T0=$(date +%s); late(){ [ $(( $(date +%s)-T0 )) -gt 1300 ]; }
+for W in 'iPhone 17$|1976 1990 2004 2018 2076' 'iPad mini|2004 2026'; do
+  late && { note 'no time left'; break; }
   D=$(pick "${W%%|*}"); [ -n "$D" ] || { note "no simulator for $W"; continue; }; U=${D%%|*}; N=${D#*|}; T=$(echo "$W" | cut -c1-4)
   note "== $N"; up; xcrun simctl launch $U $ID && note "opens"; sleep 30; xcrun simctl io $U screenshot out/$T-menu.png
   for Y in ${W##*|}; do
+    late && { note 'no time left'; break; }
     alive || { note "the simulator went down before $Y, started again"; up; }
     C=$(xcrun simctl get_app_container $U $ID app); H="$C/public/index.html"; [ -f /tmp/i.html ] || cp "$H" /tmp/i.html
     xcrun simctl terminate $U $ID; python3 - "$H" $Y <<'PY'

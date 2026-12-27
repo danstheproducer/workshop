@@ -2,12 +2,13 @@ name: iPhone
 on:
   push:
     branches: [tiendas]
+    paths: ['ios/**', 'www/**', 'ci/iphone.sh', '.github/workflows/iphone.yml']
 permissions:
   contents: write
 jobs:
   iphone:
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
