@@ -1454,7 +1454,9 @@ async function boot(){if(Q0.has('cut'))DIR.cut=+Q0.get('cut');UI.init();const c=
   c.addEventListener('webglcontextlost',e=>{e.preventDefault();G.mode='boot';setTimeout(()=>location.reload(),400)});resize();addEventListener('resize',()=>{clearTimeout(resize.t);resize.t=setTimeout(resize,120)});
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)DIR.calm=true;if(matchMedia('(pointer:coarse)').matches)DIR.q=Q1=.8;{const v=store.get('q',null);if(v&&!Q0.has('cut')){DIR.q=v[0];if(v[1]<1){DIR.cut=v[1];resize()}}}progress(.05);
   const fonts=Promise.race([Promise.all(['400 40px "Alfa Slab One"','400 40px "Archivo Black"','400 40px "Monoton"'].map(f=>document.fonts.load(f,'MÉXICO').catch(()=>0))),wait(3500)]);
-  await loadRes('img/',p=>progress(.05+.25*p));await fonts;buildModels();progress(.34);await wait(0);await compile();await warm();attract();document.body.classList.add('ready');requestAnimationFrame(loop);
+  await loadRes('img/',p=>progress(.05+.25*p));await fonts;buildModels();progress(.34);await wait(0);await compile();await warm();attract();
+  // the first picture is drawn before the curtain goes up, so that the menu never opens on black
+  try{step(.016);render(.016);gl.finish()}catch(e){console.error(e)}last=0;document.body.classList.add('ready');requestAnimationFrame(loop);
   if(Q0.has('y')){const i=STAGES.findIndex(s=>s.y===+Q0.get('y'));SND.quiet=true;UI.play(i,Q0.has('auto'));if(Q0.has('s')){G.s=+Q0.get('s');const g=guide(sec(G.k),G.s);G.x=G.tx=g[0];G.y=G.ty=g[1];G.fresh=true}}}
 boot().catch(e=>{console.error(e);document.body.classList.add('nogl');$('#load p').textContent=String(e.message||e).slice(0,300)});
 </script>
