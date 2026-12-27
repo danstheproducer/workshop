@@ -32,7 +32,10 @@ jobs:
           api-level: 35
           arch: x86_64
           target: google_apis
-          profile: pixel_7_pro
+          profile: pixel_4
+          cores: 4
+          ram-size: 6144M
+          heap-size: 512M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash ci/android.sh
