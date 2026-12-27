@@ -1,0 +1,14 @@
+node_modules/
+out/
+dd*/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/
+ios/App/App/public/
+*.jks
+*.keystore
+*.p8
+*.p12
+clave*
