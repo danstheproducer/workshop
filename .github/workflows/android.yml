@@ -20,26 +20,12 @@ jobs:
           java-version: 21
       - name: Build
         run: |
-          mkdir -p out && npm ci --silent && cp ci/diag.html www/index.html && npx cap sync android && cd android && ./gradlew --console=plain assembleDebug > ../out/gradle.txt 2>&1; tail -3 ../out/gradle.txt; cp app/build/outputs/apk/debug/app-debug.apk ../diag.apk
+          mkdir -p out && npm ci --silent && npx cap sync android && cd android && ./gradlew --console=plain bundleRelease assembleDebug > ../out/gradle.txt 2>&1; tail -3 ../out/gradle.txt
       - name: Allow the emulator to use the processor directly
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Self-check A
-        continue-on-error: true
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          arch: x86_64
-          target: google_apis
-          profile: pixel_4
-          cores: 4
-          ram-size: 6144M
-          heap-size: 512M
-          disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash ci/diag.sh swiftshader
-      - name: Self-check B
+      - name: Run on simulated phones
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -52,7 +38,7 @@ jobs:
           heap-size: 512M
           disable-animations: true
           emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash ci/diag.sh swangle
+          script: bash ci/android.sh
       - name: Keep the results
         if: always()
         run: |
