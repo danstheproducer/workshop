@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">México en vuelo</string>
+    <string name="title_activity_main">México en vuelo</string>
+    <string name="package_name">io.github.danstheproducer.mexico</string>
+    <string name="custom_url_scheme">io.github.danstheproducer.mexico</string>
+</resources>
