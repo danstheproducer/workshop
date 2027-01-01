@@ -1,0 +1,78 @@
+26.7.3 · Xcode 26.6 Build version 17F113 
+✔ Copying web assets from www to ios/App/App/public in 12.46ms
+✔ Creating capacitor.config.json in ios/App/App in 1.51ms
+✔ copy ios in 28.63ms
+✔ Updating iOS plugins in 523.88μs
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+[info] Found 3 Capacitor plugins for ios:
+       @capacitor/haptics@9.0.0
+       @capacitor/splash-screen@9.0.3
+       @capacitor/status-bar@9.0.3
+✔ update ios in 27.12ms
+[info] Sync finished in 0.072s
+== device build
+iPhone build exit 0
+    cd /Users/runner/work/workshop/workshop/ios/App
+    /usr/bin/touch -c /Users/runner/work/workshop/workshop/ddev/Build/Products/Release-iphoneos/App.app
+
+** BUILD SUCCEEDED **
+
+app size 9.1M · sdk iphoneos26.5 · version 2.1 · privacy manifest yes · min iOS 16.0
+== simulator build
+simulator build exit 0
+
+** BUILD SUCCEEDED **
+
+== iPhone 17 iOS 26.5
+
+io.github.danstheproducer.mexico: 14196
+opens
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2213C387-E766-4DEE-B288-8FF22B657DAA (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/workshop/workshop/out/iPho-menu.png
+io.github.danstheproducer.mexico: 16053
+18:20:47
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2213C387-E766-4DEE-B288-8FF22B657DAA (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/workshop/workshop/out/iPho-2025.png
+18:21:29
+2025 176 MB 107 MB 
+io.github.danstheproducer.mexico: 18005
+18:24:26
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2213C387-E766-4DEE-B288-8FF22B657DAA (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/workshop/workshop/out/iPho-2026.png
+18:25:40
+2026 126 MB 47 MB 
+io.github.danstheproducer.mexico: 19540
+18:26:12
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2213C387-E766-4DEE-B288-8FF22B657DAA (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/workshop/workshop/out/iPho-1990.png
+18:26:45
+1990 292 MB 198 MB 
+io.github.danstheproducer.mexico: 20553
+18:27:15
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2213C387-E766-4DEE-B288-8FF22B657DAA (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/workshop/workshop/out/iPho-2014.png
+18:29:12
+2014 109 MB 38 MB 
+io.github.danstheproducer.mexico: 21781
+18:31:13
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2213C387-E766-4DEE-B288-8FF22B657DAA (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/workshop/workshop/out/iPho-2024.png
+18:31:27
+2024 300 MB 195 MB 
+no time left
+still up at the end
+no time left
+/Users/runner/work/workshop/workshop/out/iPho-1990.png   pixelWidth: 1206   pixelHeight: 2622 
+/Users/runner/work/workshop/workshop/out/iPho-2014.png   pixelWidth: 1206   pixelHeight: 2622 
+/Users/runner/work/workshop/workshop/out/iPho-2024.png   pixelWidth: 1206   pixelHeight: 2622 
+/Users/runner/work/workshop/workshop/out/iPho-2025.png   pixelWidth: 1206   pixelHeight: 2622 
+/Users/runner/work/workshop/workshop/out/iPho-2026.png   pixelWidth: 1206   pixelHeight: 2622 
+/Users/runner/work/workshop/workshop/out/iPho-menu.png   pixelWidth: 1206   pixelHeight: 2622 
+done

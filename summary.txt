@@ -1,0 +1,15 @@
+26.7.3 · Xcode 26.6 Build version 17F113 
+iPhone build exit 0
+app size 9.1M · sdk iphoneos26.5 · version 2.1 · privacy manifest yes · min iOS 16.0
+simulator build exit 0
+== iPhone 17 iOS 26.5
+opens
+2025 176 MB 107 MB 
+2026 126 MB 47 MB 
+1990 292 MB 198 MB 
+2014 109 MB 38 MB 
+2024 300 MB 195 MB 
+no time left
+still up at the end
+no time left
+done
