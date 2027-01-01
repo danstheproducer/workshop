@@ -12,6 +12,13 @@
     "title": "Waiting on the developer accounts",
     "text": "TestFlight and the App Store need an Apple Developer account, and Google Play needs its own. Until they are open, every app is tested from its link here."
   },
+  "mac": {
+    "id": "dzcentral", "name": "DZ Central", "what": "The Mac app for the music side. It installs every Dead Zero plug-in and keeps them up to date.",
+    "list": "https://raw.githubusercontent.com/danstheproducer/dzs-releases/main/manifest.json",
+    "version": "1.14.0", "date": "2026-12-01", "size": 6015158,
+    "url": "https://github.com/danstheproducer/dzs-releases/releases/download/DZCentral-v1.14.0/DZCentral-1.14.0-mac.zip",
+    "first": "First time on a Mac: if it says it can’t check the app, go to System Settings, Privacy & Security, and press Open Anyway."
+  },
   "checks": {
     "name": "Final name and app ID",
     "texts": "Store description, Spanish and English",

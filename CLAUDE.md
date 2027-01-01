@@ -3,8 +3,8 @@
 This repo is PUBLIC and is Daniel's website: https://danstheproducer.github.io/workshop/. Push to `main` and it is live in about a minute.
 
 ## Three places, never mixed
-- **DZG, DZ Games & Apps** (`dzg/`, https://danstheproducer.github.io/workshop/dzg/): his phone and web apps and games, on their way to the App Store and Google Play. Only apps.
-- **DZ Central** (the Mac app, repo `dzs-plugins`): plug-ins, Oído and everything for music production on the Mac. Never list any of it in DZG.
+- **DZG, DZ Games & Apps** (`dzg/`, https://danstheproducer.github.io/workshop/dzg/): his phone and web apps and games, on their way to the App Store and Google Play. Only apps, plus one card with the download of DZ Central for the Mac.
+- **DZ Central** (the Mac app, repo `dzs-plugins`): plug-ins, Oído and everything for music production on the Mac. DZG carries its download, which finds the newest version by itself, and nothing else of it: no plug-ins, no Oído.
 - **Neither:** pages for a release (Taurus), private tools (DZR Mesa, pulse, My IMDb), concepts that are not apps (Node-mesh).
 
 Never put here, in any form: anything personal or about money or contracts, addresses, legal or account details, signing keys, passwords, plug-in code. If it is not clearly public, it stays out.

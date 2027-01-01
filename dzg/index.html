@@ -67,6 +67,7 @@
   .li { display:block; padding:12px 14px; font-size:15.5px; line-height:1.35; overflow-wrap:anywhere; }
   .nextup { background:var(--card); border-radius:18px; padding:13px 15px; } .nextup b { font-weight:800; }
   .shot { width:min(58%,250px); border-radius:26px; display:block; margin:14px auto 0; border:1px solid var(--line); }
+  .app .say:empty { display:none; }
   .say { font-size:14px; color:var(--soft); margin-top:9px; min-height:20px; }
   footer { color:var(--faint); font-size:13.5px; margin-top:34px; display:grid; gap:5px; }
   .gap { margin-top:12px; } .err { color:var(--soft); padding:30px 0; }
@@ -141,10 +142,25 @@
     if (!D.open) D.showModal(); D.scrollTop = 0; history.replaceState(null, '', '#' + a.id);
   }
 
+  // DZ Central's download: always the newest version, read from its own release list
+  function mac(m) {
+    const phone = /iPhone|iPad|Android|Mobile/.test(navigator.userAgent), say = h('p', { class: 'say', role: 'status' });
+    const send = async () => { try { if (navigator.share) await navigator.share({ title: m.name, url: m.url }); else { await navigator.clipboard.writeText(m.url); say.textContent = 'Link copied. Open it on your Mac.'; } } catch {} };
+    return h('article', { class: 'app' },
+      h('div', { class: 'head' }, h('img', { class: 'ico', src: 'icons/' + m.id + '-s.jpg', alt: '' }), h('div', null, h('div', { class: 'nm' }, m.name), h('div', { class: 'sub' }, 'Mac app · ' + m.version), h('div', { class: 'sub' }, (m.size / 1e6).toFixed(0) + ' MB · ' + ago(m.date)))),
+      h('p', { class: 'what' }, m.what),
+      h('div', { class: 'acts' }, phone ? h('button', { class: 'btn go', onclick: send }, 'Send to my Mac') : null, h('a', { class: 'btn' + (phone ? '' : ' go wide'), href: m.url }, phone ? 'Download' : 'Download for Mac')), h('p', { class: 'sub' }, m.first), say);
+  }
+  async function newest() {
+    const m = R.mac; if (!m || !m.list) return;
+    try { const x = (await get(m.list)).items.find(i => i.name === m.name); if (x && /^https:\/\/github\.com\/danstheproducer\/dzs-releases\//.test(x.url)) Object.assign(m, { version: x.version, url: x.url, size: x.size, date: x.date }); } catch {}
+  }
+
   function draw() {
     const store = R.apps.filter(a => a.stage !== 'bench'), bench = R.apps.filter(a => a.stage === 'bench');
     $('#app').replaceChildren(...[R.blocker ? h('section', { class: 'wait' }, h('b', null, R.blocker.title), h('p', null, R.blocker.text)) : null,
       h('h2', null, 'Going to the store'), h('section', { class: 'list' }, store.map(tile)),
+      R.mac ? h('h2', null, 'For your Mac') : null, R.mac ? h('section', { class: 'list' }, mac(R.mac)) : null,
       bench.length ? h('h2', null, 'Workbench') : null, bench.length ? h('section', { class: 'list' }, bench.map(tile)) : null].filter(Boolean));
     const ios = /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone;
     $('#foot').replaceChildren(...[h('span', null, 'Updates by itself when an app changes.' + (L.updated ? ' Last check ' + ago(L.updated) + '.' : '')), ios ? h('span', null, 'To keep it on your phone: Share, then Add to Home Screen.') : null].filter(Boolean));
@@ -153,7 +169,7 @@
   async function load(first) {
     try { R = await get('apps.json'); } catch { if (first) $('#app').replaceChildren(h('p', { class: 'err' }, 'Couldn’t load the apps. Check your connection and open it again.')); return; }
     if (first) draw();
-    try { L = await get(DATA + 'data.json'); } catch {}
+    await Promise.all([get(DATA + 'data.json').then(j => { L = j; }, () => {}), newest()]);
     draw(); if (first) { const a = R.apps.find(x => x.id === location.hash.slice(1)); if (a) card(a); }
   }
   const D = $('#card'); D.addEventListener('click', e => { if (e.target === D) D.close(); }); D.addEventListener('close', () => { history.replaceState(null, '', location.pathname); if (R) draw(); });
