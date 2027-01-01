@@ -71,9 +71,9 @@
   .pick button { flex: none; min-height: 40px; padding: 0 15px; border-radius: 20px; background: var(--card); color: var(--soft); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
   .pick button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
 
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; }
-  @media (min-width: 620px) { .grid { grid-template-columns: repeat(5, 1fr); gap: 18px 12px; } }
-  @media (min-width: 900px) { .grid { grid-template-columns: repeat(6, 1fr); } }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+  @media (min-width: 620px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 12px; } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   .pic { position: relative; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--raise); display: block; }
   .pic img, .pic .sp { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .pic .sp { background: url(pulse-tt-covers.jpg) 0 0 / 900% 600%; }
@@ -136,13 +136,11 @@
       else if (v.th) p.append(h('img', { src: RAW + v.th, alt: '', loading: 'lazy' }));
     } else {
       const base = 'https://i.ytimg.com/vi/' + v.id + '/';
+      // try each cover in turn: YouTube answers with a tiny grey picture when one doesn't exist
+      const cover = (cls, list) => { const i = h('img', { class: cls, alt: '', loading: 'lazy', decoding: 'async' }); let k = 0; const next = () => { if (++k < list.length) i.src = base + list[k] + '.jpg'; }; i.onerror = next; i.onload = () => { if (i.naturalWidth <= 120) next(); }; i.src = base + list[0] + '.jpg'; return i; };
       if (v.d && v.d <= 180) {
-        // Shorts: the upright cover when YouTube has one, else the normal one
-        const i = h('img', { src: base + (mini ? 'mqdefault' : 'oar2') + '.jpg', alt: '', loading: 'lazy', decoding: 'async' });
-        const fall = () => { if (!i.dataset.f) { i.dataset.f = 1; i.src = base + 'hq720.jpg'; } };
-        i.onerror = fall; i.onload = () => { if (i.naturalWidth <= 120) fall(); };
-        p.append(i);
-      } else p.append(h('img', { class: 'back', src: base + 'mqdefault.jpg', alt: '', loading: 'lazy' }), h('img', { class: 'fit', src: base + (mini ? 'mqdefault' : 'hq720') + '.jpg', alt: '', loading: 'lazy' }));
+        p.append(cover('', mini ? ['mqdefault'] : ['oar2', 'hq720', 'mqdefault']));
+      } else p.append(h('img', { class: 'back', src: base + 'mqdefault.jpg', alt: '', loading: 'lazy' }), cover('fit', mini ? ['mqdefault'] : ['hq720', 'mqdefault']));
     }
     return p;
   }
