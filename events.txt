@@ -1,0 +1,2 @@
+01-01 18:10:09.878   581   599 I am_low_memory: 3
+01-01 18:11:23.093  4212  4212 I wm_on_create_called: [220228768,io.github.danstheproducer.mexico.MainActivity,performCreate,1150]

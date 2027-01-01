@@ -1,0 +1,40 @@
+01-01 18:10:57.561   979   979 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 18:10:57.581   979   979 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 18:11:00.263   163   163 I lowmemorykiller: lmkd data connection established
+01-01 18:11:00.293   163   163 I lowmemorykiller: Using psi monitors for memory pressure detection
+01-01 18:11:00.293   163   163 I lowmemorykiller: Properties reinitilized
+01-01 18:11:00.293  4068  4068 I lowmemorykiller: lmkd updated properties successfully
+01-01 18:11:00.293   163   163 I lowmemorykiller: lmkd data connection dropped
+01-01 18:11:00.293   163   163 I lowmemorykiller: closing lmkd data connection
+01-01 18:11:01.459  1506  1683 I ModelReloader: Cancelled all jobs.
+01-01 18:11:04.453  1456  1828 I HandwritingSuperpacks: HandwritingSuperpacks.lambda$reloadCache$0():237 updatePackMappingsCache(): pack mapping pack unavailable [OFFLINE]
+01-01 18:11:07.518   163   163 I lowmemorykiller: lmkd data connection established
+01-01 18:11:07.568   163   163 I lowmemorykiller: Using psi monitors for memory pressure detection
+01-01 18:11:07.568   163   163 I lowmemorykiller: Properties reinitilized
+01-01 18:11:07.568  4150  4150 I lowmemorykiller: lmkd updated properties successfully
+01-01 18:11:07.569   163   163 I lowmemorykiller: lmkd data connection dropped
+01-01 18:11:07.569   163   163 I lowmemorykiller: closing lmkd data connection
+01-01 18:11:08.562   979   979 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 18:11:08.565   979   979 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 18:11:08.574   979   979 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 18:11:10.609  1302  2200 I ProximityAuth: [FeatureLoader] auth_easyunlock module load status: 2
+01-01 18:11:11.544   979   979 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 18:11:12.799   979   979 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 18:11:14.758   979   979 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 18:11:16.289  1302  4157 I ProximityAuth: [FeatureLoader] auth_easyunlock module load status: 2
+01-01 18:11:16.863  1302  4184 I ProximityAuth: [FeatureLoader] auth_easyunlock module load status: 2
+01-01 18:11:26.940  1302  4352 I ProximityAuth: [FeatureLoader] auth_easyunlock module load status: 2
+01-01 18:11:33.426   979   979 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 18:11:34.658   979   979 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 18:11:36.719  1456  1831 I HandwritingSuperpacks: HandwritingSuperpacks.lambda$reloadCache$0():237 updatePackMappingsCache(): pack mapping pack unavailable [OFFLINE]
+01-01 18:12:02.224  1456  1834 I HandwritingSuperpacks: HandwritingSuperpacks.lambda$reloadCache$0():237 updatePackMappingsCache(): pack mapping pack unavailable [OFFLINE]
+01-01 18:12:55.895  1456  1828 I HandwritingSuperpacks: HandwritingSuperpacks.lambda$reloadCache$0():237 updatePackMappingsCache(): pack mapping pack unavailable [OFFLINE]
+01-01 18:13:20.402  1456  1828 I HandwritingSuperpacks: HandwritingSuperpacks.lambda$reloadCache$0():237 updatePackMappingsCache(): pack mapping pack unavailable [OFFLINE]
+01-01 18:15:47.460   163   163 I lowmemorykiller: lmkd data connection established
+01-01 18:15:47.501   163   163 I lowmemorykiller: Using psi monitors for memory pressure detection
+01-01 18:15:47.501   163   163 I lowmemorykiller: Properties reinitilized
+01-01 18:15:47.501  4754  4754 I lowmemorykiller: lmkd updated properties successfully
+01-01 18:15:47.501   163   163 I lowmemorykiller: lmkd data connection dropped
+01-01 18:15:47.501   163   163 I lowmemorykiller: closing lmkd data connection
+01-01 18:17:17.877  1456  4825 I HandwritingSuperpacks: HandwritingSuperpacks.lambda$reloadCache$0():237 updatePackMappingsCache(): pack mapping pack unavailable [OFFLINE]
+01-01 18:17:42.235  1456  4830 I HandwritingSuperpacks: HandwritingSuperpacks.lambda$reloadCache$0():237 updatePackMappingsCache(): pack mapping pack unavailable [OFFLINE]

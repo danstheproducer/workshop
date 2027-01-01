@@ -1,0 +1,32 @@
+Android 15 · WebView versionName=124.0.6367.219
+installs
+Status: ok
+TotalTime: 2805
+  mCurrentFocus=Window{25d04fb u0 io.github.danstheproducer.mexico/io.github.danstheproducer.mexico.MainActivity}
+1
+2025 2025 play
+1
+2026 2026 play
+1
+1997 1997 play
+1
+1976 1976 play
+1
+1990 1990 play
+1
+2024 2024 play
+1
+2076 2076 play
+still running
+    requested permissions:
+      io.github.danstheproducer.mexico.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+      android.permission.VIBRATE
+    install permissions:
+      io.github.danstheproducer.mexico.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.VIBRATE: granted=true
+    User 0: ceDataInode=352726 deDataInode=57739 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+            Graphics:        0                              0
+           TOTAL PSS:   107301            TOTAL RSS:   280720      TOTAL SWAP (KB):        0
+Total RAM: 6,072,172K (status normal)
+ Free RAM: 4,326,707K (  879,679K cached pss + 3,175,788K cached kernel +   271,240K free)
+done

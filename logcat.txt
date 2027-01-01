@@ -1,0 +1,40 @@
+01-01 18:11:22.701  4239  4239 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 18:11:22.975  4212  4212 D Capacitor: Starting BridgeActivity
+01-01 18:11:22.994  4212  4212 D Capacitor: Registering plugin instance: CapacitorCookies
+01-01 18:11:22.998  4212  4212 D Capacitor: Registering plugin instance: WebView
+01-01 18:11:23.000  4212  4212 D Capacitor: Registering plugin instance: CapacitorHttp
+01-01 18:11:23.002  4212  4212 D Capacitor: Registering plugin instance: SystemBars
+01-01 18:11:23.005  4212  4212 D Capacitor: Registering plugin instance: Haptics
+01-01 18:11:23.008  4212  4212 D Capacitor: Registering plugin instance: SplashScreen
+01-01 18:11:23.015  4212  4212 D Capacitor: Registering plugin instance: StatusBar
+01-01 18:11:23.020  4212  4212 V Capacitor/StatusBarPlugin: Notifying listeners for event statusBarOverlayChanged
+01-01 18:11:23.020  4212  4212 D Capacitor/StatusBarPlugin: No listeners found for event statusBarOverlayChanged
+01-01 18:11:23.020  4212  4212 V Capacitor/StatusBarPlugin: Notifying listeners for event statusBarOverlayChanged
+01-01 18:11:23.021  4212  4212 D Capacitor/StatusBarPlugin: No listeners found for event statusBarOverlayChanged
+01-01 18:11:23.051  4212  4212 W Capacitor: Unable to read file at path public/plugins
+01-01 18:11:23.073  4212  4212 D Capacitor: Loading app at https://localhost
+01-01 18:11:23.116  4212  4212 D Capacitor: App started
+01-01 18:11:23.120  4212  4212 D Capacitor: App resumed
+01-01 18:11:23.122  4239  4261 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-01 18:11:23.124  4239  4261 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-01 18:11:23.132  4212  4256 D Capacitor: Handling local request: https://localhost/
+01-01 18:11:23.520  4239  4261 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-01 18:11:23.617  4239  4261 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 18:11:23.719  4239  4285 E chromium: [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+01-01 18:11:23.719  4239  4285 E chromium: [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+01-01 18:11:23.741  4239  4285 E chromium: [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+01-01 18:11:23.742  4239  4285 E chromium: [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+01-01 18:11:25.130  4239  4261 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 18:11:26.863  4212  4212 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 18:11:26.870  4212  4212 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 90539421, pluginId: StatusBar, methodName: hide
+01-01 18:11:26.871  4212  4212 V Capacitor: callback: 90539421, pluginId: StatusBar, methodName: hide, methodData: {}
+01-01 18:11:26.890  4212  4212 V Capacitor/StatusBarPlugin: Notifying listeners for event statusBarVisibilityChanged
+01-01 18:11:26.890  4212  4212 D Capacitor/StatusBarPlugin: No listeners found for event statusBarVisibilityChanged
+01-01 18:11:27.840  4212  4212 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 18:11:28.057  4212  4249 D Capacitor: Handling local request: https://localhost/favicon.ico
+01-01 18:11:38.275   581   684 D ActivityManager: freezing 3608 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 18:11:46.629   581   676 D ActivityManager: sync unfroze 3608 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+01-01 18:11:46.758   581  1953 W ProcessStats: Tracking association SourceState{b3dac39 com.google.android.googlequicksearchbox:search/10144 ImpBg #6304} whose proc state 6 is better than process ProcessState{4e5aef3 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/10144 pkg=com.google.android.googlequicksearchbox} proc state 14 (0 skipped)
+01-01 18:12:14.337   581   684 D ActivityManager: freezing 3608 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 18:12:49.948   581   676 D ActivityManager: sync unfroze 3608 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+01-01 18:13:00.234   581   684 D ActivityManager: freezing 3608 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
