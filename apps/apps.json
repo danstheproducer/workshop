@@ -1,0 +1,221 @@
+{
+  "note": "The one list of apps. Every chat that changes an app keeps its entry true. See /CLAUDE.md.",
+  "stages": {
+    "building": "Building",
+    "beta": "Beta",
+    "testing": "Store testing",
+    "review": "In review",
+    "live": "On the store",
+    "bench": "Workbench"
+  },
+  "blocker": {
+    "title": "Waiting on the developer accounts",
+    "text": "TestFlight and the App Store need an Apple Developer account, and Google Play needs its own. Until they are open, every app is tested from its link here."
+  },
+  "checks": {
+    "name": "Final name and app ID",
+    "texts": "Store description, Spanish and English",
+    "privacy": "Privacy page and credits inside the app",
+    "pictures": "Store pictures",
+    "ios": "iPhone build",
+    "android": "Android build",
+    "iphone": "Tried on a real iPhone",
+    "phone": "Tried on a real Android"
+  },
+  "apps": [
+    {
+      "id": "mexico",
+      "name": "México en vuelo",
+      "what": "A biplane crosses Mexico through eleven years, 1976 to 2076. Each one plays and looks like the games of its time.",
+      "stage": "beta",
+      "version": "1.1",
+      "kind": "Game",
+      "price": "Free",
+      "page": "mexico/",
+      "paths": [
+        "mexico"
+      ],
+      "links": [
+        ["Android app", "../mexico/apk.html"]
+      ],
+      "covered": {
+        "Carries everything inside": "The store edition already does"
+      },
+      "store": {
+        "name": ["wip", "Name is set. App ID proposed, and it can't change after the first upload"],
+        "texts": ["done", "Drafted"],
+        "privacy": ["wip", "Drafted. Needs the publisher's name inside the game"],
+        "pictures": ["wip", "Taken on simulated phones"],
+        "ios": ["wip", "Builds and runs on simulated iPhones. Not signed yet"],
+        "android": ["wip", "Android app works. Google Play bundle built, not signed"],
+        "iphone": ["no", ""],
+        "phone": ["no", ""]
+      },
+      "test": [
+        "Opens and the menu looks right",
+        "Steering feels good with one finger",
+        "A bump vibrates and costs a life",
+        "Sound plays, and stops when you leave",
+        "You can reach the next year",
+        "Nothing hides behind the notch or the home bar"
+      ],
+      "next": "Play it on a real iPhone and a real Android, with sound."
+    },
+    {
+      "id": "marea",
+      "name": "Marea",
+      "what": "Datamosh your videos: the movement drags the pixels like wet paint. Nine styles, on the beat or by touch.",
+      "stage": "beta",
+      "kind": "Video",
+      "updated": "2026-12-27",
+      "page": "https://claude.ai/artifact/UUEUynDmxkeaGkVCYzdv8D",
+      "private": "Opens in Claude. Only you can see it.",
+      "log": [
+        ["2026-12-27", "Works in Safari and in Huawei's older browser"],
+        ["2026-12-27", "Mix two videos, and clips that melt into each other"],
+        ["2026-12-27", "Low Power Mode no longer leaves a black screen"]
+      ],
+      "store": {
+        "name": ["no", "Marea is a working title"],
+        "texts": ["no", ""],
+        "privacy": ["no", ""],
+        "pictures": ["no", ""],
+        "ios": ["no", ""],
+        "android": ["no", ""],
+        "iphone": ["no", ""],
+        "phone": ["no", ""]
+      },
+      "test": [
+        "Opens a video from your camera roll",
+        "The effect runs smoothly, no stutter",
+        "Two videos mixed together",
+        "On the beat, with a song",
+        "The film saves to Photos with sound",
+        "The phone doesn't get too hot"
+      ],
+      "next": "Try it on a real iPhone: is it smooth, and does the film save?",
+      "version": "27 Dec build"
+    },
+    {
+      "id": "motif",
+      "name": "Motif",
+      "what": "Writes a melody and a second one that answers it. Edit every note and take both out as MIDI.",
+      "stage": "beta",
+      "kind": "Music",
+      "page": "motif.html",
+      "paths": [
+        "motif.html"
+      ],
+      "store": {
+        "name": ["no", "Check that the name is free"],
+        "texts": ["no", ""],
+        "privacy": ["no", ""],
+        "pictures": ["no", ""],
+        "ios": ["no", ""],
+        "android": ["no", ""],
+        "iphone": ["no", ""],
+        "phone": ["no", ""]
+      },
+      "test": [
+        "Generate gives you something you'd use",
+        "Play sounds right and in time",
+        "Moving a note with your finger is easy",
+        "The counter melody answers the first",
+        "The MIDI file opens in Logic or GarageBand"
+      ],
+      "next": "Save and reopen ideas, so nothing gets lost when you close it."
+    },
+    {
+      "id": "lyric",
+      "name": "Lyric",
+      "what": "A songwriting sheet with a well of phrases to start from, in Spanish and English.",
+      "stage": "beta",
+      "kind": "Music",
+      "page": "lyric.html",
+      "paths": [
+        "lyric.html"
+      ],
+      "store": {
+        "name": ["no", "Check that the name is free"],
+        "texts": ["no", ""],
+        "privacy": ["no", ""],
+        "pictures": ["no", ""],
+        "ios": ["no", ""],
+        "android": ["no", ""],
+        "iphone": ["no", ""],
+        "phone": ["no", ""]
+      },
+      "test": [
+        "Adding a phrase to the sheet is quick",
+        "Writing a whole verse feels natural",
+        "What you wrote is still there after closing it",
+        "Spanish phrases sound like real Spanish",
+        "Copy takes the whole lyric out"
+      ],
+      "next": "Go through the phrase well and take out any line that comes from a real song."
+    },
+    {
+      "id": "promo",
+      "name": "Promo",
+      "what": "Release cards for Instagram from a song link or your own cover.",
+      "stage": "beta",
+      "kind": "Music",
+      "page": "promo.html",
+      "paths": [
+        "promo.html"
+      ],
+      "store": {
+        "name": ["no", "Needs a name of its own"],
+        "texts": ["no", ""],
+        "privacy": ["no", ""],
+        "pictures": ["no", ""],
+        "ios": ["no", ""],
+        "android": ["no", ""],
+        "iphone": ["no", ""],
+        "phone": ["no", ""]
+      },
+      "test": [
+        "Pasting an Apple Music link fills the card",
+        "Pasting a Spotify link fills the card",
+        "Your own cover looks sharp",
+        "The card saves to Photos",
+        "It looks right posted as a story"
+      ],
+      "next": "Make it work for any label, not only Dead Zero. Check the rules for showing covers from Apple and Spotify."
+    },
+    {
+      "id": "qr",
+      "name": "QR",
+      "what": "Turns a link or a text into a code that never expires.",
+      "stage": "bench",
+      "kind": "Tool",
+      "page": "qr.html",
+      "paths": [
+        "qr.html"
+      ],
+      "test": [
+        "The code scans with another phone",
+        "Every color scans",
+        "Save puts it in Photos"
+      ],
+      "next": "Useful, but the App Store is full of these and Apple turns away copies. Keep it on the web."
+    },
+    {
+      "id": "lombardi",
+      "name": "Lombardi Networks",
+      "what": "Maps of who is connected to whom, drawn by hand-like curves.",
+      "stage": "bench",
+      "kind": "Tool",
+      "page": "lombardi-networks.html",
+      "paths": [
+        "lombardi-networks.html"
+      ],
+      "test": [
+        "You can move and zoom with your fingers",
+        "The labels are readable on the phone",
+        "Find a node takes you to it"
+      ],
+      "next": "For the store it should let people draw their own maps. The samples make claims about real people, so they can't ship."
+    }
+  ]
+}

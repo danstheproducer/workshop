@@ -1,0 +1,38 @@
+# DZ App Central: when an app changes, number the build, test it like an iPhone, take its picture, list its bugs.
+# The results go to the "apps-data" branch, and danstheproducer.github.io/workshop/apps/ reads them from there.
+name: app central
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['pulse*', '.github/pulse/**', '.github/workflows/pulse.yml', '*.md']
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled]
+  schedule:
+    - cron: '41 13 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: read
+concurrency: app-central
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --prefix "$RUNNER_TEMP/pw" playwright@1 && npx --prefix "$RUNNER_TEMP/pw" playwright install --with-deps webkit
+      - name: Check every app
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "app central"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin apps-data; then git worktree add -B apps-data ../data origin/apps-data; else git worktree add --orphan -b apps-data ../data; fi
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node .github/apps/check.cjs "$(realpath ../data)"
+          cd ../data
+          git add -A
+          git diff --cached --quiet || git commit -qm "checks $(date -u +%FT%H:%MZ)"
+          git push origin apps-data
