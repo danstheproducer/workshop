@@ -3,1287 +3,217 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="pulse">
-<meta name="theme-color" content="#f5f5f4">
-<title>pulse · views · subs · comments</title>
+<meta name="theme-color" content="#0b0b0d">
+<title>pulse</title>
 <link rel="icon" type="image/svg+xml" href="pulse-icon.svg">
 <link rel="apple-touch-icon" href="pulse-apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f5f4;
-    --ink: #0c0a09;
-    --ink-soft: #57534e;
-    --ink-faint: #a8a29e;
-    --line: rgba(12, 10, 9, 0.14);
-    --wash: rgba(12, 10, 9, 0.035);
-    color-scheme: light;
+    --bg: #0b0b0d; --card: #17171b; --raise: #222228; --ink: #f6f5f2; --soft: #b3b1ab; --faint: #85837d; --line: rgba(255,255,255,.1);
+    --en: #338ced; --es: #e76624; --tt: #00a888; color-scheme: dark;
   }
-  body.dark {
-    --bg: #0c0a09;
-    --ink: #f5f5f4;
-    --ink-soft: #a8a29e;
-    --ink-faint: #78716c;
-    --line: rgba(245, 245, 244, 0.16);
-    --wash: rgba(245, 245, 244, 0.05);
-    color-scheme: dark;
+  body.light {
+    --bg: #f4f2ee; --card: #ffffff; --raise: #ebe8e2; --ink: #131211; --soft: #55524c; --faint: #7a766f; --line: rgba(0,0,0,.1);
+    --en: #257de0; --es: #f47230; --tt: #00b894; color-scheme: light;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { min-height: 100%; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 14px;
-    line-height: 1.55;
-    min-height: 100vh;
-    min-height: 100dvh;
-    transition: background 0.2s ease, color 0.2s ease;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  a { color: inherit; }
-  button { font-family: inherit; }
+  body { background: var(--bg); color: var(--ink); font: 400 15px/1.4 Archivo, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100dvh; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 48px); }
+  .num { font-variant-numeric: tabular-nums; }
 
-  .wrapper {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: max(2rem, env(safe-area-inset-top) + 1.5rem) 1.25rem max(2.5rem, env(safe-area-inset-bottom) + 1.5rem);
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-  }
+  .top { display: flex; align-items: center; justify-content: space-between; height: 44px; color: var(--soft); font-size: 14px; }
+  .top a, .top button { min-height: 44px; display: inline-flex; align-items: center; }
+  .top button { width: 44px; justify-content: flex-end; }
 
-  /* — Top bar (same as the workshop index) — */
-  .topbar {
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft);
-  }
-  .topbar a { text-decoration: none; }
-  .topbar a:hover { color: var(--ink); }
-  .dark-toggle {
-    background: transparent; border: 1px solid var(--line); color: var(--ink);
-    width: 30px; height: 30px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease; flex-shrink: 0;
-  }
-  .dark-toggle:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
-  hr { border: none; border-top: 1px solid var(--line); }
+  .hero { padding: 14px 0 26px; }
+  .hero .k { color: var(--soft); font-size: 15px; }
+  .hero .big { font-weight: 900; font-stretch: 75%; font-size: clamp(76px, 25vw, 148px); line-height: .88; letter-spacing: -.02em; margin: 6px 0 18px -3px; }
+  .up { color: var(--ink); font-weight: 600; }
+  .share { display: flex; gap: 2px; height: 14px; margin: 18px 0 16px; }
+  .share i { display: block; min-width: 5px; border-radius: 3px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .three b { display: block; font-weight: 800; font-stretch: 80%; font-size: 30px; line-height: 1.05; }
+  .three span { color: var(--soft); font-size: 13px; }
 
-  .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .intro h1 { font-weight: 700; font-size: clamp(2rem, 6vw, 2.75rem); letter-spacing: -0.02em; line-height: 1; }
-  .intro .sub { font-size: 0.74rem; color: var(--ink-soft); margin-top: 0.45rem; }
+  .accts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .acct { background: var(--card); border-radius: 18px; padding: 16px; display: block; }
+  .who { display: flex; gap: 12px; align-items: center; }
+  .who img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: var(--raise); }
+  .who b { display: block; font-weight: 700; font-size: 17px; line-height: 1.2; }
+  .who span { color: var(--soft); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+  .st { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px; margin-top: 16px; }
+  .st b { display: block; font-weight: 800; font-stretch: 80%; font-size: 25px; line-height: 1.05; }
+  .st span { color: var(--soft); font-size: 12.5px; }
+  .st em, .three em { font-style: normal; display: block; font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+  .spark { margin-top: 14px; position: relative; }
+  .bars { display: flex; align-items: flex-end; gap: 2px; height: 46px; }
+  .bars a { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+  .bars i { display: block; width: 100%; border-radius: 4px 4px 0 0; min-height: 2px; }
+  .bars a:hover i, .bars a:focus-visible i { filter: brightness(1.25); }
+  .cap { color: var(--faint); font-size: 12px; margin-top: 6px; display: flex; justify-content: space-between; gap: 8px; }
+  .line { width: 100%; height: 64px; display: block; overflow: visible; }
 
-  /* — Tabs — */
-  .tabs {
-    display: flex; gap: 1.25rem; border-bottom: 1px solid var(--line);
-    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab {
-    background: none; border: none; border-bottom: 2px solid transparent; color: var(--ink-faint);
-    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.55rem 0 0.6rem;
-    cursor: pointer; white-space: nowrap; margin-bottom: -1px; display: inline-flex; align-items: center; gap: 0.4rem;
-  }
-  .tab:hover { color: var(--ink-soft); }
-  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-  .badge {
-    font-size: 0.6rem; letter-spacing: 0.04em; background: var(--ink); color: var(--bg);
-    min-width: 1.3rem; height: 1.1rem; padding: 0 0.3rem; display: inline-flex; align-items: center; justify-content: center;
-  }
+  h2 { font-weight: 800; font-stretch: 80%; font-size: 30px; line-height: 1; margin: 40px 0 14px; letter-spacing: -.01em; }
+  .pick { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 12px; padding: 0 16px; scrollbar-width: none; }
+  .pick::-webkit-scrollbar { display: none; }
+  .pick button { flex: none; min-height: 40px; padding: 0 15px; border-radius: 20px; background: var(--card); color: var(--soft); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
+  .pick button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
 
-  .section-label {
-    font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-faint);
-    margin-bottom: 0.65rem; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
-  }
-  .panel { display: flex; flex-direction: column; gap: 1.6rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; }
+  @media (min-width: 620px) { .grid { grid-template-columns: repeat(5, 1fr); gap: 18px 12px; } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(6, 1fr); } }
+  .pic { position: relative; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--raise); display: block; }
+  .pic img, .pic .sp { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pic .sp { background: url(pulse-tt-covers.jpg) 0 0 / 900% 600%; }
+  .pic img.back { filter: blur(14px) brightness(.55); transform: scale(1.3); }
+  .pic img.fit { object-fit: contain; }
+  .pic .v { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 8px 7px; background: linear-gradient(transparent, rgba(0,0,0,.82)); color: #fff; font-weight: 800; font-stretch: 80%; font-size: 19px; line-height: 1; display: flex; align-items: baseline; justify-content: space-between; }
+  .pic .v small { font-weight: 600; font-size: 13px; font-stretch: 100%; display: inline-flex; gap: 3px; align-items: center; white-space: nowrap; }
+  .pic .g { position: absolute; top: 7px; right: 7px; background: #fff; color: #111; font-weight: 700; font-size: 12px; border-radius: 9px; padding: 2px 7px; }
+  .ti { font-size: 12.5px; line-height: 1.3; margin-top: 6px; color: var(--soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ti .dot { width: 7px; height: 7px; margin-right: 5px; vertical-align: 1px; }
+  .more { width: 100%; min-height: 48px; border-radius: 14px; background: var(--card); font-weight: 600; margin-top: 16px; }
 
-  /* — Buttons, chips, fields — */
-  .btn {
-    background: transparent; border: 1px solid var(--line); color: var(--ink);
-    font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.55rem 0.85rem;
-    cursor: pointer; white-space: nowrap; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; line-height: 1.2;
-  }
-  .btn:hover { border-color: var(--ink); }
-  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .btn.primary:hover { opacity: 0.88; }
-  .btn:disabled { opacity: 0.45; cursor: default; }
-  .btn.small { padding: 0.35rem 0.6rem; font-size: 0.6rem; }
-  .btn.warn { border-color: var(--ink); }
-  .btnrow { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
-
-  .filters { display: flex; gap: 0.9rem 1.4rem; flex-wrap: wrap; align-items: center; }
-  .chips { display: inline-flex; border: 1px solid var(--line); }
-  .chip {
-    background: transparent; border: none; border-left: 1px solid var(--line); color: var(--ink-soft);
-    font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.45rem 0.65rem; cursor: pointer; white-space: nowrap;
-  }
-  .chip:first-child { border-left: none; }
-  .chip:hover { color: var(--ink); background: var(--wash); }
-  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-  .scrollx { overflow-x: auto; max-width: 100%; scrollbar-width: none; }
-  .scrollx::-webkit-scrollbar { display: none; }
-
-  .field {
-    width: 100%; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px;
-    border: 1px solid var(--line); border-radius: 2px; padding: 0.55rem 0.65rem; outline: none;
-    transition: border-color 0.15s ease;
-  }
-  .field:focus { border-color: var(--ink-soft); }
-  .field::placeholder { color: var(--ink-faint); }
-  select.field { appearance: none; -webkit-appearance: none; background-image: none; }
-  label.lbl { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); min-width: 0; }
-
-  .status { font-size: 0.74rem; color: var(--ink-soft); min-height: 1.1em; }
-  .statusrow { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: -0.6rem; }
-  .statusrow .status { flex: 1; min-width: 0; }
-  .status.err { color: var(--ink); }
-  .status.err::before { content: '! '; font-weight: 700; }
-  .note { font-size: 0.76rem; color: var(--ink-soft); }
-  .note strong { color: var(--ink); font-weight: 500; }
-  .empty {
-    border: 1px dashed var(--line); padding: 1.25rem; font-size: 0.8rem; color: var(--ink-soft);
-    display: flex; flex-direction: column; gap: 0.9rem;
-  }
-
-  /* — Account blocks — */
-  .accts { display: flex; flex-direction: column; }
-  .acct { border-top: 1px solid var(--line); padding: 1rem 0.2rem 1.1rem; display: flex; flex-direction: column; gap: 0.85rem; }
-  .acct:last-child { border-bottom: 1px solid var(--line); }
-  .acct-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; }
-  .glyph { width: 34px; height: 34px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--ink); overflow: hidden; }
-  .glyph svg { width: 18px; height: 18px; }
-  .glyph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .acct-name { font-weight: 500; font-size: 1rem; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .acct-meta { font-size: 0.7rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .acct-meta a { text-decoration: none; }
-  .acct-meta a:hover { text-decoration: underline; }
-
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
-  .stat { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
-  .stat-k { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .stat-v { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
-  .stat-v.none { color: var(--ink-faint); font-weight: 400; }
-  .stat-d { font-size: 0.66rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-  .stat-d b { color: var(--ink); font-weight: 500; }
-  .stat-s { font-size: 0.6rem; color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  @media (max-width: 380px) {
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.8rem; }
-  }
-
-  /* — Trend (small multiples, one scale each) — */
-  .multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.1rem; }
-  .mult { border: 1px solid var(--line); padding: 0.8rem 0.85rem 0.55rem; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
-  .mult-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
-  .mult-name { font-size: 0.78rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mult-val { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .mult-d { font-size: 0.66rem; color: var(--ink-soft); }
-  .chart { position: relative; width: 100%; }
-  .chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; outline: none; }
-  .chart svg:focus-visible { outline: 1px solid var(--ink-soft); outline-offset: 2px; }
-  .chart .ax { font-size: 9.5px; fill: var(--ink-faint); font-family: inherit; }
-  .chart .grid { stroke: var(--line); stroke-width: 1; }
-  .chart .ln { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-  .chart .dot { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
-  .chart .xh { stroke: var(--ink-soft); stroke-width: 1; }
-  .tip {
-    position: absolute; top: 0; pointer-events: none; background: var(--bg); border: 1px solid var(--line);
-    padding: 0.3rem 0.5rem; font-size: 0.7rem; white-space: nowrap; box-shadow: 0 4px 14px rgba(12, 10, 9, 0.12);
-    display: none; z-index: 2;
-  }
-  .tip b { display: block; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
-  .tip span { color: var(--ink-soft); }
-  .one-point { font-size: 0.7rem; color: var(--ink-faint); padding: 0.4rem 0 0.5rem; }
-
-  /* — Check-in form — */
-  .log-acct { border-top: 1px solid var(--line); padding: 0.95rem 0 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
-  .log-acct:last-of-type { border-bottom: 1px solid var(--line); }
-  .log-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; }
-  @media (max-width: 560px) { .log-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .dateline { display: flex; gap: 0.75rem; align-items: end; flex-wrap: wrap; }
-  .dateline .lbl { width: 12rem; }
-
-  /* — History table — */
-  .tablewrap { overflow-x: auto; border: 1px solid var(--line); }
-  table { border-collapse: collapse; width: 100%; font-size: 0.74rem; font-variant-numeric: tabular-nums; }
-  th, td { padding: 0.5rem 0.6rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
-  th { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); font-weight: 400; }
-  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
-  tr:last-child td { border-bottom: none; }
-  td.src { color: var(--ink-faint); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; }
-  td .x { background: none; border: 1px solid transparent; color: var(--ink-faint); cursor: pointer; font-size: 0.66rem; padding: 0.15rem 0.4rem; }
-  td .x:hover { color: var(--ink); border-color: var(--line); }
-  td .x.arm { color: var(--bg); background: var(--ink); }
-
-  /* — Videos — */
-  .vids { display: flex; flex-direction: column; }
-  .vid {
-    display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0.85rem; align-items: start;
-    padding: 0.75rem 0.2rem; border-top: 1px solid var(--line); text-decoration: none; color: inherit;
-  }
-  .vid:last-child { border-bottom: 1px solid var(--line); }
-  a.vid:hover { background: var(--wash); }
-  .thumb { width: 112px; aspect-ratio: 16 / 9; background: var(--wash); border: 1px solid var(--line); overflow: hidden; position: relative; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .thumb .dur { position: absolute; right: 3px; bottom: 3px; background: rgba(12, 10, 9, 0.82); color: #f5f5f4; font-size: 0.58rem; padding: 0 0.25rem; }
-  .vid-title { font-size: 0.82rem; font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .vid-meta { font-size: 0.68rem; color: var(--ink-soft); margin-top: 0.25rem; }
-  .vid-nums { margin-top: 0.4rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; max-width: 22rem; font-variant-numeric: tabular-nums; }
-  .vid-nums span { display: flex; flex-direction: column; font-size: 0.8rem; font-weight: 500; line-height: 1.25; min-width: 0; }
-  .vid-nums em { font-style: normal; font-weight: 400; font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
-  .gain { font-size: 0.66rem; color: var(--ink-soft); margin-top: 0.15rem; }
-  .tag { font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--line); padding: 0 0.3rem; margin-left: 0.35rem; color: var(--ink-soft); }
-  @media (max-width: 420px) { .vid { grid-template-columns: 92px minmax(0, 1fr); } .thumb { width: 92px; } }
-
-  /* — Comments — */
-  .cmts { display: flex; flex-direction: column; }
-  .cmt { border-top: 1px solid var(--line); padding: 0.85rem 0.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
-  .cmt:last-child { border-bottom: 1px solid var(--line); }
-  .cmt-head { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; font-size: 0.72rem; }
-  .cmt-author { font-weight: 500; }
-  .cmt-when { color: var(--ink-faint); }
-  .new { font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; background: var(--ink); color: var(--bg); padding: 0.05rem 0.35rem; }
-  .cmt-text { font-size: 0.84rem; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
-  .cmt-text.open { -webkit-line-clamp: unset; display: block; }
-  .cmt-foot { font-size: 0.68rem; color: var(--ink-soft); display: flex; gap: 0.9rem; flex-wrap: wrap; }
-  .cmt-foot a { text-decoration: none; color: var(--ink); }
-  .cmt-foot a:hover { text-decoration: underline; }
-
-  /* — Setup — */
-  .set-acct { border-top: 1px solid var(--line); padding: 0.9rem 0; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr) minmax(0, 1.4fr) auto; grid-template-areas: "name plat hand rm"; gap: 0.55rem; align-items: end; }
-  .set-acct:last-of-type { border-bottom: 1px solid var(--line); }
-  .set-acct .a-name { grid-area: name; } .set-acct .a-plat { grid-area: plat; } .set-acct .a-hand { grid-area: hand; } .set-acct .a-rm { grid-area: rm; justify-self: end; height: 2.55rem; }
-  @media (max-width: 620px) { .set-acct { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name name" "plat rm" "hand hand"; } }
-  details { border: 1px solid var(--line); padding: 0.75rem 0.9rem; font-size: 0.78rem; color: var(--ink-soft); }
-  details summary { cursor: pointer; color: var(--ink); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; }
-  details ol { margin: 0.7rem 0 0 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; }
-  details code { color: var(--ink); background: var(--wash); padding: 0 0.25rem; }
-  .toggle { display: flex; gap: 0.55rem; align-items: center; font-size: 0.78rem; cursor: pointer; }
-  .toggle input { width: 16px; height: 16px; accent-color: var(--ink); }
-  .keyrow { display: flex; gap: 0.5rem; }
-  .keyrow .field { flex: 1; }
-
-  footer {
-    margin-top: auto; font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--ink-faint); text-align: center; padding-top: 1rem;
-  }
-
-  /* — Pull-to-refresh (same as the workshop index) — */
-  .ptr {
-    position: fixed; top: 0; left: 50%; margin-left: -18px; z-index: 9999; width: 36px; height: 36px;
-    display: flex; align-items: center; justify-content: center; border-radius: 50%;
-    background: var(--bg); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(12, 10, 9, 0.14);
-    opacity: 0; transform: translateY(-60px); pointer-events: none;
-  }
-  body.dark .ptr { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
-  .ptr.animate { transition: transform 0.25s ease, opacity 0.25s ease; }
-  .ptr-arrow { width: 16px; height: 16px; color: var(--ink-soft); transition: transform 0.2s ease, color 0.2s ease; }
-  .ptr.ready .ptr-arrow { transform: rotate(180deg); color: var(--ink); }
-  .ptr.spin .ptr-arrow { animation: ptr-spin 0.6s linear infinite; color: var(--ink); }
-  @keyframes ptr-spin { to { transform: rotate(360deg); } }
-
-  @media (forced-colors: active) {
-    .chart .ln { stroke: CanvasText; } .chart .dot { fill: CanvasText; }
-    .chip[aria-pressed="true"], .btn.primary, .badge, .new { forced-color-adjust: none; background: Highlight; color: HighlightText; }
-  }
+  .cm { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .cm .pic { border-radius: 8px; }
+  .cm .by { font-size: 13px; color: var(--soft); display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .cm .by b { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+  .cm p { font-size: 16px; line-height: 1.38; margin: 3px 0 5px; white-space: pre-line; overflow-wrap: anywhere; }
+  .cm .rp { font-size: 13.5px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+  .note { color: var(--faint); font-size: 13px; margin-top: 14px; }
+  .err { padding: 40px 0; color: var(--soft); }
+  @media (prefers-reduced-motion: no-preference) { .bars i { transition: filter .15s; } }
 </style>
 </head>
 <body>
-<div class="wrapper">
-
-  <div class="topbar">
-    <a href="index.html">← workshop</a>
-    <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
-    </button>
-  </div>
-
-  <hr>
-
-  <div class="intro">
-    <div>
-      <h1>pulse</h1>
-      <div class="sub" id="sub">views · subs · comments</div>
-    </div>
-  </div>
-
-  <nav class="tabs" role="tablist" id="tabs"></nav>
-
-  <main id="main" class="panel"></main>
-
-  <footer>dead zero records · content</footer>
+<div class="wrap">
+  <div class="top"><a href="index.html">← workshop</a><button id="mode" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button></div>
+  <main id="app"><p class="err">Loading your numbers…</p></main>
 </div>
-
-<input type="file" id="importFile" accept="application/json,.json" hidden>
-
 <script>
-(function () {
+(() => {
   'use strict';
+  const RAW = 'https://raw.githubusercontent.com/danstheproducer/workshop/pulse-data/';
+  const app = document.getElementById('app');
+  const ui = { who: 'all', sort: 'v', all: false, cWho: 'all', cAll: false };
+  let D = null, live = false;
 
-  /* ───────────────────────── storage ───────────────────────── */
-  const LS_DATA = 'dzr-pulse-v1';
-  const LS_KEY  = 'dzr-pulse-ytkey';
-  const LS_DARK = 'dzr-pulse-dark';
+  // data only ever goes in as text, never as markup
+  const h = (t, a, ...k) => { const e = document.createElement(t); for (const n in a || {}) { const v = a[n]; if (v == null || v === false) continue; if (n === 'class') e.className = v; else if (n === 'style') e.style.cssText = v; else if (n.startsWith('on')) e.addEventListener(n.slice(2), v); else e.setAttribute(n, v); } k.flat().forEach(c => c != null && c !== false && e.append(c)); return e; };
+  const full = n => Math.round(n || 0).toLocaleString('en-US');
+  const short = n => n < 10000 ? full(n) : n < 999500 ? (n / 1e3).toFixed(n < 99950 ? 1 : 0).replace(/\.0$/, '') + 'K' : (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+  const ago = iso => { const s = (Date.now() - Date.parse(iso)) / 1e3; return s < 90 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + 'h ago' : s < 86400 * 30 ? Math.round(s / 86400) + 'd ago' : new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  const dshort = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const acct = id => D.accounts.find(a => a.id === id);
+  const dot = id => h('i', { class: 'dot', style: 'background:var(--' + id + ')' });
+  const link = v => v.a === 'tt' ? 'https://www.tiktok.com/' + acct('tt').handle + '/video/' + v.id : (v.d && v.d <= 180 ? 'https://www.youtube.com/shorts/' : 'https://www.youtube.com/watch?v=') + v.id;
+  const out = { target: '_blank', rel: 'noopener' };
+  const sum = (l, k) => l.reduce((s, x) => s + (x[k] || 0), 0);
 
-  const PLATFORMS = {
-    youtube:   { label: 'YouTube',   subs: 'subscribers' },
-    tiktok:    { label: 'TikTok',    subs: 'followers' },
-    instagram: { label: 'Instagram', subs: 'followers' },
-    other:     { label: 'Other',     subs: 'followers' }
-  };
-  const METRICS = ['subs', 'views', 'comments', 'likes'];
-  const RANGES = [[7, '7d'], [30, '30d'], [90, '90d'], [null, 'all']];
+  // growth: today against the last earlier day on record
+  const F = { subs: 0, views: 1, comments: 2, likes: 3 };
+  function grew(id, key) { const H = D.history[id] || {}, d = Object.keys(H).sort(); if (d.length < 2) return null; const a = H[d[d.length - 2]], b = H[d[d.length - 1]]; return { n: b[F[key]] - a[F[key]], since: d[d.length - 2] }; }
+  const plus = g => g && g.n ? (g.n > 0 ? '+' : '−') + short(Math.abs(g.n)) : null;
+  const bubble = () => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 1.5C4.1 1.5 1 4 1 7.2c0 1.8 1 3.4 2.6 4.4L3.2 14.5l3.2-2.2c.5.1 1 .1 1.6.1 3.9 0 7-2.5 7-5.6S11.9 1.5 8 1.5z"/></svg>'; return t.content.firstChild; };
+  const gained = v => D.base && D.base.v[v.a + v.id] != null ? v.v - D.base.v[v.a + v.id] : D.base ? v.v : 0;
 
-  function defaults() {
-    return {
-      v: 1,
-      accounts: [],       // { id, name, platform, handle } — kept in the browser, never in this public file
-      snaps: [],          // { a, d:'YYYY-MM-DD', t:ISO, subs, views, comments, likes, videos, src }
-      videos: {},         // acctId → [{ id, title, pub, dur, views, comments, likes, thumb }]
-      vbase: {},          // acctId → { at, stats: { videoId: { views, comments, likes } } }
-      comments: {},       // acctId → [{ id, vid, author, text, pub, likes, replies }]
-      synced: {},         // acctId → ISO of last successful sync
-      lastSyncAll: null,
-      seenCommentsAt: null,
-      autoSync: true
-    };
-  }
-
-  let storageOK = true;
-  function load() {
-    const d = defaults();
-    let raw = null;
-    try { raw = localStorage.getItem(LS_DATA); } catch (e) { storageOK = false; }
-    if (!raw) return d;
-    try {
-      const j = JSON.parse(raw);
-      if (j && Array.isArray(j.accounts) && Array.isArray(j.snaps)) return Object.assign(d, j);
-    } catch (e) {}
-    return d;
-  }
-  function save() {
-    try { localStorage.setItem(LS_DATA, JSON.stringify(S)); storageOK = true; }
-    catch (e) { storageOK = false; }
-  }
-  function getKey() { try { return localStorage.getItem(LS_KEY) || ''; } catch (e) { return ''; } }
-  function setKey(k) { try { if (k) localStorage.setItem(LS_KEY, k); else localStorage.removeItem(LS_KEY); } catch (e) { storageOK = false; } }
-
-  let S = load();
-  const ui = { tab: 'overview', range: 30, metric: 'subs', hAcct: 'all', vAcct: null, vSort: 'new', cAcct: 'all', syncing: false, status: '', statusErr: false, logMsg: '' };
-
-  /* ───────────────────────── helpers ───────────────────────── */
-  function pad(n) { return String(n).padStart(2, '0'); }
-  function localDate(dt) { const x = dt ? new Date(dt) : new Date(); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); }
-  function today() { return localDate(); }
-  function dms(d) { return Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)); }
-  function addDays(d, n) { const t = new Date(dms(d) + n * 86400000); return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate()); }
-  function fmtDate(d) { return new Date(dms(d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }); }
-  function fmtDateLong(d) { return new Date(dms(d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
-  const compactF = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
-  function compact(n) { return n == null ? '—' : (Math.abs(n) < 10000 ? full(n) : compactF.format(n)); }
-  function full(n) { return n == null ? '—' : Math.round(n).toLocaleString('en-US'); }
-  function ago(iso) {
-    if (!iso) return '';
-    const s = (Date.now() - new Date(iso).getTime()) / 1000;
-    if (s < 60) return 'just now';
-    if (s < 3600) return Math.floor(s / 60) + ' min ago';
-    if (s < 86400) return Math.floor(s / 3600) + ' h ago';
-    if (s < 86400 * 14) return Math.floor(s / 86400) + ' d ago';
-    return fmtDateLong(localDate(iso));
-  }
-  function uid() { return 'a' + Math.random().toString(36).slice(2, 9); }
-  function acctById(id) { return S.accounts.find(a => a.id === id); }
-  function plat(a) { return PLATFORMS[a.platform] || PLATFORMS.other; }
-  function metricLabel(m, a) { return m === 'subs' ? (a ? plat(a).subs : 'subs / followers') : m; }
-
-  // Build DOM without ever passing data through innerHTML.
-  function h(tag, attrs, ...kids) {
-    const el = document.createElement(tag);
-    if (attrs) for (const k in attrs) {
-      const v = attrs[k];
-      if (v == null || v === false) continue;
-      if (k === 'class') el.className = v;
-      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-      else if (k === 'text') el.textContent = v;
-      else el.setAttribute(k, v === true ? '' : v);
+  function pic(v, mini) {
+    const p = h('span', { class: 'pic' });
+    if (v.a === 'tt') {
+      if (v.s != null) p.append(h('span', { class: 'sp', style: 'background-position:' + (v.s % 9) * 12.5 + '% ' + Math.floor(v.s / 9) * 20 + '%' }));
+      else if (v.th) p.append(h('img', { src: RAW + v.th, alt: '', loading: 'lazy' }));
+    } else {
+      const base = 'https://i.ytimg.com/vi/' + v.id + '/';
+      if (v.d && v.d <= 180) {
+        // Shorts: the upright cover when YouTube has one, else the normal one
+        const i = h('img', { src: base + (mini ? 'mqdefault' : 'oar2') + '.jpg', alt: '', loading: 'lazy', decoding: 'async' });
+        const fall = () => { if (!i.dataset.f) { i.dataset.f = 1; i.src = base + 'hq720.jpg'; } };
+        i.onerror = fall; i.onload = () => { if (i.naturalWidth <= 120) fall(); };
+        p.append(i);
+      } else p.append(h('img', { class: 'back', src: base + 'mqdefault.jpg', alt: '', loading: 'lazy' }), h('img', { class: 'fit', src: base + (mini ? 'mqdefault' : 'hq720') + '.jpg', alt: '', loading: 'lazy' }));
     }
-    for (const kid of kids.flat()) {
-      if (kid == null || kid === false) continue;
-      el.appendChild(typeof kid === 'string' || typeof kid === 'number' ? document.createTextNode(String(kid)) : kid);
-    }
-    return el;
-  }
-  // Static icons only (no data inside).
-  const GLYPH = {
-    youtube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>',
-    tiktok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.3-3.77"/><path d="M14 3.5c.5 2.6 2.4 4.3 5 4.5"/></svg>',
-    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>',
-    other: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/></svg>'
-  };
-  function glyph(a) {
-    const g = h('span', { class: 'glyph', 'aria-hidden': 'true' });
-    if (a.thumb && /^https:\/\//.test(a.thumb)) { g.appendChild(h('img', { src: a.thumb, alt: '', referrerpolicy: 'no-referrer' })); }
-    else g.innerHTML = GLYPH[a.platform] || GLYPH.other;
-    return g;
-  }
-  function profileUrl(a) {
-    const hd = (a.handle || '').trim();
-    if (a.platform === 'youtube') {
-      if (a.ytId) return 'https://www.youtube.com/channel/' + a.ytId;
-      const r = parseRef(hd); if (!r) return null;
-      return r.id ? 'https://www.youtube.com/channel/' + r.id : 'https://www.youtube.com/' + encodeURI(r.handle);
-    }
-    if (/^https:\/\//i.test(hd)) return hd;
-    const name = hd.replace(/^@/, '');
-    if (!name) return null;
-    if (a.platform === 'tiktok') return 'https://www.tiktok.com/@' + encodeURIComponent(name);
-    if (a.platform === 'instagram') return 'https://www.instagram.com/' + encodeURIComponent(name) + '/';
-    return null;
-  }
-  // "12,400" · "12.4k" · "1.2M" · "3 400" → number
-  function parseNum(s) {
-    s = String(s || '').trim().toLowerCase().replace(/[\s,]/g, '');
-    if (!s) return undefined;
-    const m = s.match(/^(-?\d+(?:\.\d+)?)([km])?$/);
-    if (!m) return NaN;
-    let n = parseFloat(m[1]);
-    if (m[2] === 'k') n *= 1e3; else if (m[2] === 'm') n *= 1e6;
-    return Math.round(n);
-  }
-
-  /* ───────────────────────── snapshots & math ───────────────────────── */
-  function upsertSnap(a, d, vals, src) {
-    let s = S.snaps.find(x => x.a === a && x.d === d);
-    if (!s) { s = { a, d }; S.snaps.push(s); }
-    for (const k in vals) if (vals[k] != null && !Number.isNaN(vals[k])) s[k] = vals[k];
-    s.t = new Date().toISOString();
-    s.src = s.src && s.src !== src ? 'both' : src;
-    S.snaps.sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
-  }
-  function series(acctId, m) {
-    return S.snaps.filter(s => s.a === acctId && s[m] != null).map(s => ({ d: s.d, v: s[m] }));
-  }
-  // Sum across accounts, carrying each account's last value forward — starting only
-  // once every account with data has begun, so a new account never shows up as growth.
-  function totalSeries(m) {
-    const per = S.accounts.map(a => series(a.id, m)).filter(s => s.length);
-    if (per.length < 2) return [];
-    const start = per.reduce((mx, s) => s[0].d > mx ? s[0].d : mx, '');
-    const dates = [...new Set(per.flatMap(s => s.map(p => p.d)))].filter(d => d >= start).sort();
-    return dates.map(d => ({ d, v: per.reduce((sum, s) => { let v = null; for (const p of s) { if (p.d <= d) v = p.v; else break; } return sum + (v || 0); }, 0) }));
-  }
-  function delta(pts, R) {
-    if (pts.length < 2) return null;
-    const last = pts[pts.length - 1];
-    let base = pts[0];
-    if (R != null) {
-      const cutoff = addDays(last.d, -R);
-      for (const p of pts) { if (p.d <= cutoff) base = p; else break; }
-    }
-    if (base.d === last.d) return null;
-    const fullRange = R != null && base.d <= addDays(last.d, -R);
-    return { d: last.v - base.v, since: base.d, last: last.d, label: fullRange ? (R + 'd') : ('since ' + fmtDate(base.d)) };
-  }
-  function windowPts(pts, R) {
-    if (R == null || !pts.length) return pts;
-    const cutoff = addDays(pts[pts.length - 1].d, -R);
-    let i = 0; while (i < pts.length - 1 && pts[i + 1].d <= cutoff) i++;
-    return pts.slice(i);
-  }
-  function arrow(d) { return d > 0 ? '▲ ' : d < 0 ? '▼ ' : '± '; }
-  function deltaText(dl) {
-    if (!dl) return null;
-    return [h('b', null, arrow(dl.d) + compact(Math.abs(dl.d))), ' · ' + dl.label];
-  }
-  // "in 30d" when the history covers the whole range, else how many days it does cover
-  function spanLabel(dl) { return dl.label.startsWith('since') ? 'in ' + Math.round((dms(dl.last) - dms(dl.since)) / 86400000) + 'd' : 'in ' + dl.label; }
-
-  /* ───────────────────────── YouTube Data API ───────────────────────── */
-  function parseRef(s) {
-    s = (s || '').trim();
-    if (!s) return null;
-    try { s = decodeURIComponent(s); } catch (e) {}
-    let m = s.match(/(UC[\w-]{22})/);
-    if (m) return { id: m[1] };
-    m = s.match(/@([^\s\/?#&]+)/);
-    if (m) return { handle: '@' + m[1] };
-    if (/^[^\s\/?#&.:][^\s\/?#&:]*$/.test(s)) return { handle: '@' + s };
-    return null;
-  }
-  function friendly(e) {
-    const r = (e && e.reason) || '', msg = (e && e.message) || String(e);
-    if (e && e.friendly) return e.friendly;
-    if (/API key not valid|keyInvalid|API_KEY_INVALID/i.test(msg + r)) return 'the API key isn’t valid — check it in setup';
-    if (/quota/i.test(r + msg)) return 'today’s YouTube quota is used up — it resets at midnight Pacific';
-    if (/accessNotConfigured|has not been used|is disabled/i.test(r + msg)) return 'YouTube Data API v3 isn’t turned on for this key’s project';
-    if (/referer|referrer/i.test(msg)) return 'the key’s website restriction is blocking this page — allow danstheproducer.github.io/*';
-    if (e && e.name === 'TypeError') return 'couldn’t reach YouTube — check the connection';
-    return msg;
-  }
-  async function yt(path, params, key) {
-    const u = new URL('https://www.googleapis.com/youtube/v3/' + path);
-    for (const k in params) if (params[k] != null && params[k] !== '') u.searchParams.set(k, params[k]);
-    u.searchParams.set('key', key);
-    const r = await fetch(u.toString());
-    let j = {};
-    try { j = await r.json(); } catch (e) {}
-    if (!r.ok) {
-      const er = (j && j.error) || {};
-      const reason = (er.errors && er.errors[0] && er.errors[0].reason) || (er.details && er.details[0] && er.details[0].reason) || er.status || '';
-      const err = new Error(er.message || ('HTTP ' + r.status));
-      err.reason = reason; err.status = r.status;
-      throw err;
-    }
-    return j;
-  }
-  function isoDur(s) {
-    const m = /P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(s || '');
-    if (!m) return null;
-    return (+(m[1] || 0)) * 86400 + (+(m[2] || 0)) * 3600 + (+(m[3] || 0)) * 60 + (+(m[4] || 0));
-  }
-  function fmtDur(sec) {
-    if (sec == null) return '';
-    const hh = Math.floor(sec / 3600), mm = Math.floor(sec % 3600 / 60), ss = sec % 60;
-    return hh ? hh + ':' + pad(mm) + ':' + pad(ss) : mm + ':' + pad(ss);
-  }
-  const num = v => v == null ? null : +v;
-
-  async function syncYouTube(a, key) {
-    const ref = a.ytId ? { id: a.ytId } : parseRef(a.handle);
-    if (!ref) throw { friendly: 'add its @handle or channel link in setup' };
-    const ch = await yt('channels', Object.assign({ part: 'snippet,statistics,contentDetails' }, ref.id ? { id: ref.id } : { forHandle: ref.handle }), key);
-    const c = ch.items && ch.items[0];
-    if (!c) throw { friendly: 'no channel found for ' + (ref.handle || ref.id) + ' — check the handle in setup' };
-    a.ytId = c.id;
-    a.uploads = c.contentDetails && c.contentDetails.relatedPlaylists && c.contentDetails.relatedPlaylists.uploads;
-    a.ytTitle = c.snippet && c.snippet.title;
-    const th = c.snippet && c.snippet.thumbnails;
-    a.thumb = th && ((th.default && th.default.url) || (th.medium && th.medium.url)) || null;
-    const st = c.statistics || {};
-
-    // every public upload (up to 500)
-    const ids = [];
-    let token = '';
-    if (a.uploads) {
-      for (let p = 0; p < 10; p++) {
-        let pl;
-        try { pl = await yt('playlistItems', { part: 'contentDetails', playlistId: a.uploads, maxResults: 50, pageToken: token }, key); }
-        catch (e) { if (e.status === 404) break; throw e; }
-        (pl.items || []).forEach(it => it.contentDetails && ids.push(it.contentDetails.videoId));
-        token = pl.nextPageToken;
-        if (!token) break;
-      }
-    }
-    const vids = [];
-    for (let i = 0; i < ids.length; i += 50) {
-      const vr = await yt('videos', { part: 'snippet,statistics,contentDetails', id: ids.slice(i, i + 50).join(','), maxResults: 50 }, key);
-      (vr.items || []).forEach(v => {
-        const sn = v.snippet || {}, s2 = v.statistics || {}, tn = sn.thumbnails || {};
-        vids.push({
-          id: v.id, title: sn.title || '(untitled)', pub: sn.publishedAt, dur: isoDur(v.contentDetails && v.contentDetails.duration),
-          views: num(s2.viewCount), comments: num(s2.commentCount), likes: num(s2.likeCount),
-          thumb: (tn.medium && tn.medium.url) || (tn.default && tn.default.url) || null
-        });
-      });
-    }
-    vids.sort((x, y) => (y.pub || '').localeCompare(x.pub || ''));
-
-    // keep the last sync from an earlier day as the baseline for "gained since"
-    const old = S.videos[a.id], oldAt = S.synced[a.id];
-    if (old && oldAt && localDate(oldAt) !== today()) {
-      const stats = {};
-      old.forEach(v => { stats[v.id] = { views: v.views, comments: v.comments, likes: v.likes }; });
-      S.vbase[a.id] = { at: oldAt, stats };
-    }
-    S.videos[a.id] = vids;
-
-    // latest comments across the whole channel (merged with what we already had)
-    try {
-      const cr = await yt('commentThreads', { part: 'snippet', allThreadsRelatedToChannelId: a.ytId, maxResults: 50, order: 'time', textFormat: 'plainText' }, key);
-      const got = (cr.items || []).map(t => {
-        const sn = t.snippet || {}, tl = (sn.topLevelComment && sn.topLevelComment.snippet) || {};
-        return { id: t.id, vid: sn.videoId || tl.videoId, author: tl.authorDisplayName || 'someone', text: tl.textOriginal || tl.textDisplay || '', pub: tl.publishedAt, likes: num(tl.likeCount), replies: num(sn.totalReplyCount) };
-      });
-      const byId = new Map((S.comments[a.id] || []).map(x => [x.id, x]));
-      got.forEach(x => byId.set(x.id, x));
-      S.comments[a.id] = [...byId.values()].sort((x, y) => (y.pub || '').localeCompare(x.pub || '')).slice(0, 150);
-    } catch (e) {
-      if (!/commentsDisabled|forbidden/i.test(e.reason || '')) throw e;
-    }
-
-    const sum = k => vids.length ? vids.reduce((s, v) => s + (v[k] || 0), 0) : null;
-    upsertSnap(a.id, today(), {
-      subs: st.hiddenSubscriberCount ? null : num(st.subscriberCount),
-      // the channel total lags the videos by a day or more, so take whichever is ahead
-      views: Math.max(num(st.viewCount) || 0, sum('views') || 0),
-      comments: sum('comments'),
-      likes: sum('likes'),
-      videos: num(st.videoCount)
-    }, 'api');
-    S.synced[a.id] = new Date().toISOString();
-  }
-
-  function syncable() { return S.accounts.filter(a => a.platform === 'youtube' && (a.ytId || parseRef(a.handle))); }
-
-  async function syncAll() {
-    const key = getKey();
-    if (!key) { setStatus('add a YouTube API key in setup to sync', true); return; }
-    const list = syncable();
-    if (!list.length) { setStatus('add the YouTube @handles in setup to sync', true); return; }
-    if (ui.syncing) return;
-    ui.syncing = true; setStatus('syncing ' + list.length + ' channel' + (list.length > 1 ? 's' : '') + '…');
-    const errs = [];
-    for (const a of list) {
-      try { await syncYouTube(a, key); }
-      catch (e) { errs.push(a.name + ': ' + friendly(e)); }
-    }
-    ui.syncing = false;
-    if (errs.length < list.length) S.lastSyncAll = new Date().toISOString();
-    save();
-    if (errs.length) setStatus(errs.join(' · '), true, true);
-    else setStatus('synced ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), false, true);
-    render();
-  }
-  function setStatus(msg, err, silent) {
-    ui.status = msg; ui.statusErr = !!err;
-    if (!silent) { const el = document.getElementById('status'); if (el) { el.textContent = msg; el.className = 'status' + (err ? ' err' : ''); el.style.display = ''; } }
-  }
-
-  /* ───────────────────────── chart ───────────────────────── */
-  const NS = 'http://www.w3.org/2000/svg';
-  function sv(tag, attrs) { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); return el; }
-
-  function drawChart(host, pts, name) {
-    host.textContent = '';
-    if (pts.length < 2) {
-      host.appendChild(h('div', { class: 'one-point' }, pts.length ? 'one check-in so far — the line starts with the next one' : 'no numbers yet'));
-      return;
-    }
-    const W = Math.max(240, Math.round(host.clientWidth || 300)), H = 124, pl = 5, pr = 5, pt = 18, pb = 30;
-    const xs = pts.map(p => dms(p.d)), vs = pts.map(p => p.v);
-    const x0 = xs[0], x1 = xs[xs.length - 1];
-    const vmin = Math.min(...vs), vmax = Math.max(...vs);
-    let y0 = vmin, y1 = vmax;
-    if (y0 === y1) { const p = Math.max(1, Math.abs(y0) * 0.05); y0 -= p; y1 += p; }
-    else { const p = (y1 - y0) * 0.14; y0 -= p; y1 += p; }
-    if (vmin >= 0 && y0 < 0) y0 = 0;
-    const X = t => pl + (t - x0) / (x1 - x0 || 1) * (W - pl - pr);
-    const Y = v => pt + (1 - (v - y0) / (y1 - y0)) * (H - pt - pb);
-
-    const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img', tabindex: '0' });
-    svg.setAttribute('aria-label', name + ': ' + full(vs[0]) + ' on ' + fmtDate(pts[0].d) + ' to ' + full(vs[vs.length - 1]) + ' on ' + fmtDate(pts[pts.length - 1].d));
-
-    // recessive guides at the data's high and low, labelled
-    const iMax = vs.lastIndexOf(vmax), iMin = vs.indexOf(vmin);
-    [[vmax, 'hi', iMax], [vmin, 'lo', iMin]].forEach(([v, k, idx], i) => {
-      if (i === 1 && vmin === vmax) return;
-      const y = Y(v);
-      svg.appendChild(sv('line', { x1: 0, x2: W, y1: y, y2: y, class: 'grid', 'stroke-dasharray': k === 'hi' ? '2 3' : '0' }));
-      const right = X(xs[idx]) < W / 2;   // the point is on the left → label on the right
-      const t = sv('text', { x: right ? W : 0, y: k === 'hi' ? y - 5 : y + 12, class: 'ax', 'text-anchor': right ? 'end' : 'start' });
-      t.textContent = compact(v); svg.appendChild(t);
-    });
-    const tl = sv('text', { x: 0, y: H - 3, class: 'ax' }); tl.textContent = fmtDate(pts[0].d); svg.appendChild(tl);
-    const tr = sv('text', { x: W, y: H - 3, class: 'ax', 'text-anchor': 'end' }); tr.textContent = fmtDate(pts[pts.length - 1].d); svg.appendChild(tr);
-
-    const d = pts.map((p, i) => (i ? 'L' : 'M') + X(xs[i]).toFixed(1) + ' ' + Y(p.v).toFixed(1)).join(' ');
-    svg.appendChild(sv('path', { d, class: 'ln' }));
-    const showAll = pts.length <= 24;
-    pts.forEach((p, i) => { if (showAll || i === pts.length - 1) svg.appendChild(sv('circle', { cx: X(xs[i]), cy: Y(p.v), r: 4, class: 'dot' })); });
-
-    const xh = sv('line', { x1: 0, x2: 0, y1: pt - 6, y2: H - pb, class: 'xh', visibility: 'hidden' });
-    const hov = sv('circle', { r: 5, class: 'dot', visibility: 'hidden' });
-    svg.appendChild(xh); svg.appendChild(hov);
-    host.appendChild(svg);
-
-    const tip = h('div', { class: 'tip', role: 'status' });
-    host.appendChild(tip);
-    let cur = -1;
-    function show(i) {
-      cur = Math.max(0, Math.min(pts.length - 1, i));
-      const px = X(xs[cur]), py = Y(pts[cur].v);
-      xh.setAttribute('x1', px); xh.setAttribute('x2', px); xh.setAttribute('visibility', 'visible');
-      hov.setAttribute('cx', px); hov.setAttribute('cy', py); hov.setAttribute('visibility', 'visible');
-      tip.textContent = '';
-      tip.appendChild(h('b', null, full(pts[cur].v)));
-      tip.appendChild(h('span', null, fmtDateLong(pts[cur].d)));
-      tip.style.display = 'block';
-      const scale = svg.getBoundingClientRect().width / W || 1;
-      const tw = tip.offsetWidth, hw = host.clientWidth;
-      let left = px * scale + 10; if (left + tw > hw) left = px * scale - tw - 10;
-      tip.style.left = Math.max(0, left) + 'px';
-    }
-    function hide() { cur = -1; tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); hov.setAttribute('visibility', 'hidden'); }
-    function nearest(clientX) {
-      const r = svg.getBoundingClientRect(); const x = (clientX - r.left) * (W / r.width);
-      let bi = 0, bd = Infinity; xs.forEach((t, i) => { const dd = Math.abs(X(t) - x); if (dd < bd) { bd = dd; bi = i; } });
-      return bi;
-    }
-    svg.addEventListener('pointermove', e => show(nearest(e.clientX)));
-    svg.addEventListener('pointerdown', e => show(nearest(e.clientX)));
-    svg.addEventListener('pointerleave', hide);
-    svg.addEventListener('blur', hide);
-    svg.addEventListener('focus', () => show(pts.length - 1));
-    svg.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') { show((cur < 0 ? pts.length : cur) - 1); e.preventDefault(); }
-      else if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); }
-      else if (e.key === 'Escape') hide();
-    });
-  }
-
-  /* ───────────────────────── views ───────────────────────── */
-  const main = document.getElementById('main');
-  const tabsEl = document.getElementById('tabs');
-  const pendingCharts = [];
-
-  function newCommentCount() {
-    const seen = S.seenCommentsAt || '';
-    let n = 0;
-    for (const id in S.comments) (S.comments[id] || []).forEach(c => { if (seen && c.pub > seen) n++; });
-    return n;
-  }
-  function latestCommentAt() {
-    let m = '';
-    for (const id in S.comments) (S.comments[id] || []).forEach(c => { if ((c.pub || '') > m) m = c.pub; });
-    return m;
-  }
-
-  function renderTabs() {
-    tabsEl.textContent = '';
-    const nNew = newCommentCount();
-    [['overview', 'overview'], ['log', 'log'], ['videos', 'videos'], ['comments', 'comments'], ['setup', 'setup']].forEach(([id, label]) => {
-      const b = h('button', { class: 'tab', role: 'tab', 'aria-selected': ui.tab === id ? 'true' : 'false', onclick: () => go(id) }, label);
-      if (id === 'comments' && nNew) b.appendChild(h('span', { class: 'badge', 'aria-label': nNew + ' new' }, String(nNew)));
-      tabsEl.appendChild(b);
-    });
-  }
-  function go(tab) {
-    if (ui.tab === 'comments' && tab !== 'comments') { const m = latestCommentAt(); if (m) { S.seenCommentsAt = m; save(); } }
-    ui.tab = tab; ui.logMsg = '';
-    render();
-    window.scrollTo({ top: 0 });
-  }
-
-  function renderSub() {
-    const el = document.getElementById('sub');
-    const n = S.accounts.length;
-    const bits = [n + ' account' + (n === 1 ? '' : 's')];
-    if (S.lastSyncAll) bits.push('synced ' + ago(S.lastSyncAll));
-    const lastSnap = S.snaps.length ? S.snaps.reduce((m, s) => s.t > m ? s.t : m, '') : null;
-    if (lastSnap) bits.push('updated ' + ago(lastSnap));
-    el.textContent = 'views · subs · comments — ' + bits.join(' · ');
-  }
-
-  function filterRow(withMetric) {
-    const row = h('div', { class: 'filters' });
-    const rc = h('div', { class: 'chips', role: 'group', 'aria-label': 'time range' });
-    RANGES.forEach(([r, l]) => rc.appendChild(h('button', { class: 'chip', 'aria-pressed': ui.range === r ? 'true' : 'false', onclick: () => { ui.range = r; render(); } }, l)));
-    row.appendChild(h('div', { class: 'scrollx' }, rc));
-    if (withMetric) {
-      const mc = h('div', { class: 'chips', role: 'group', 'aria-label': 'metric' });
-      METRICS.forEach(m => mc.appendChild(h('button', { class: 'chip', 'aria-pressed': ui.metric === m ? 'true' : 'false', onclick: () => { ui.metric = m; render(); } }, m)));
-      row.appendChild(h('div', { class: 'scrollx' }, mc));
-    }
-    return row;
-  }
-
-  function statusRow(extra) {
-    const b = syncButton();
-    if (!b && !extra && !ui.status) return h('div', { id: 'status', class: 'status', style: 'display:none' });
-    return h('div', { class: 'statusrow' },
-      h('div', { id: 'status', class: 'status' + (ui.statusErr ? ' err' : '') }, ui.status),
-      h('div', { class: 'btnrow' }, extra || null, b));
-  }
-  function syncButton() {
-    if (!getKey() || !syncable().length) return null;
-    return h('button', { class: 'btn', disabled: ui.syncing, onclick: syncAll }, ui.syncing ? 'syncing…' : 'sync youtube');
-  }
-
-  function viewOverview() {
-    const p = h('div', { class: 'panel' });
-    p.appendChild(filterRow(true));
-    p.appendChild(statusRow());
-
-    if (!S.accounts.length) {
-      p.appendChild(h('div', { class: 'empty' },
-        h('div', null, 'No accounts on this device yet. Import your pulse file and everything fills in, or add accounts by hand.'),
-        h('div', { class: 'btnrow' },
-          h('button', { class: 'btn primary', onclick: () => document.getElementById('importFile').click() }, 'import file'),
-          h('button', { class: 'btn', onclick: () => go('setup') }, 'add by hand')),
-        h('span', { id: 'bkmsg', class: 'status' })));
-      return p;
-    }
-    if (!S.snaps.length) {
-      const key = getKey();
-      p.appendChild(h('div', { class: 'empty' },
-        h('div', null, 'No numbers yet. Log today’s subs, views and comments for each account — or add a YouTube API key in setup and the YouTube channels fill in by themselves.'),
-        h('div', { class: 'btnrow' },
-          h('button', { class: 'btn primary', onclick: () => go('log') }, 'log a check-in'),
-          h('button', { class: 'btn', onclick: () => go('setup') }, key ? 'setup' : 'add youtube key'))));
-    }
-
-    // accounts
-    const sec = h('section', null, h('div', { class: 'section-label' }, h('span', null, 'accounts'), h('span', null, ui.range ? 'change · last ' + ui.range + ' days' : 'change · all time')));
-    const list = h('div', { class: 'accts' });
-    S.accounts.forEach(a => {
-      const url = profileUrl(a);
-      const meta = [];
-      const ref = a.platform === 'youtube' ? parseRef(a.handle) : null;
-      const hd = a.platform === 'youtube' ? ((ref && ref.handle) || a.ytTitle || (ref ? 'channel' : '')) : (a.handle || '');
-      const metaEl = h('div', { class: 'acct-meta' });
-      if (url) metaEl.appendChild(h('a', { href: url, target: '_blank', rel: 'noopener' }, (hd || plat(a).label) + ' ↗'));
-      else metaEl.appendChild(document.createTextNode(plat(a).label + (a.platform === 'youtube' ? ' · add its @handle in setup' : '')));
-      const lastS = [...S.snaps].reverse().find(s => s.a === a.id);
-      if (S.synced[a.id]) meta.push('synced ' + ago(S.synced[a.id]));
-      else if (lastS) meta.push('logged ' + ago(lastS.t));
-      if (lastS && lastS.videos != null) meta.push(lastS.videos + ' videos');
-      if (meta.length) metaEl.appendChild(document.createTextNode(' · ' + meta.join(' · ')));
-
-      const stats = h('div', { class: 'stats' });
-      METRICS.forEach(m => {
-        const pts = series(a.id, m);
-        const last = pts.length ? pts[pts.length - 1].v : null;
-        const dl = delta(pts, ui.range);
-        stats.appendChild(h('div', { class: 'stat', title: last != null ? full(last) + ' ' + metricLabel(m, a) : '' },
-          h('div', { class: 'stat-k' }, metricLabel(m, a)),
-          h('div', { class: 'stat-v' + (last == null ? ' none' : '') }, compact(last)),
-          h('div', { class: 'stat-d' }, dl ? h('b', null, arrow(dl.d) + compact(Math.abs(dl.d))) : (pts.length ? '—' : '')),
-          h('div', { class: 'stat-s', title: dl ? 'since ' + fmtDateLong(dl.since) : '' }, dl ? spanLabel(dl) : (pts.length === 1 ? 'first log' : ''))));
-      });
-      list.appendChild(h('div', { class: 'acct' },
-        h('div', { class: 'acct-head' }, glyph(a), h('div', { style: 'min-width:0' }, h('div', { class: 'acct-name' }, a.name), metaEl)),
-        stats));
-    });
-    sec.appendChild(list);
-    p.appendChild(sec);
-
-    // trend — one small chart per account, each on its own scale
-    if (S.snaps.length) {
-      const m = ui.metric;
-      const tsec = h('section', null, h('div', { class: 'section-label' }, h('span', null, 'trend · ' + m), h('span', null, ui.range ? 'last ' + ui.range + ' days' : 'all time')));
-      const grid = h('div', { class: 'multiples' });
-      const items = [];
-      const tot = totalSeries(m);
-      if (tot.length) items.push({ name: 'all accounts', pts: tot, note: 'sum' });
-      S.accounts.forEach(a => { const s = series(a.id, m); if (s.length) items.push({ name: a.name, pts: s, label: metricLabel(m, a) }); });
-      if (!items.length) grid.appendChild(h('div', { class: 'note' }, 'No ' + m + ' logged yet.'));
-      items.forEach(it => {
-        const w = windowPts(it.pts, ui.range);
-        const last = it.pts[it.pts.length - 1].v;
-        const dl = delta(it.pts, ui.range);
-        const host = h('div', { class: 'chart' });
-        grid.appendChild(h('div', { class: 'mult' },
-          h('div', { class: 'mult-head' }, h('div', { class: 'mult-name' }, it.name), h('div', { class: 'mult-val', title: full(last) }, compact(last))),
-          h('div', { class: 'mult-d' }, deltaText(dl) || (it.note ? 'total of every account' : '')),
-          host));
-        pendingCharts.push(() => drawChart(host, w, it.name + ' ' + m));
-      });
-      tsec.appendChild(grid);
-      p.appendChild(tsec);
-    }
-    if (!storageOK) p.appendChild(h('div', { class: 'status err' }, 'this browser isn’t saving — export a backup in setup before closing'));
     return p;
   }
 
-  function viewLog() {
-    const p = h('div', { class: 'panel' });
-    if (!S.accounts.length) { p.appendChild(h('div', { class: 'empty' }, h('div', null, 'Add an account first.'), h('div', { class: 'btnrow' }, h('button', { class: 'btn primary', onclick: () => go('setup') }, 'open setup')))); return p; }
-    const form = h('form', { onsubmit: e => { e.preventDefault(); saveCheckin(form); } });
-    const dateIn = h('input', { class: 'field', type: 'date', name: 'date', value: today(), max: today(), required: true });
-    form.appendChild(h('div', { class: 'section-label' }, h('span', null, 'check-in'), h('span', null, 'blank = leave as is · 12.4k works')));
-    form.appendChild(h('div', { class: 'dateline' }, h('label', { class: 'lbl' }, 'date', dateIn)));
-    const wrap = h('div', { style: 'margin-top: 0.9rem' });
-    S.accounts.forEach(a => {
-      const last = {};
-      METRICS.forEach(m => { const s = series(a.id, m); if (s.length) last[m] = s[s.length - 1].v; });
-      const url = profileUrl(a);
-      const grid = h('div', { class: 'log-grid' });
-      METRICS.forEach(m => grid.appendChild(h('label', { class: 'lbl' }, metricLabel(m, a),
-        h('input', { class: 'field', type: 'text', inputmode: 'decimal', autocomplete: 'off', name: a.id + '__' + m, placeholder: last[m] != null ? full(last[m]) : '' }))));
-      wrap.appendChild(h('div', { class: 'log-acct' },
-        h('div', { class: 'acct-head' }, glyph(a),
-          h('div', { style: 'min-width:0' }, h('div', { class: 'acct-name' }, a.name),
-            h('div', { class: 'acct-meta' }, url ? h('a', { href: url, target: '_blank', rel: 'noopener' }, 'open ' + plat(a).label + ' ↗') : plat(a).label))),
-        grid));
-    });
-    form.appendChild(wrap);
-    form.appendChild(h('div', { class: 'btnrow', style: 'margin-top: 1rem' },
-      h('button', { class: 'btn primary', type: 'submit' }, 'save check-in'),
-      h('span', { id: 'logmsg', class: 'status' }, ui.logMsg)));
-    p.appendChild(form);
+  function hero() {
+    const A = D.accounts, t = k => sum(A, k), g = k => { const l = A.map(a => grew(a.id, k)).filter(Boolean); return l.length ? { n: sum(l, 'n'), since: l.map(x => x.since).sort()[0] } : null; };
+    const gv = g('views');
+    return h('section', { class: 'hero' },
+      h('div', { class: 'k' }, 'Total views'),
+      h('div', { class: 'big num' }, full(t('views'))),
+      h('div', { class: 'k' }, plus(gv) ? h('span', { class: 'up' }, plus(gv) + ' since ' + dshort(gv.since) + ' · ') : null, 'updated ' + ago(D.updated)),
+      h('div', { class: 'share', role: 'img', 'aria-label': A.map(a => a.name + ' ' + full(a.views) + ' views').join(', ') }, [...A].sort((x, y) => y.views - x.views).map(a => h('i', { style: 'flex:' + Math.max(a.views, 1) + ';background:var(--' + a.id + ')', title: a.name + ' · ' + full(a.views) }))),
+      h('div', { class: 'three' }, [['subs', 'followers'], ['comments', 'comments'], ['likes', 'likes']].map(([k, l]) => h('div', null, h('b', { class: 'num' }, full(t(k))), h('span', null, l), plus(g(k)) ? h('em', null, plus(g(k))) : null))));
+  }
 
-    // history (also the table view of every chart)
-    const hs = h('section');
-    const fc = h('div', { class: 'chips', role: 'group', 'aria-label': 'account' });
-    [['all', 'all']].concat(S.accounts.map(a => [a.id, a.name])).forEach(([id, l]) =>
-      fc.appendChild(h('button', { class: 'chip', 'aria-pressed': ui.hAcct === id ? 'true' : 'false', onclick: () => { ui.hAcct = id; render(); } }, l)));
-    hs.appendChild(h('div', { class: 'section-label' }, h('span', null, 'history'), h('span', null, S.snaps.length + ' entries')));
-    hs.appendChild(h('div', { class: 'scrollx', style: 'margin-bottom: 0.7rem' }, fc));
-    const rows = S.snaps.filter(s => ui.hAcct === 'all' || s.a === ui.hAcct).slice().reverse();
-    if (!rows.length) hs.appendChild(h('div', { class: 'note' }, 'Nothing logged yet.'));
-    else {
-      const tb = h('tbody');
-      rows.forEach(s => {
-        const a = acctById(s.a);
-        const x = h('button', { class: 'x', 'aria-label': 'delete this entry', title: 'delete' }, '×');
-        let armed = null;
-        x.addEventListener('click', () => {
-          if (!armed) { x.classList.add('arm'); x.textContent = 'delete?'; armed = setTimeout(() => { armed = null; x.classList.remove('arm'); x.textContent = '×'; }, 3000); return; }
-          clearTimeout(armed);
-          S.snaps = S.snaps.filter(y => y !== s); save(); render();
-        });
-        tb.appendChild(h('tr', null,
-          h('td', null, fmtDateLong(s.d)),
-          h('td', null, a ? a.name : s.a),
-          ...METRICS.map(m => h('td', { title: s[m] != null ? full(s[m]) : '' }, s[m] != null ? full(s[m]) : '—')),
-          h('td', { class: 'src' }, s.src || ''),
-          h('td', null, x)));
-      });
-      hs.appendChild(h('div', { class: 'tablewrap' }, h('table', null,
-        h('thead', null, h('tr', null, h('th', null, 'date'), h('th', null, 'account'), ...METRICS.map(m => h('th', null, m)), h('th', null, 'src'), h('th', null, ''))),
-        tb)));
+  function spark(a) {
+    const H = D.history[a.id] || {}, d = Object.keys(H).sort();
+    if (d.length >= 3) {          // enough days: the real growth line
+      const L = d.slice(-60), v = L.map(x => H[x][1]), lo = Math.min(...v), hi = Math.max(...v), W = 300, Y = x => 58 - (hi === lo ? .5 : (x - lo) / (hi - lo)) * 52, X = i => 4 + i * (W - 8) / (L.length - 1);
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 300 64'); s.setAttribute('class', 'line'); s.setAttribute('role', 'img'); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('aria-label', 'views from ' + full(v[0]) + ' to ' + full(v[v.length - 1]));
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', v.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x).toFixed(1)).join('')); p.setAttribute('style', 'fill:none;stroke:var(--' + a.id + ');stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke'); s.append(p);
+      const cap = h('div', { class: 'cap num' }), rest = () => cap.replaceChildren(h('span', null, dshort(L[0]) + ' · ' + full(v[0])), h('span', null, dshort(L[L.length - 1]) + ' · ' + full(v[v.length - 1]) + ' views')); rest();
+      s.style.touchAction = 'pan-y'; s.addEventListener('pointermove', e => { const r = s.getBoundingClientRect(), i = Math.max(0, Math.min(L.length - 1, Math.round((e.clientX - r.left) / r.width * (L.length - 1)))); cap.replaceChildren(h('span', null, dshort(L[i])), h('span', null, full(v[i]) + ' views')); }); s.addEventListener('pointerleave', rest);
+      return h('div', { class: 'spark' }, s, cap);
     }
-    p.appendChild(hs);
-    return p;
+    const L = D.videos.filter(v => v.a === a.id).slice(0, 14).reverse(), m = Math.max(1, ...L.map(v => v.v));
+    return h('div', { class: 'spark' }, h('div', { class: 'bars' }, L.map(v => h('a', { href: link(v), ...out, title: v.t + ' · ' + full(v.v) + ' views', 'aria-label': v.t + ', ' + full(v.v) + ' views' }, h('i', { style: 'height:' + Math.max(4, v.v / m * 100) + '%;background:var(--' + a.id + ')' })))), h('div', { class: 'cap num' }, h('span', null, 'Views, last ' + L.length + ' videos'), h('span', null, 'best ' + full(m))));
   }
 
-  function saveCheckin(form) {
-    const fd = new FormData(form);
-    const d = fd.get('date') || today();
-    let n = 0; const bad = [];
-    S.accounts.forEach(a => {
-      const vals = {}; let any = false;
-      METRICS.forEach(m => {
-        const raw = fd.get(a.id + '__' + m);
-        const v = parseNum(raw);
-        if (v === undefined) return;
-        if (Number.isNaN(v) || v < 0) { bad.push(a.name + ' ' + m); return; }
-        vals[m] = v; any = true;
-      });
-      if (any) { upsertSnap(a.id, d, vals, 'manual'); n++; }
-    });
-    if (bad.length) { ui.logMsg = 'not a number: ' + bad.join(', '); const el = document.getElementById('logmsg'); if (el) { el.textContent = ui.logMsg; el.className = 'status err'; } if (!n) return; }
-    if (!n && !bad.length) { ui.logMsg = 'type at least one number'; const el = document.getElementById('logmsg'); if (el) el.textContent = ui.logMsg; return; }
-    save();
-    ui.logMsg = 'saved ' + n + ' account' + (n === 1 ? '' : 's') + ' for ' + fmtDateLong(d) + (bad.length ? ' · skipped: ' + bad.join(', ') : '');
-    render();
+  const accounts = () => h('section', { class: 'accts' }, D.accounts.map(a => h('div', { class: 'acct' },
+    h('a', { class: 'who', href: (a.platform === 'tiktok' ? 'https://www.tiktok.com/' : 'https://www.youtube.com/') + a.handle, ...out },
+      h('img', { src: a.avatar, alt: '', referrerpolicy: 'no-referrer' }), h('div', null, h('b', null, a.name), h('span', null, dot(a.id), (a.platform === 'tiktok' ? 'TikTok' : 'YouTube') + ' · ' + a.count + ' videos'))),
+    h('div', { class: 'st' }, [['subs', a.platform === 'tiktok' ? 'followers' : 'subs'], ['views', 'views'], ['comments', 'comments'], ['likes', 'likes']].map(([k, l]) => h('div', null, h('b', { class: 'num', title: full(a[k]) }, short(a[k])), h('span', null, l), plus(grew(a.id, k)) ? h('em', null, plus(grew(a.id, k))) : null))),
+    spark(a))));
+
+  const chips = (cur, set, list) => h('div', { class: 'pick' }, list.map(([id, l, d]) => h('button', { 'aria-pressed': String(cur === id), onclick: () => set(id) }, d ? dot(d) : null, l)));
+  const whoList = ids => [['all', 'All'], ...D.accounts.filter(a => ids.includes(a.id)).map(a => [a.id, a.name.replace(/^(The|El) /, ''), a.id])];
+
+  function videos() {
+    const s = h('section'), L = D.videos.filter(v => ui.who === 'all' || v.a === ui.who);
+    const by = { v: (x, y) => y.v - x.v, n: (x, y) => y.p.localeCompare(x.p), c: (x, y) => y.c - x.c || y.v - x.v, g: (x, y) => gained(y) - gained(x) };
+    L.sort(by[ui.sort]);
+    const n = ui.all ? L.length : 12, re = () => s.replaceWith(videos());
+    s.append(h('h2', null, 'Videos'), chips(ui.who, x => { ui.who = x; ui.all = false; re(); }, whoList(['en', 'es', 'tt'])),
+      chips(ui.sort, x => { ui.sort = x; re(); }, [['v', 'Most viewed'], ['n', 'Newest'], ...(D.base ? [['g', 'Growing']] : []), ['c', 'Most comments']]),
+      h('div', { class: 'grid' }, L.slice(0, n).map(v => { const p = pic(v), g = gained(v); p.append(h('span', { class: 'v num' }, h('span', null, short(v.v)), v.c ? h('small', null, bubble(), String(v.c)) : null)); if (D.base && g > 0) p.append(h('span', { class: 'g num' }, '+' + short(g))); return h('a', { href: link(v), ...out, 'aria-label': v.t + ', ' + full(v.v) + ' views, ' + v.c + ' comments' }, p, h('div', { class: 'ti' }, dot(v.a), v.t.replace(/\s*#\S+/g, '').trim() || v.t)); })));
+    if (L.length > n) s.append(h('button', { class: 'more', onclick: () => { ui.all = true; re(); } }, 'Show all ' + L.length));
+    return s;
   }
 
-  function needKeyBlock(what) {
-    return h('div', { class: 'empty' },
-      h('div', null, what + ' come straight from YouTube once you add a YouTube Data API key (free, a few minutes to make) and each channel’s @handle.'),
-      h('div', { class: 'btnrow' }, h('button', { class: 'btn primary', onclick: () => go('setup') }, 'open setup')));
+  function comments() {
+    const s = h('section'), L = D.comments.filter(c => ui.cWho === 'all' || c.a === ui.cWho), n = ui.cAll ? L.length : 8, re = () => s.replaceWith(comments()), vid = new Map(D.videos.map(v => [v.id, v]));
+    s.append(h('h2', null, 'Comments'), chips(ui.cWho, x => { ui.cWho = x; ui.cAll = false; re(); }, whoList(['en', 'es'])));
+    L.slice(0, n).forEach(c => { const v = vid.get(c.v), url = 'https://www.youtube.com/watch?v=' + c.v + '&lc=' + encodeURIComponent(c.id);
+      s.append(h('div', { class: 'cm' }, v ? h('a', { href: link(v), ...out, 'aria-label': v.t }, pic(v, true)) : h('span'), h('div', null, h('div', { class: 'by' }, dot(c.a), h('b', null, c.by), h('span', null, ago(c.p)), c.l ? h('span', null, '· ' + c.l + (c.l === 1 ? ' like' : ' likes')) : null, c.r ? h('span', null, '· ' + c.r + (c.r === 1 ? ' reply' : ' replies')) : null), h('p', null, c.x), h('a', { class: 'rp', href: url, ...out }, 'Reply on YouTube →')))); });
+    if (L.length > n) s.append(h('button', { class: 'more', onclick: () => { ui.cAll = true; re(); } }, 'Show all ' + L.length));
+    const t = acct('tt'); if (t) s.append(h('p', { class: 'note' }, 'TikTok counts ' + full(t.comments) + ' comments but only shows the text in its app.'));
+    return s;
   }
 
-  function viewVideos() {
-    const p = h('div', { class: 'panel' });
-    const accts = S.accounts.filter(a => a.platform === 'youtube');
-    if (!getKey() && !accts.some(a => (S.videos[a.id] || []).length)) { p.appendChild(needKeyBlock('Views, likes and comments for every video')); return p; }
-    if (!ui.vAcct || !accts.find(a => a.id === ui.vAcct)) ui.vAcct = (accts.find(a => (S.videos[a.id] || []).length) || accts[0] || {}).id;
-    const ac = h('div', { class: 'chips', role: 'group', 'aria-label': 'channel' });
-    accts.forEach(a => ac.appendChild(h('button', { class: 'chip', 'aria-pressed': ui.vAcct === a.id ? 'true' : 'false', onclick: () => { ui.vAcct = a.id; render(); } }, a.name)));
-    const sc = h('div', { class: 'chips', role: 'group', 'aria-label': 'sort' });
-    [['new', 'newest'], ['views', 'views'], ['comments', 'comments'], ['gain', 'gained']].forEach(([k, l]) =>
-      sc.appendChild(h('button', { class: 'chip', 'aria-pressed': ui.vSort === k ? 'true' : 'false', onclick: () => { ui.vSort = k; render(); } }, l)));
-    p.appendChild(h('div', { class: 'filters' }, h('div', { class: 'scrollx' }, ac), h('div', { class: 'scrollx' }, sc)));
-    p.appendChild(statusRow());
+  function draw() { const y = scrollY; app.replaceChildren(hero(), accounts(), videos(), comments()); scrollTo(0, y); }
+  const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  const take = j => { if (j && j.accounts && (!D || j.updated > D.updated)) { D = j; draw(); } };
+  async function load() { await Promise.allSettled([get('pulse-data.json').then(take), get(RAW + 'pulse-data.json').then(take)]); if (!D) app.replaceChildren(h('p', { class: 'err' }, 'Couldn’t load the numbers. Check your connection and reload.')); }
+  load();
+  let last = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 3e5) { last = Date.now(); load(); } });
 
-    const a = acctById(ui.vAcct);
-    const vids = (a && S.videos[a.id]) || [];
-    const base = a && S.vbase[a.id];
-    const gain = v => { const b = base && base.stats[v.id]; return b && v.views != null && b.views != null ? v.views - b.views : null; };
-    const sorted = vids.slice();
-    if (ui.vSort === 'views') sorted.sort((x, y) => (y.views || 0) - (x.views || 0));
-    else if (ui.vSort === 'comments') sorted.sort((x, y) => (y.comments || 0) - (x.comments || 0));
-    else if (ui.vSort === 'gain') sorted.sort((x, y) => (gain(y) || 0) - (gain(x) || 0));
-
-    const sec = h('section', null, h('div', { class: 'section-label' },
-      h('span', null, vids.length + ' videos'),
-      h('span', null, a && S.synced[a.id] ? 'synced ' + ago(S.synced[a.id]) : 'not synced yet')));
-    const list = h('div', { class: 'vids' });
-    if (!vids.length) list.appendChild(h('div', { class: 'note' }, a && (a.handle || a.ytId) ? 'Tap sync to pull this channel’s videos.' : 'Add this channel’s @handle in setup, then sync.'));
-    sorted.forEach(v => {
-      const g = gain(v);
-      const th = h('div', { class: 'thumb' });
-      if (v.thumb && /^https:\/\//.test(v.thumb)) th.appendChild(h('img', { src: v.thumb, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }));
-      if (v.dur != null) th.appendChild(h('span', { class: 'dur' }, fmtDur(v.dur)));
-      list.appendChild(h('a', { class: 'vid', href: 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id), target: '_blank', rel: 'noopener' },
-        th,
-        h('div', { style: 'min-width:0' },
-          h('div', { class: 'vid-title' }, v.title),
-          h('div', { class: 'vid-meta' }, v.pub ? fmtDateLong(localDate(v.pub)) : '', v.dur != null && v.dur <= 180 ? h('span', { class: 'tag' }, 'short') : null),
-          h('div', { class: 'vid-nums' },
-            h('span', { title: full(v.views) + ' views' }, compact(v.views), h('em', null, 'views')),
-            h('span', { title: full(v.comments) + ' comments' }, v.comments == null ? 'off' : compact(v.comments), h('em', null, 'comments')),
-            h('span', { title: full(v.likes) + ' likes' }, v.likes == null ? 'hidden' : compact(v.likes), h('em', null, 'likes'))),
-          g ? h('div', { class: 'gain' }, '▲ ' + compact(g) + ' views since ' + fmtDate(localDate(base.at))) : null)));
-    });
-    sec.appendChild(list);
-    p.appendChild(sec);
-    return p;
-  }
-
-  function viewComments() {
-    const p = h('div', { class: 'panel' });
-    const accts = S.accounts.filter(a => a.platform === 'youtube');
-    const all = [];
-    accts.forEach(a => (S.comments[a.id] || []).forEach(c => all.push({ c, a })));
-    if (!getKey() && !all.length) { p.appendChild(needKeyBlock('The newest comments on every video')); return p; }
-    const seen = S.seenCommentsAt || '';
-    const ac = h('div', { class: 'chips', role: 'group', 'aria-label': 'channel' });
-    [['all', 'all']].concat(accts.map(a => [a.id, a.name])).forEach(([id, l]) =>
-      ac.appendChild(h('button', { class: 'chip', 'aria-pressed': ui.cAcct === id ? 'true' : 'false', onclick: () => { ui.cAcct = id; render(); } }, l)));
-    const nNew = newCommentCount();
-    p.appendChild(h('div', { class: 'scrollx' }, ac));
-    p.appendChild(statusRow(nNew ? h('button', { class: 'btn', onclick: () => { S.seenCommentsAt = latestCommentAt(); save(); render(); } }, 'mark ' + nNew + ' read') : null));
-
-    const list = all.filter(x => ui.cAcct === 'all' || x.a.id === ui.cAcct).sort((x, y) => (y.c.pub || '').localeCompare(x.c.pub || ''));
-    const titles = {};
-    accts.forEach(a => (S.videos[a.id] || []).forEach(v => { titles[v.id] = v.title; }));
-    const sec = h('section', null, h('div', { class: 'section-label' }, h('span', null, list.length + ' comments'), h('span', null, 'newest first')));
-    const box = h('div', { class: 'cmts' });
-    if (!list.length) box.appendChild(h('div', { class: 'note' }, 'No comments pulled yet — sync to fetch the newest ones.'));
-    list.forEach(({ c, a }) => {
-      const txt = h('div', { class: 'cmt-text', title: 'tap to expand' }, c.text);
-      txt.addEventListener('click', () => txt.classList.toggle('open'));
-      const link = 'https://www.youtube.com/watch?v=' + encodeURIComponent(c.vid || '') + '&lc=' + encodeURIComponent(c.id);
-      box.appendChild(h('div', { class: 'cmt' },
-        h('div', { class: 'cmt-head' },
-          h('span', { class: 'cmt-author' }, c.author),
-          h('span', { class: 'cmt-when', title: c.pub || '' }, ago(c.pub)),
-          seen && c.pub > seen ? h('span', { class: 'new' }, 'new') : null),
-        txt,
-        h('div', { class: 'cmt-foot' },
-          h('span', null, (titles[c.vid] || 'a video') + (ui.cAcct === 'all' && accts.length > 1 ? ' · ' + a.name : '')),
-          c.likes ? h('span', null, c.likes + ' likes') : null,
-          c.replies ? h('span', null, c.replies + ' repl' + (c.replies === 1 ? 'y' : 'ies')) : null,
-          h('a', { href: link, target: '_blank', rel: 'noopener' }, 'reply on youtube ↗'))));
-    });
-    sec.appendChild(box);
-    p.appendChild(sec);
-    const tk = S.accounts.filter(a => a.platform !== 'youtube');
-    if (tk.length) p.appendChild(h('div', { class: 'note' }, tk.map(a => a.name).join(', ') + ': TikTok doesn’t let pages read comments, so log the count in ', h('a', { href: '#', onclick: e => { e.preventDefault(); go('log'); } }, 'log'), '.'));
-    if (!seen && all.length) { S.seenCommentsAt = latestCommentAt(); save(); }
-    return p;
-  }
-
-  function viewSetup() {
-    const p = h('div', { class: 'panel' });
-
-    // accounts
-    const sec = h('section', null, h('div', { class: 'section-label' }, h('span', null, 'accounts'), h('span', null, 'saved as you type')));
-    S.accounts.forEach(a => {
-      const name = h('input', { class: 'field', value: a.name, 'aria-label': 'name' });
-      name.addEventListener('change', () => { a.name = name.value.trim() || a.name; save(); renderSub(); });
-      const pl = h('select', { class: 'field', 'aria-label': 'platform' });
-      Object.keys(PLATFORMS).forEach(k => pl.appendChild(h('option', { value: k, selected: a.platform === k }, PLATFORMS[k].label)));
-      pl.addEventListener('change', () => { a.platform = pl.value; save(); render(); });
-      const hd = h('input', { class: 'field', value: a.handle || '', placeholder: a.platform === 'youtube' ? '@handle or channel link' : '@handle', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': 'handle' });
-      hd.addEventListener('change', () => {
-        const v = hd.value.trim();
-        if (v !== (a.handle || '')) { a.handle = v; delete a.ytId; delete a.uploads; delete a.thumb; delete a.ytTitle; save(); }
-      });
-      const rm = h('button', { class: 'btn small a-rm', type: 'button' }, 'remove');
-      let armed = null;
-      rm.addEventListener('click', () => {
-        const count = S.snaps.filter(s => s.a === a.id).length;
-        if (!armed) { rm.classList.add('warn'); rm.textContent = count ? 'remove + ' + count + ' entries?' : 'remove?'; armed = setTimeout(() => { armed = null; rm.textContent = 'remove'; rm.classList.remove('warn'); }, 3500); return; }
-        clearTimeout(armed);
-        S.accounts = S.accounts.filter(x => x !== a);
-        S.snaps = S.snaps.filter(s => s.a !== a.id);
-        delete S.videos[a.id]; delete S.vbase[a.id]; delete S.comments[a.id]; delete S.synced[a.id];
-        save(); render();
-      });
-      sec.appendChild(h('div', { class: 'set-acct' },
-        h('label', { class: 'lbl a-name' }, 'name', name),
-        h('label', { class: 'lbl a-plat' }, 'platform', pl),
-        h('label', { class: 'lbl a-hand' }, a.platform === 'youtube' ? 'youtube @handle' : 'handle', hd),
-        rm));
-    });
-    sec.appendChild(h('div', { class: 'btnrow', style: 'margin-top: 0.8rem' },
-      h('button', { class: 'btn', onclick: () => { S.accounts.push({ id: uid(), name: 'new account', platform: 'youtube', handle: '' }); save(); render(); } }, '+ add account')));
-    p.appendChild(sec);
-
-    // youtube key
-    const ks = h('section', null, h('div', { class: 'section-label' }, h('span', null, 'youtube sync'), h('span', null, getKey() ? 'key saved on this device' : 'no key yet')));
-    const kin = h('input', { class: 'field', type: 'password', placeholder: getKey() ? '•••••••• (saved)' : 'paste your YouTube Data API key', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'YouTube API key' });
-    ks.appendChild(h('div', { class: 'keyrow' }, kin,
-      h('button', { class: 'btn primary', onclick: async () => {
-        const k = kin.value.trim(); if (!k) return;
-        setKey(k); kin.value = ''; ui.tab = 'overview'; render(); await syncAll();
-      } }, 'save + sync'),
-      getKey() ? h('button', { class: 'btn', onclick: () => { setKey(''); render(); } }, 'forget') : null));
-    const auto = h('input', { type: 'checkbox', checked: S.autoSync !== false });
-    auto.addEventListener('change', () => { S.autoSync = auto.checked; save(); });
-    ks.appendChild(h('label', { class: 'toggle', style: 'margin-top: 0.8rem' }, auto, 'sync every time pulse opens (at most every 15 min)'));
-    ks.appendChild(h('p', { class: 'note', style: 'margin-top: 0.6rem' }, 'The key stays in this browser only. It is never written into the page, the repo or a backup file. YouTube gives each key 10,000 free requests a day; one sync of all channels uses about 10.'));
-    const howto = h('details', { style: 'margin-top: 0.8rem' }, h('summary', null, 'how to get a key'));
-    const ol = h('ol');
-    [
-      ['Open ', h('code', null, 'console.cloud.google.com'), ' with your Google account and create a project (any name, e.g. pulse).'],
-      ['In APIs & Services → Library, search ', h('code', null, 'YouTube Data API v3'), ' and press Enable.'],
-      ['In APIs & Services → Credentials, press Create credentials → API key, and copy it.'],
-      ['Edit the key: under Application restrictions pick Websites and add ', h('code', null, 'danstheproducer.github.io/*'), '; under API restrictions pick YouTube Data API v3. Then nobody can use it from anywhere else.'],
-      ['Paste it above and press save + sync. Put each channel’s @handle in the accounts list first.']
-    ].forEach(li => ol.appendChild(h('li', null, li)));
-    howto.appendChild(ol);
-    ks.appendChild(howto);
-    p.appendChild(ks);
-
-    // backup
-    const bs = h('section', null, h('div', { class: 'section-label' }, h('span', null, 'backup'), h('span', null, S.snaps.length + ' entries')));
-    bs.appendChild(h('p', { class: 'note', style: 'margin-bottom: 0.75rem' }, 'Your numbers are saved in this browser. Export a backup now and then, and import it to move everything to another phone or computer (it merges; nothing is lost).'));
-    bs.appendChild(h('div', { class: 'btnrow' },
-      h('button', { class: 'btn', onclick: exportData }, 'export backup'),
-      h('button', { class: 'btn', onclick: () => document.getElementById('importFile').click() }, 'import backup'),
-      h('span', { id: 'bkmsg', class: 'status' })));
-    p.appendChild(bs);
-    if (!storageOK) p.appendChild(h('div', { class: 'status err' }, 'this browser isn’t saving (private mode?) — export before closing'));
-    return p;
-  }
-
-  function exportData() {
-    const blob = new Blob([JSON.stringify(Object.assign({ app: 'pulse', exported: new Date().toISOString() }, S), null, 1)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'pulse-backup-' + today() + '.json';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  }
-  document.getElementById('importFile').addEventListener('change', async e => {
-    const f = e.target.files && e.target.files[0]; e.target.value = '';
-    const msg = t => { const el = document.getElementById('bkmsg'); if (el) el.textContent = t; };
-    if (!f) return;
-    try {
-      const j = JSON.parse(await f.text());
-      if (!j || !Array.isArray(j.accounts) || !Array.isArray(j.snaps)) throw new Error('not a pulse backup');
-      let na = 0, ns = 0;
-      const str = v => typeof v === 'string' ? v : '';
-      const n2 = v => typeof v === 'number' && isFinite(v) ? v : null;
-      j.accounts.forEach(a => {
-        if (!a || !a.id || !a.name) return;
-        let cur = acctById(String(a.id));
-        if (!cur) { cur = { id: String(a.id), name: String(a.name), platform: PLATFORMS[a.platform] ? a.platform : 'other', handle: '' }; S.accounts.push(cur); na++; }
-        if (!cur.handle && a.handle) {
-          cur.handle = str(a.handle);
-          if (/^UC[\w-]{22}$/.test(str(a.ytId))) { cur.ytId = a.ytId; cur.uploads = str(a.uploads); cur.ytTitle = str(a.ytTitle); if (/^https:\/\//.test(str(a.thumb))) cur.thumb = a.thumb; }
-        }
-        const id = cur.id;
-        const at = j.synced && typeof j.synced[id] === 'string' ? j.synced[id] : '';
-        const newer = at > (S.synced[id] || '');
-        if (j.videos && Array.isArray(j.videos[id]) && (newer || !(S.videos[id] || []).length)) {
-          const old = S.videos[id], oldAt = S.synced[id];
-          if (old && old.length && oldAt && localDate(oldAt) !== localDate(at)) {
-            const stats = {}; old.forEach(v => { stats[v.id] = { views: v.views, comments: v.comments, likes: v.likes }; });
-            S.vbase[id] = { at: oldAt, stats };
-          }
-          S.videos[id] = j.videos[id].filter(v => v && typeof v.id === 'string').map(v => ({ id: v.id, title: str(v.title), pub: str(v.pub), dur: n2(v.dur), views: n2(v.views), comments: n2(v.comments), likes: n2(v.likes), thumb: /^https:\/\//.test(str(v.thumb)) ? v.thumb : null }));
-        }
-        if (j.comments && Array.isArray(j.comments[id])) {
-          const byId = new Map((S.comments[id] || []).map(c => [c.id, c]));
-          j.comments[id].forEach(c => { if (c && typeof c.id === 'string' && !byId.has(c.id)) byId.set(c.id, { id: c.id, vid: str(c.vid), author: str(c.author), text: str(c.text), pub: str(c.pub), likes: n2(c.likes), replies: n2(c.replies) }); });
-          S.comments[id] = [...byId.values()].sort((x, y) => (y.pub || '').localeCompare(x.pub || '')).slice(0, 150);
-        }
-        if (newer) S.synced[id] = at;
-      });
-      j.snaps.forEach(s => {
-        if (!s || !s.a || !/^\d{4}-\d{2}-\d{2}$/.test(s.d || '')) return;
-        const cur = S.snaps.find(x => x.a === s.a && x.d === s.d);
-        const clean = { a: String(s.a), d: s.d, t: s.t || new Date().toISOString(), src: s.src || 'import' };
-        ['subs', 'views', 'comments', 'likes', 'videos'].forEach(k => { if (typeof s[k] === 'number' && isFinite(s[k])) clean[k] = s[k]; });
-        if (!cur) { S.snaps.push(clean); ns++; }
-        else if ((clean.t || '') > (cur.t || '')) { Object.assign(cur, clean); ns++; }
-      });
-      S.snaps.sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
-      save(); if (ui.tab !== 'setup') ui.tab = 'overview'; render();
-      setStatus('imported ' + ns + ' entries'); msg('imported ' + ns + ' entries' + (na ? ' and ' + na + ' accounts' : ''));
-    } catch (err) { msg('couldn’t read that file: ' + err.message); }
-  });
-
-  function render() {
-    pendingCharts.length = 0;
-    renderTabs();
-    renderSub();
-    main.textContent = '';
-    const v = ui.tab === 'log' ? viewLog() : ui.tab === 'videos' ? viewVideos() : ui.tab === 'comments' ? viewComments() : ui.tab === 'setup' ? viewSetup() : viewOverview();
-    main.appendChild(v);
-    pendingCharts.forEach(f => f());
-  }
-  let rz;
-  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (ui.tab === 'overview') render(); }, 150); });
-
-  /* ───────────────────────── dark mode (same as the workshop) ───────────────────────── */
-  const darkToggle = document.getElementById('darkToggle');
-  function applyDark(dark) {
-    document.body.classList.toggle('dark', dark);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#0c0a09' : '#f5f5f4');
-  }
-  let savedDark = null;
-  try { savedDark = localStorage.getItem(LS_DARK); } catch (e) {}
-  if (savedDark === '1') applyDark(true);
-  else if (savedDark === '0') applyDark(false);
-  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyDark(true);
-  darkToggle.addEventListener('click', () => {
-    const next = !document.body.classList.contains('dark');
-    applyDark(next);
-    try { localStorage.setItem(LS_DARK, next ? '1' : '0'); } catch (e) {}
-  });
-
-  /* ───────────────────────── start ───────────────────────── */
-  render();
-  if (getKey() && S.autoSync !== false && syncable().length && (!S.lastSyncAll || Date.now() - new Date(S.lastSyncAll).getTime() > 15 * 60 * 1000)) syncAll();
-  setInterval(renderSub, 60000);
-
-  /* ───────────────────────── pull-to-refresh (Home Screen app) ───────────────────────── */
-  (function () {
-    const THRESHOLD = 70;
-    const ptr = document.createElement('div');
-    ptr.className = 'ptr';
-    ptr.innerHTML = '<svg class="ptr-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>';
-    document.body.appendChild(ptr);
-    const scroller = document.scrollingElement || document.documentElement;
-    const EXCLUDE = 'textarea, input, select, [contenteditable="true"], .chart';
-    let startY = 0, pulling = false, ready = false;
-    function reset() {
-      ptr.classList.add('animate'); ptr.classList.remove('ready'); ptr.style.opacity = ''; ptr.style.transform = ''; ready = false;
-      setTimeout(() => ptr.classList.remove('animate'), 260);
-    }
-    document.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return;
-      if ((scroller.scrollTop || window.scrollY || 0) > 0) return;
-      if (e.target.closest && e.target.closest(EXCLUDE)) return;
-      startY = e.touches[0].clientY; pulling = true; ptr.classList.remove('animate');
-    }, { passive: true });
-    document.addEventListener('touchmove', (e) => {
-      if (!pulling) return;
-      const dy = e.touches[0].clientY - startY;
-      if (dy <= 0) { pulling = false; reset(); return; }
-      e.preventDefault();
-      ptr.style.opacity = String(Math.min(1, dy / 45));
-      ptr.style.transform = 'translateY(' + (-60 + Math.min(74, dy * 0.6)) + 'px)';
-      ready = dy >= THRESHOLD; ptr.classList.toggle('ready', ready);
-    }, { passive: false });
-    function end() {
-      if (!pulling) return;
-      pulling = false;
-      if (ready) {
-        ptr.classList.add('animate', 'spin');
-        // a pull always re-syncs YouTube, then reloads
-        try { const d = JSON.parse(localStorage.getItem(LS_DATA) || 'null'); if (d) { d.lastSyncAll = null; localStorage.setItem(LS_DATA, JSON.stringify(d)); } } catch (e) {}
-        setTimeout(() => location.reload(), 150);
-      } else reset();
-    }
-    document.addEventListener('touchend', end, { passive: true });
-    document.addEventListener('touchcancel', end, { passive: true });
-  })();
+  const KEY = 'dzr-pulse-dark', set = l => { document.body.classList.toggle('light', l); document.querySelector('meta[name=theme-color]').content = l ? '#f4f2ee' : '#0b0b0d'; };
+  let m = null; try { m = localStorage.getItem(KEY); } catch {}
+  set(m === '0');
+  document.getElementById('mode').onclick = () => { const l = !document.body.classList.contains('light'); set(l); try { localStorage.setItem(KEY, l ? '0' : '1'); } catch {} };
 })();
 </script>
 </body>

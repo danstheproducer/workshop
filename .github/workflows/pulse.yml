@@ -1,0 +1,37 @@
+# Keeps pulse.html up to date: reads the public numbers every 3 hours and saves them on the "pulse-data" branch.
+name: pulse
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/pulse/**', '.github/workflows/pulse.yml']
+permissions:
+  contents: write
+concurrency: pulse
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pipx install yt-dlp || true
+      - name: Refresh the numbers
+        run: |
+          git config user.name "pulse"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin pulse-data; then
+            git worktree add -B pulse-data ../data origin/pulse-data
+          else
+            git worktree add --orphan -b pulse-data ../data
+          fi
+          IN=pulse-data.json
+          [ -f ../data/pulse-data.json ] && IN=../data/pulse-data.json
+          node .github/pulse/collect.mjs "$IN" ../data
+          cd ../data
+          git add -A
+          git diff --cached --quiet || git commit -qm "numbers $(date -u +%FT%H:%MZ)"
+          git push origin pulse-data
