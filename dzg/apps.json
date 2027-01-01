@@ -35,7 +35,7 @@
       "name": "México en vuelo",
       "what": "A flight across Mexico through twelve years, 1976 to 2126. Each one plays and looks like the games of its time, and every full cycle brings a better aircraft.",
       "stage": "beta",
-      "version": "2.0",
+      "version": "2.1",
       "kind": "Game",
       "price": "Free",
       "page": "mexico/",
@@ -50,7 +50,7 @@
       },
       "store": {
         "name": ["wip", "Name is set. App ID proposed, and it can't change after the first upload"],
-        "texts": ["done", "Drafted for 2.0"],
+        "texts": ["done", "Drafted for 2.1"],
         "privacy": ["wip", "The page is inside the game. Needs the publisher's name and a contact"],
         "pictures": ["wip", "First ones of 2.0 taken. The final set needs Apple's new size"],
         "ios": ["wip", "2.0 builds and runs on a simulated iPhone and iPad. Not signed yet"],

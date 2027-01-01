@@ -1,13 +1,13 @@
 // The flight itself: route, plane, touches, things to collect, smoke. Drawing is left to director.js
-const G={mode:'boot',secs:new Map(),k:0,s:20,x:0,y:5,vx:0,vy:0,tx:0,ty:5,roll:0,rollV:0,pitch:0,yaw:0,spin:0,speed:26,boost:0,barrel:0,barrelDir:1,safeT:0,hull:3,suns:0,rings:0,gates:0,t:0,seed:1,parts:[],bursts:[],flash:[0,0,0],keys:{},auto:true,camx:0,camy:7,low:0,crash:0,q:1,warmed:0,fade:0,combo:0,shots:[],secrets:0,hard:false,main:false,show:0,lc:0,ly:0,rollCd:0,cool:0,fire:false,mx:null,my:0};
+const G={mode:'boot',secs:new Map(),k:0,s:20,x:0,y:5,vx:0,vy:0,tx:0,ty:5,roll:0,rollV:0,pitch:0,yaw:0,spin:0,speed:26,boost:0,barrel:0,barrelDir:1,safeT:0,hull:3,suns:0,rings:0,gates:0,t:0,seed:1,parts:[],bursts:[],flash:[0,0,0],keys:{},auto:true,camx:0,camy:7,low:0,crash:0,q:1,warmed:0,fade:0,combo:0,secrets:0,hard:false,main:false,show:0,lc:0,ly:0,rollCd:0,mx:null,my:0};
 Object.assign(G,{charge:0,turbo:0,shake:0});
-const FULL=25,TURBO=4.2; // suns that fill the turbo, and how many seconds it lasts
+const FULL=25,TURBO=4.2; // suns that fill the turbo, and how many seconds it lasts; every better aircraft adds a little
 const HULL=2; // the second crash ends the flight
 const lapOf=k=>Math.floor(k/NST),ship=()=>G.mode==='title'||G.demo?G.show:shipOf(lapOf(G.k));
 const KS=.62,CAMB=11.5;
 function sec(k){let S=G.secs.get(k);if(!S){S=new Section(k,G.seed).upload();G.secs.set(k,S)}return S}
 function dropSec(k){const S=G.secs.get(k);if(S){dropView(S);S.free();G.secs.delete(k)}}
-function resetFlight(k,auto){G.demo=false;for(const q of[...G.secs.keys()])dropSec(q);Object.assign(G,{k,s:18,x:0,y:STAGES[((k%NST)+NST)%NST].land?9:5,vx:0,vy:0,roll:0,pitch:0,yaw:0,boost:0,barrel:0,safeT:1.5,hull:HULL,suns:0,rings:0,gates:0,parts:[],bursts:[],flash:[0,0,0],auto,camx:0,low:0,crash:0,charge:0,turbo:0,shake:0,scarf:null,fresh:true,hist:[],shots:[],lc:0,ly:0,rollCd:0,cool:0,fire:false,mx:null,zone:null,follow:null});G.tx=0;G.ty=G.y;G.camy=G.y+3.6;sec(k);sec(k+1)}
+function resetFlight(k,auto){G.demo=false;for(const q of[...G.secs.keys()])dropSec(q);Object.assign(G,{k,s:18,x:0,y:STAGES[((k%NST)+NST)%NST].land?9:5,vx:0,vy:0,roll:0,pitch:0,yaw:0,boost:0,barrel:0,safeT:1.5,hull:HULL,suns:0,rings:0,gates:0,parts:[],bursts:[],flash:[0,0,0],auto,camx:0,low:0,crash:0,charge:0,turbo:0,shake:0,scarf:null,fresh:true,hist:[],lc:0,ly:0,rollCd:0,mx:null,zone:null,follow:null});G.tx=0;G.ty=G.y;G.camy=G.y+3.6;sec(k);sec(k+1)}
 function hit(S){if(G.turbo>0||G.safeT>0||G.barrel>0||G.auto&&!G.test||G.mode!=='play')return;G.hull--;G.safeT=1.9;G.boost=-7;G.charge=Math.floor(G.charge/2);G.shake=1;UI.hurt();UI.suns();SND.fx('hit');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}for(let i=0;i<26;i++)puff({k:i%3?5:4,r:.12,r1:.5,v:[rnd(6),rnd(5)+1,rnd(6)-6],life:.9});UI.hull();if(G.hull<=0){G.mode='crash';G.crash=0;SND.fx('down')}}
 const rnd=a=>(Math.random()*2-1)*a;
 // a particle in the plane's section; default place is the plane
@@ -38,12 +38,12 @@ function step(dt){const S=sec(G.k),st=S.st,land=st.land;G.t+=dt;const lap=lapOf(
   G.spin+=dt*46;if(G.mode==='title')br=Math.sin(G.t*.8)*.5;const P=G.P=planeMatrix(G.pos,at.h,G.pitch,G.roll+br,G.yaw);G.br=br;
   G.ctl=[clamp((roll-G.roll)*1.4+G.vx*.02,-.5,.5),clamp(-(ty-G.y)*.12,-.45,.45),clamp(G.vx*.03,-.4,.4),clamp(G.vx*.05,-.7,.7)+Math.sin(G.t*.7)*.15];
   if(G.safeT>0)G.safeT-=dt;
-  if(G.mode!=='title')collide(S,s0,G.s);guns(S,dt,K0);
+  if(G.mode!=='title')collide(S,s0,G.s);
   trail(S,P,dt,K0);weather(S,dt);scarf(P,dt,K0);
   for(let i=G.parts.length-1;i>=0;i--){const p=G.parts[i];p.t+=dt;if(p.t>p.life){G.parts[i]=G.parts[G.parts.length-1];G.parts.pop();continue}const t=p.t/p.life,e=Math.exp(-p.d*dt);p.vx*=e;p.vy=p.vy*e-p.g*dt;p.vz*=e;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.y<.3&&p.g){p.y=.3;p.vy=0}p.r=lerp(p.r0,p.r1,Math.sqrt(t));p.a=t;p.o=p.a0*Math.pow(1-t,1.15)}
   // through the gate
   if(G.s>=S.L){const E=S.exit;G.s-=S.L;G.k++;G.pos=[G.pos[0]-E[0],G.pos[1],G.pos[2]-E[1]];G.P.M[12]-=E[0];G.P.M[14]-=E[1];for(const p of G.parts){p.x-=E[0];p.z-=E[1]}for(const b of G.bursts){b.x-=E[0];b.z-=E[1]}if(G.scarf)G.scarf.forEach(q=>{q[0]-=E[0];q[2]-=E[1]});G.hist.forEach(q=>q[0]-=S.L);
-    if(G.mode==='play'){G.gates++;if(G.hull<HULL){G.hull=HULL;UI.hull()}UI.checkpoint();if(G.k%NST)SND.fx('check')}G.shots=[];G.zone=null;G.boost=Math.max(G.boost,5);SND.gate(sec(G.k).st,G.mode);UI.year(sec(G.k).st,true);UI.cycle();if(G.mode==='play'&&G.k%NST===0){UI.cycle(true);SND.fx('up');for(let i=0;i<90;i++)puff({k:i%3?9:4,r:.14,r1:.10,v:[rnd(13),rnd(11)+2,rnd(8)-G.speed*.8],life:1.6,d:.9,a:1})}}
+    if(G.mode==='play'){G.gates++;if(G.hull<HULL){G.hull=HULL;UI.hull()}UI.checkpoint();if(G.k%NST)SND.fx('check')}G.zone=null;G.boost=Math.max(G.boost,5);SND.gate(sec(G.k).st,G.mode);UI.year(sec(G.k).st,true);if(G.mode==='play'&&G.k%NST===0){UI.cycle(true);SND.fx('up');for(let i=0;i<90;i++)puff({k:i%3?9:4,r:.14,r1:.10,v:[rnd(13),rnd(11)+2,rnd(8)-G.speed*.8],life:1.6,d:.9,a:1})}}
   if(G.s>30&&!G.secs.has(G.k+1))sec(G.k+1);if(G.s>60)for(const q of[...G.secs.keys()])if(q<G.k)dropSec(q);
 }
 function collide(S,a,b){const r=G.roll+(G.br||0),hw=Math.abs(Math.cos(r))*1.65*SHIPS[ship()].hw+.25,hh=Math.abs(Math.sin(r))*1.5+.55;
@@ -72,20 +72,11 @@ function weather(S,dt){const y=S.st.y,c=G.pos;if(!c)return;const ahead=(d,x,h)=>
 // the pilot's scarf: a short chain dragged by the wind
 function scarf(P,dt,K0){const a=local(P,...K0.rib),n=10,L=K0.prop?.155:.22;if(!G.scarf||G.scarf.length!==n){G.scarf=[...Array(n)].map((_,i)=>[a[0]-P.F[0]*L*i,a[1],a[2]-P.F[2]*L*i,0,1,0])}const c=G.scarf;c[0][0]=a[0];c[0][1]=a[1];c[0][2]=a[2];const t=G.t;
   for(let i=1;i<n;i++){const q=c[i],p=c[i-1],k=i/n;let d=[q[0]-p[0]-P.F[0]*G.speed*dt*.55,q[1]-p[1]-P.F[1]*G.speed*dt*.3-.25*dt,q[2]-p[2]-P.F[2]*G.speed*dt*.55];const w=.30*k;d=V.add(d,V.add(V.mul(P.U,Math.sin(t*17-i*1.05)*w*.10),V.mul(P.L,Math.sin(t*12.3-i*.8+1)*w*.13)));d=V.mul(V.norm(d),L);q[0]=p[0]+d[0];q[1]=p[1]+d[1];q[2]=p[2]+d[2];const s=V.norm(V.add(V.add(P.U,V.mul(P.L,.7*Math.sin(t*9-i*.7))),[0,.01,0]));q[3]=s[0];q[4]=s[1];q[5]=s[2]}const s=P.U;c[0][3]=s[0];c[0][4]=s[1];c[0][5]=s[2]}
-// the store editions never fire over the crowds of the square
-const armed=S=>SHIPS[ship()].gun>0&&!(window.TIENDA&&S.st.land&&!S.st.hab);
-// --- guns: from the fourth cycle on. Shots lean a little towards what is in front, which helps on a small screen
-function aim(S){let b=null,q=9;for(const o of S.solids){if(o.done||o.s<G.s+10)continue;if(o.s>G.s+125)break;if(o.t!=='pin'&&!(o.t==='post'&&o.refs))continue;const dx=Math.abs(o.x-G.x),dy=o.t==='pin'?Math.abs(o.y-G.y):G.y<o.h?0:9,d=dx+dy*.8+(o.s-G.s)*.012;if(dx<3.4&&dy<3.6&&d<q){q=d;b=o}}return b}
-function guns(S,dt,K0){G.cool-=dt;const on=armed(S)&&G.mode==='play'&&(G.auto?aim(S):G.fire||G.keys.fire);if(on&&G.cool<=0){G.cool=K0.rate;const t=aim(S);for(let i=0;i<K0.gun;i++)G.shots.push({s:G.s+1.6,x:G.x+(i-(K0.gun-1)/2)*(K0.gun>2?.75:1.2),y:G.y-.05,t,life:1.25,k:K0.jade?6:4});SND.fx('shot')}
-  for(let i=G.shots.length-1;i>=0;i--){const q=G.shots[i],a=q.s;q.life-=dt;q.s+=(G.speed+95)*dt;if(q.t&&!q.t.done){const u=clamp((q.s-a)/Math.max(1,q.t.s-a));q.x=lerp(q.x,q.t.x,u);if(q.t.t==='pin')q.y=lerp(q.y,q.t.y,u)}let gone=q.life<0||q.s>S.L-4;
-    if(!gone)for(const o of S.solids){if(o.done||o.s<a-.5)continue;if(o.s>q.s+.5)break;if(o.t==='pin'&&Math.hypot(o.x-q.x,o.y-q.y)<1.9){burst(S,o);reward(3);gone=1;break}if(o.t==='post'&&Math.abs(o.x-q.x)<o.r+.45&&q.y<o.h+.3){gone=1;if(o.refs&&--o.hp<=0){crumble(S,o);reward(1)}else for(let j=0;j<6;j++)puff({k:4,r:.14,r1:.03,p:S.pos(o.s-1,q.x,q.y),v:[rnd(6),rnd(6),rnd(3)],life:.35});break}if(o.t==='bar'&&q.x>o.x0&&q.x<o.x1&&q.y>o.y0&&q.y<o.y1){gone=1;break}}
-    if(gone)G.shots.splice(i,1)}}
 // suns are the score and the fuel: enough of them set off the turbo, which goes through anything
 const reward=n=>{if(G.auto||G.mode!=='play')return;G.suns+=n;if(!G.turbo&&(G.charge+=n)>=FULL)turbo();UI.suns()};
-function turbo(){G.charge=0;G.turbo=TURBO;G.shake=.5;UI.turbo(true);SND.fx('turbo');for(let i=0;i<50;i++){const q=i/50*TAU;puff({k:4,r:.24,r1:.05,v:[Math.cos(q)*11,Math.sin(q)*11,-G.speed*.4],life:.7})}}
+function turbo(){G.charge=0;G.turbo=G.turboMax=TURBO+.35*ship();G.shake=.5;UI.turbo(true);SND.fx('turbo');for(let i=0;i<50;i++){const q=i/50*TAU;puff({k:4,r:.24,r1:.05,v:[Math.cos(q)*11,Math.sin(q)*11,-G.speed*.4],life:.7})}}
 // what the turbo runs into flies to pieces
 function ram(S,o){if(o.t==='pin'){burst(S,o);reward(3);return}o.h??=o.y1;if(o.t==='bar'){o.r=2.6;o.x=G.x}crumble(S,o);reward(1);G.shake=Math.max(G.shake,.55)}
-function shotFx(){if(!G.shots.length)return G.parts;const S=sec(G.k),o=[];for(const q of G.shots)for(let j=0;j<4;j++){const p=S.pos(q.s-j*.55,q.x,q.y);o.push({x:p[0],y:p[1],z:p[2],r:.34-j*.05,k:q.k,a:.1,q:.2,o:1})}return o.concat(G.parts)}
 // a piñata breaks: paper and sweets
 function burst(S,o){S.smash(o);SND.fx('pop');for(let i=0;i<46;i++)puff({k:i%4?9:4,r:.17,r1:.12,p:S.pos(o.s,o.x+rnd(.6),o.y+rnd(.6)),v:[rnd(9),rnd(8)+2,rnd(7)-G.speed*.55],life:1.1,g:7,d:1.1,a:1})}
 function crumble(S,o){S.smash(o);SND.fx('crumble');for(let i=0;i<34;i++)puff({k:i%3?5:1,r:.25,r1:.75,p:S.pos(o.s,o.x+rnd(o.r),Math.random()*o.h),v:[rnd(5),rnd(5)+1,rnd(4)-G.speed*.3],life:.9,g:5,a:.9})}
@@ -99,5 +90,5 @@ function camera(dt){if(DIR.calm)G.shake=0;const S=sec(G.k),pr=portrait(),k=pr?CA
   if(e[2]>.5&&G.secs.has(G.k-1)){A=G.secs.get(G.k-1);shift=[A.exit[0],A.exit[1]];e=[e[0]+shift[0],e[1],e[2]+shift[1]]}
   const bank=clamp(-G.vx*.006,-.09,.09),up=[Math.sin(bank),Math.cos(bank),0];return{A,B:sec(G.secs.has(A.k+1)?A.k+1:A.k+1),eye:e,fwd,up,shift,fy:((pr?74:54)+(G.fov=damp(G.fov||0,G.turbo>0?13:0,4,dt)))*PI/180}}
 function render(dt){const c=camera(dt),P=G.P,plane={ship:ship(),M:P.M,ctl:G.ctl,spin:G.spin,pos:G.pos,hide:G.safeT>0&&G.mode==='play'&&G.hull<HULL&&Math.sin(G.t*38)>.35};
-  fxUpload(shotFx());
+  fxUpload(G.parts);
   drawFrame({A:c.A,B:c.B,eye:c.eye,fwd:c.fwd,up:c.up,fy:c.fy,shiftA:c.shift,plane,planeStep:(n)=>{const q=n<10?.38:n<12?.26:.16,at=sec(G.k).at(G.s),r=Math.round((G.roll+(G.br||0))/q)*q,p=Math.round(G.pitch/.12)*.12,m=planeMatrix(G.pos,at.h,p,r,G.yaw);return{...plane,M:m.M,spin:Math.floor(G.t*n)*1.05}},scarf:G.scarf,time:G.t,dt,speed:clamp((G.speed-14)/16,0,1.5),low:G.low,flash:G.flash,fresh:G.fresh});G.fresh=false}

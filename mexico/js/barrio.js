@@ -43,7 +43,7 @@ function genBarrio(S,R){const L=S.L,e=R.sign();
 Section.prototype.linea=function(){const R=this.R,end=this.L-70,h=this.hard,Q=lerp(1.04,.84,h)*(1+Math.min(this.lap,6)*.085)*this.ease,go=(s,x,y)=>this.safe.push([s,x,y]);let s=112,px=0,py=7.6,turn=0,last=-1;
   while(s<end){const j=this.skip(s);if(j){s=j+10;continue}
     if(turn++%2===0){const x=R.sign()*R.r(3.6,4.9),y=R.r(6.9,7.9);this.put('pilon',s,0,0);this.solids.push({t:'post',s,x:0,r:.75,h:14.5});go(s-8,x,y);go(s+9,x,y);this.trail(s-16,s+6,t=>[x,y]);px=x;py=y;s+=R.r(40,45)*Q;continue}
-    let p;const K=SHIPS[shipOf(this.lap)].gun?[0,1,2,3,3,4]:[0,1,2,3,4];do{p=R.pick(K)}while(p===last);last=p;
+    let p;const K=[0,1,2,3,4];do{p=R.pick(K)}while(p===last);last=p;
     if(p===0){ // a train crosses over the avenue: climb between the two lines of cabins
       this.put('cruce',s,0,6.1,{s:[15,1,1]});for(const q of[-9,9])this.put('viaducto',s,q,-1,{s:[.5,1,.35]});for(let k=0;k<5;k++)this.mover(k===0||k===4?'tren1':'tren',-k*11.9,0,5.9,22*(R()<.5?1:1),{a:-90,b:90,cross:s,seed:.5});this.solids.push({t:'bar',s,y0:4.6,y1:9.0,x0:-20,x1:20});go(s-24,0,7.6);go(s-9,0,11.1);go(s+10,0,11.1);go(s+25,0,8);for(const d of[-10,-4,2,8])this.sun(s+d,0,11.1);px=0;py=8;s+=26}
     else if(p===1){const g=R.sign(),x=-g*R.r(3.6,4.4),y=R.r(6.9,8);for(const q of[1.5,5.2])this.put('obra',s,g*q,0,{s:[1,R.r(.95,1.05),1]});this.solids.push({t:'post',s,x:g*1.5,r:1.9,h:12.4},{t:'post',s,x:g*5.2,r:1.9,h:12.4});go(s-6,x,y);go(s+5,x,y);this.trail(s-14,s+6,t=>[x,y]);px=x;py=y;s+=6}

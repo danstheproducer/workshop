@@ -70,7 +70,6 @@ const api={init,year,quiet:false,get on(){return on},mute(v){on=v;if(C)out.gain.
   if(k==='hit'){noise(t,.30,.42,'lowpass',old?3000:1300,.7,d);osc(old?'square':'sine',38,t,.18,.35,{...d,from:3,ft:.16,s:.4,r:.06})}
   if(k==='down')[62,58,55,50].forEach((m,i)=>osc(w,m,t+i*.17,.16,.13,{...d,s:.5,r:.06}));
   if(k==='boom'){const z=t+Math.random()*.1;drum(24,z,.34,.55,d);noise(z,.5,.10,'lowpass',900,.6,d);noise(z+.18,.7,.035,'highpass',4200,.6,{...d,a:.1})}
-  if(k==='shot'){osc(old?'square':'sawtooth',86,t,.05,.055,{...d,from:1.9,to:.5,ft:.09,d:.05,s:.1,r:.03});noise(t,.05,.05,'highpass',3500,.6,d)}
   if(k==='pop'){noise(t,.16,.26,'bandpass',1500,.8,{...d,to:5200});[86,90,93].forEach((m,i)=>osc(w,m,t+.03+i*.04,.06,.07,{...d,s:.3,r:.06}))}
   if(k==='crumble'){noise(t,.45,.34,'lowpass',700,.7,d);drum(30,t,.35,.3,d)}
   if(k==='secret')[62,69,74,78,81,85,86].forEach((m,i)=>osc('sine',m,t+i*.075,.3,.11,{...d,s:.5,r:.2,a:.01}));
