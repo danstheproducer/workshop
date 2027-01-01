@@ -25,7 +25,7 @@ mem(){ ps -axo rss=,comm= | grep -E 'WebKit.(WebContent|GPU)' | sort -rn | head 
 up(){ xcrun simctl boot $U 2>/dev/null; xcrun simctl bootstatus $U -b | tail -1; xcrun simctl status_bar $U override --time 9:41 --batteryState charged --batteryLevel 100; xcrun simctl install $U "$S"; }
 alive(){ xcrun simctl list devices | grep $U | grep -q Booted; }
 T0=$(date +%s); late(){ [ $(( $(date +%s)-T0 )) -gt 1300 ]; }
-for W in 'iPhone 17 Pro Max|2025 2026 1997 1976 2024 2076' 'iPad mini|2025'; do
+for W in 'iPhone 17$|2025 2026 1990 2014 2024 2076' 'iPad Pro 13|2025'; do
   late && { note 'no time left'; break; }
   D=$(pick "${W%%|*}"); [ -n "$D" ] || { note "no simulator for $W"; continue; }; U=${D%%|*}; N=${D#*|}; T=$(echo "$W" | cut -c1-4)
   note "== $N"; up; xcrun simctl launch $U $ID && note "opens"; sleep 30; xcrun simctl io $U screenshot out/$T-menu.png
