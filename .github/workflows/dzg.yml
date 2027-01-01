@@ -1,6 +1,6 @@
-# DZ App Central: when an app changes, number the build, test it like an iPhone, take its picture, list its bugs.
-# The results go to the "apps-data" branch, and danstheproducer.github.io/workshop/apps/ reads them from there.
-name: app central
+# DZG: when an app changes, number the build, test it like an iPhone, take its picture, list its bugs.
+# The results go to the "apps-data" branch, and danstheproducer.github.io/workshop/dzg/ reads them from there.
+name: dzg
 on:
   push:
     branches: [main]
@@ -13,7 +13,7 @@ on:
 permissions:
   contents: write
   issues: read
-concurrency: app-central
+concurrency: dzg
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -28,10 +28,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "app central"
+          git config user.name "dzg"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch origin apps-data; then git worktree add -B apps-data ../data origin/apps-data; else git worktree add --orphan -b apps-data ../data; fi
-          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node .github/apps/check.cjs "$(realpath ../data)"
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node .github/dzg/check.cjs "$(realpath ../data)"
           cd ../data
           git add -A
           git diff --cached --quiet || git commit -qm "checks $(date -u +%FT%H:%MZ)"

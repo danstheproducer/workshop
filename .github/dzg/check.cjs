@@ -1,9 +1,9 @@
-// DZ App Central: for every app in apps/apps.json, works out the build number and what changed (from git),
+// DZG: for every app in dzg/apps.json, works out the build number and what changed (from git),
 // tests it the way an iPhone would open it, takes its picture and lists its open bugs.
 // node check.cjs <out dir>      needs playwright; GITHUB_TOKEN is optional (bugs)
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http'), { execFileSync } = require('node:child_process');
 const pw = require('playwright'), out = process.argv[2], root = process.cwd();
-const R = JSON.parse(fs.readFileSync('apps/apps.json', 'utf8'));
+const R = JSON.parse(fs.readFileSync('dzg/apps.json', 'utf8'));
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 1 << 26 }).trim();
 const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', woff2: 'font/woff2', ttf: 'font/ttf', wasm: 'application/wasm', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', mp4: 'video/mp4' };
 
@@ -44,10 +44,10 @@ async function test(browser, a) {
   seen.errors.clear(); seen.missing.clear();
   const sides = [];
   for (const s of [{ width: 375, height: 667 }, { width: 440, height: 956 }]) { const o = await open(s, true), x = await o.p.evaluate(inPage); if (x.over > 1) sides.push(s.width + ' px wide: ' + x.over + ' px too wide'); m.small = Math.max(m.small, x.small); await o.c.close(); }
-  const off = [...seen.errors, ...[...seen.missing].map(x => 'missing ' + x)], w = pngWidth('apps/icons/' + a.id + '.png');
+  const off = [...seen.errors, ...[...seen.missing].map(x => 'missing ' + x)], w = pngWidth('dzg/icons/' + a.id + '.png');
   return [
     ['Opens with no errors', !online.length, online[0] || ''],
-    ['Works without internet', !off.length, off[0] || ''],
+    ['Runs without other websites', !off.length, off[0] || ''],
     ['Carries everything inside', !hosts.length, hosts.length ? 'loads from ' + hosts.join(', ') : ''],
     ['Fits small and large iPhones', !sides.length, sides[0] || ''],
     ['Buttons big enough for a finger', !m.small, m.small ? m.small + ' too small' : ''],
