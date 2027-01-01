@@ -1,7 +1,7 @@
 // Start-up, the frame loop and keeping the picture as sharp as the device can afford.
 let last=0,avg=16,Q1=1;const Q0=new URLSearchParams(location.search);
 function resize(){const w=innerWidth,h=innerHeight,coarse=matchMedia('(pointer:coarse)').matches,d=devicePixelRatio||1,s=Math.min(d<1.5?1.5:d,Math.sqrt((coarse?1.45e6:3.6e6)*(DIR.cut||1)/(w*h))),c=$('#c');DIR.W=c.width=Math.round(w*s);DIR.H=c.height=Math.round(h*s);G.fresh=true;for(const S of G.secs.values())if(S.view)S.view.shown=0}
-function attract(){resetFlight(9,true);G.s=30;UI.year(STAGES[9],false);SND.year(2026,.3);UI.title();last=0}
+function attract(){resetFlight(10,true);G.s=30;UI.year(STAGES[10],false);SND.year(2026,.3);UI.title();last=0}
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),progress=p=>$('#bar').style.setProperty('--p',p);
 async function compile(){const all=new Set();for(const st of STAGES)new VIEWS[st.r](st).programs().forEach(p=>all.add(p));const b=new Bloom(8,8,2,'rgba8');begin(target(8,8),false);b.run(RES.white,1,1);b.free();for(const p of all)p.start();const L=[...all],t0=performance.now();let done=0;
   while(done<L.length){done=0;for(const p of L)if(p.ready)done++;progress(.35+.40*done/L.length);if(performance.now()-t0>25000)break;await wait(30)}for(const p of L){p.use()}}
@@ -28,5 +28,5 @@ async function boot(){if(Q0.has('cut'))DIR.cut=+Q0.get('cut');UI.init();const c=
   await loadRes('img/',p=>progress(.05+.25*p));await fonts;buildModels();progress(.34);await wait(0);await compile();await warm();attract();
   // the first picture is drawn before the curtain goes up, so that the menu never opens on black
   try{step(.016);render(.016);gl.finish()}catch(e){console.error(e)}last=0;document.body.classList.add('ready');requestAnimationFrame(loop);
-  if(Q0.has('y')){const i=STAGES.findIndex(s=>s.y===+Q0.get('y'));SND.quiet=true;UI.play(i,Q0.has('auto'));if(Q0.has('s')){G.s=+Q0.get('s');const g=guide(sec(G.k),G.s);G.x=G.tx=g[0];G.y=G.ty=g[1];G.fresh=true}}}
+  if(Q0.has('y')){const i=STAGES.findIndex(s=>s.y===+Q0.get('y'));SND.quiet=true;UI.play(i+NST*(+Q0.get('c')||0),Q0.has('auto'));G.demo=false;G.follow=Q0.has('z');if(Q0.has('s')){G.s=+Q0.get('s');const g=guide(sec(G.k),G.s);G.x=G.tx=g[0];G.y=G.ty=g[1];G.fresh=true}}}
 boot().catch(e=>{console.error(e);document.body.classList.add('nogl');$('#load p').textContent=String(e.message||e).slice(0,300)});

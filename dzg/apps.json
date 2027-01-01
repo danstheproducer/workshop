@@ -33,9 +33,9 @@
     {
       "id": "mexico",
       "name": "México en vuelo",
-      "what": "A biplane crosses Mexico through eleven years, 1976 to 2076. Each one plays and looks like the games of its time.",
+      "what": "A flight across Mexico through twelve years, 1976 to 2126. Each one plays and looks like the games of its time, and every full cycle brings a better aircraft.",
       "stage": "beta",
-      "version": "1.1",
+      "version": "2.0",
       "kind": "Game",
       "price": "Free",
       "page": "mexico/",
@@ -43,27 +43,27 @@
         "mexico"
       ],
       "links": [
-        ["Android app", "../mexico/apk.html"]
+        ["Android app, still 1.1", "../mexico/apk.html"]
       ],
       "covered": {
         "Carries everything inside": "The store edition already does"
       },
       "store": {
         "name": ["wip", "Name is set. App ID proposed, and it can't change after the first upload"],
-        "texts": ["done", "Drafted"],
-        "privacy": ["wip", "Drafted. Needs the publisher's name inside the game"],
-        "pictures": ["wip", "Taken on simulated phones"],
-        "ios": ["wip", "Builds and runs on simulated iPhones. Not signed yet"],
-        "android": ["wip", "Android app works. Google Play bundle built, not signed"],
+        "texts": ["done", "Drafted for 2.0"],
+        "privacy": ["wip", "The page is inside the game. Needs the publisher's name and a contact"],
+        "pictures": ["wip", "The old ones show 1.1. New ones come from the simulated phones"],
+        "ios": ["wip", "2.0 is being tested on a simulated iPhone. Not signed yet"],
+        "android": ["wip", "2.0 is being tested on a simulated phone. Not signed yet"],
         "iphone": ["no", ""],
         "phone": ["no", ""]
       },
       "test": [
         "Opens and the menu looks right",
         "Steering feels good with one finger",
-        "A bump vibrates and costs a life",
-        "Sound plays, and stops when you leave",
-        "You can reach the next year",
+        "Two crashes end the flight, and you start again in the same year",
+        "Sound plays, stops when you leave and comes back",
+        "Filling the sun bar sets off the turbo",
         "Nothing hides behind the notch or the home bar"
       ],
       "next": "Play it on a real iPhone and a real Android, with sound."

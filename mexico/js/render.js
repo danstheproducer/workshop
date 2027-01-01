@@ -1,8 +1,8 @@
 // What all the years share when drawing: textures, the instanced world, the plane, particles and the way a year is shown on screen.
 const RES={};
-const ANIM={sun:[2.2,0,0,.16],skull:[0,0,0,.16],trajinera:[0,.10,0,0],fisher:[0,.10,0,0],balloon:[.05,1.1,0,0],bird:[0,.6,9,0]},STILL=[0,0,0,0];
+const ANIM={sun:[2.2,0,0,.16],skull:[0,0,0,.16],trajinera:[0,.10,0,0],fisher:[0,.10,0,0],balloon:[.05,1.1,0,0],bird:[0,.6,9,0],milagro:[1.8,0,0,.18]},STILL=[0,0,0,0];
 const CROWD={2006:[.86,.55,.0, .66,.64,.60, .05,.05,.06, .55,.06,.05],2018:[.70,.68,.64, .30,.025,.07, .0,.30,.14, .70,.03,.05],2024:[.40,.04,.15, .72,.70,.66, .0,.30,.15, .42,.10,.40]};
-const STONE={1976:[.62,.60,.56],1983:[.6,.6,.6],1990:[.80,.60,.40],1997:[.56,.44,.52],2004:[.80,.76,.66],2006:[.60,.55,.48],2014:[.52,.44,.36],2018:[.55,.50,.46],2024:[.50,.47,.46],2026:[.56,.49,.42],2076:[.86,.70,.45]};
+const STONE={1976:[.62,.60,.56],1983:[.6,.6,.6],1990:[.80,.60,.40],1997:[.56,.44,.52],2004:[.80,.76,.66],2006:[.60,.55,.48],2014:[.52,.44,.36],2018:[.55,.50,.46],2024:[.50,.47,.46],2025:[.62,.60,.57],2026:[.56,.49,.42],2076:[.86,.70,.45]};
 function loadImage(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('image '+src));i.src=src})}
 async function loadRes(base,step){const R=gl.REPEAT,L=[['stone','stone.jpg'],['stoneN','stone_n.jpg'],['moss','moss.jpg'],['rock','rock.jpg'],['rockN','rock_n.jpg'],['waves','waves.jpg'],['sky2014','sky2014.jpg'],['sky2026','sky2026.jpg']];
   RES.white=tex(1,1,{data:new Uint8Array([255,255,255,255])});RES.black=tex(1,1,{data:new Uint8Array([0,0,0,255])});let n=0;
@@ -17,11 +17,12 @@ const PROGS=new Map();
 function prog(name,vs,fs){let p=PROGS.get(name);if(!p){p=new Prog(name,vs,fs);PROGS.set(name,p)}return p}
 const pair=(name,def,fs)=>({w:prog(name+'.World',VS_WORLD(def),fs),p:prog(name+'.Plane',VS_PLANE(def),fs)});
 function common(P,f,y,o={}){return P.set({uVP:f.VP,uT:f.T,uCam:f.eye,uClip:f.clip,uYear:y,uStone:STONE[y],uCrowd:CROWD[y]||CROWD[2006],tAtlas:atlas(y),...o})}
+const FARW=660;
 function drawWorld(P,S,f,o={}){const G=gl,z=f.eye[2],far=o.far||1e4;
-  for(const b of S.batches){if(o.skip&&o.skip.has(b.t))continue;if(o.only&&!o.only.has(b.t))continue;const v=o.lines?b.lvao:b.vao;if(!v)continue;if(b.z1!=null&&(b.z0>z+6||b.z1<z-far))continue;
+  for(const b of S.batches){if(o.skip&&o.skip.has(b.t))continue;if(o.only&&!o.only.has(b.t))continue;const v=o.lines?b.lvao:b.vao;if(!v)continue;if(b.z1!=null&&(b.z0>z+(b.small?6:70)||b.z1<z-(b.small?far:FARW)))continue;
     P.set({uAnim:ANIM[b.t]||STILL});if(o.each)o.each(b,P);const lo=b.far&&b.z1<z-(o.lod||46);G.bindVertexArray(lo?b.farVao:v);G.drawElementsInstanced(G.TRIANGLES,lo?b.far.count:o.lines?b.m.lcount:b.m.count,G.UNSIGNED_SHORT,0,b.n)}}
-function drawPlane(P,f,o={}){const p=f.plane;if(!p||p.hide)return;const m=MODELS[o.wire?'lo':o.lo?'lo':'hi'][o.wire?'wire':'plane'],k=(o.wire?'w':o.lo?'l':'h');
-  if(!RES.planeVao)RES.planeVao={};const v=RES.planeVao[k]||(RES.planeVao[k]=m.vao(null,0,[],o.wire));P.set({uM:p.M,uCtl:p.ctl,uProp:[p.spin,o.blades?0:1]});gl.bindVertexArray(v);gl.drawElements(gl.TRIANGLES,o.wire?m.lcount:m.count,gl.UNSIGNED_SHORT,0)}
+function drawPlane(P,f,o={}){const p=f.plane;if(!p||p.hide)return;const sh=p.ship||0,m=MODELS[o.wire?'lo':o.lo?'lo':'hi'][(o.wire?'wire':'plane')+(sh||'')],k=(o.wire?'w':o.lo?'l':'h')+sh;
+  if(!RES.planeVao)RES.planeVao={};const v=RES.planeVao[k]||(RES.planeVao[k]=m.vao(null,0,[],o.wire));P.set({uM:p.M,uCtl:p.ctl,uProp:[SHIPS[sh].prop||SHIPS[sh].rotor?p.spin:0,SHIPS[sh].rotor?2:o.blades?0:1]});gl.bindVertexArray(v);gl.drawElements(gl.TRIANGLES,o.wire?m.lcount:m.count,gl.UNSIGNED_SHORT,0)}
 // --- the opening of a gate -----------------------------------------------------------------------------------------
 const FILLP=()=>prog('fill',G_HEAD+`layout(location=0)in vec3 aP;uniform mat4 uVP;uniform vec3 uAt;out float vY;void main(){vY=aP.y;gl_Position=uVP*vec4(aP+uAt,1.);}`,G_HEAD+`in float vY;uniform vec3 uA,uB;uniform float uK;layout(location=0)out vec4 o;layout(location=1)out vec4 g;void main(){o=vec4(mix(uA,uB,smoothstep(0.,13.,vY)),uK);g=vec4(.0,.5,.5,1.);}`);
 function gateVao(kind){RES.gv||(RES.gv={});if(RES.gv[kind])return RES.gv[kind];const G=GATES[kind],v=[];for(let i=0;i<G.length-1;i++){const[y0,w0]=G[i],[y1,w1]=G[i+1],a=[-w0,y0,0],b=[w0,y0,0],c=[w1,y1,0],d=[-w1,y1,0];v.push(...a,...b,...c,...a,...c,...d)}
@@ -80,5 +81,6 @@ const LOOK={
   2014:{px:760,fps:0,fill:[[1.0,.72,.42],[.45,.52,.60]]},
   2018:{px:900,fps:0,fill:[[1.0,.52,.26],[.10,.14,.32]]},
   2024:{px:1080,fps:0,fill:[[.38,.20,.24],[.03,.04,.12]]},
+  2025:{px:1080,fps:0,fill:[[.80,.84,.86],[.20,.44,.80]]},
   2026:{px:1080,fps:0,fill:[[1.0,.55,.22],[.42,.26,.42]]},
   2076:{px:820,fps:0,step:9,fill:[[.86,.74,.52],[.80,.66,.44]]}};
