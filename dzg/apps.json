@@ -52,9 +52,9 @@
         "name": ["wip", "Name is set. App ID proposed, and it can't change after the first upload"],
         "texts": ["done", "Drafted for 2.1"],
         "privacy": ["wip", "The page is inside the game. Needs the publisher's name and a contact"],
-        "pictures": ["wip", "First ones of 2.0 taken. The final set needs Apple's new size"],
-        "ios": ["wip", "2.0 builds and runs on a simulated iPhone and iPad. Not signed yet"],
-        "android": ["wip", "2.0 installs and plays on a simulated phone. Not signed yet"],
+        "pictures": ["wip", "iPhone ones of 2.1 taken at Apple's size. The iPad ones are missing"],
+        "ios": ["wip", "2.1 builds and runs on a simulated iPhone, 2.0 on an iPad. Not signed yet"],
+        "android": ["wip", "2.1 installs and plays on a simulated phone. Not signed yet"],
         "iphone": ["no", ""],
         "phone": ["no", ""]
       },
