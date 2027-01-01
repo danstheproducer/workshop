@@ -28,11 +28,17 @@ async function test(browser, a) {
     await c.route(u => u.protocol.startsWith('http') && u.hostname !== '127.0.0.1', r => { seen.hosts.add(new URL(r.request().url()).hostname); return block ? r.abort() : r.continue(); });
     p.on('pageerror', e => seen.errors.add(e.message.slice(0, 160)));
     p.on('response', r => { if (r.status() >= 400 && r.url().includes('127.0.0.1') && !r.url().endsWith('favicon.ico')) seen.missing.add(new URL(r.url()).pathname); });
-    await p.goto(url, { waitUntil: 'load', timeout: 45000 }); await p.waitForTimeout(a.kind === 'Game' ? 6000 : 1800);
+    await p.goto(url, { waitUntil: 'load', timeout: 45000 });
+    if (a.kind === 'Game') {   // the runner draws without a graphics card, so a game loads slowly: wait until it says <body class="ready">
+      const t = Date.now(), is = await p.waitForFunction(() => /\b(ready|nogl)\b/.exec(document.body.className)?.[1], null, { timeout: 120000, polling: 500 }).then(x => x.jsonValue(), () => '');
+      console.log('  ' + a.id + ': ' + (is || 'not ready') + ' after ' + ((Date.now() - t) / 1000).toFixed(1) + ' s');
+      if (is !== 'ready') seen.errors.add(is ? 'no graphics (WebGL 2)' : 'still loading after 2 minutes');
+    }
+    await p.waitForTimeout(1800);
     return { c, p };
   };
   const one = await open(null, false), m = await one.p.evaluate(inPage);
-  await one.p.screenshot({ path: out + '/shots/' + a.id + '.jpg', type: 'jpeg', quality: 78, scale: 'device' }).catch(() => {});
+  await one.p.screenshot({ path: out + '/shots/' + a.id + '.jpg', type: 'jpeg', quality: 78, scale: 'device', timeout: 90000 }).catch(e => console.log('  ' + a.id + ' picture: ' + e.message.split('\n')[0]));
   await one.c.close();
   const online = [...seen.errors, ...[...seen.missing].map(x => 'missing ' + x)], hosts = [...seen.hosts];
   seen.errors.clear(); seen.missing.clear();
