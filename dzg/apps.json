@@ -183,7 +183,7 @@
     {
       "id": "timbiriche",
       "name": "Timbiriche",
-      "what": "The notebook game of dots and lines. Close a square and it is yours, two to six players, each on their own phone.",
+      "what": "The notebook game of dots and lines. Close a square and it is yours, two to six players, each on their own phone, or you against the machine.",
       "stage": "beta",
       "kind": "Game",
       "group": "games",
@@ -208,10 +208,11 @@
         "You always know whose turn it is",
         "Closing a square lets you draw again",
         "Somebody leaves and comes back to their place",
-        "Going again takes one tap"
+        "Going again takes one tap",
+        "Against the machine, easy feels easy and hard is a real fight"
       ],
       "next": "Play a whole game on real phones, with sound. For the store it needs its own server to connect the players.",
-      "version": "1.0"
+      "version": "1.1"
     },
     {
       "id": "marea",

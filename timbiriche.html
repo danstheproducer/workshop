@@ -117,6 +117,7 @@ li .link { justify-content: flex-end; }
 .slot { height: 56px; display: flex; align-items: center; gap: 12px; width: 100%; }
 .slot.rule { justify-content: center; font-size: var(--t3); }
 .pair { display: grid; gap: 10px; }
+.half { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; } .half .btn { font-size: var(--t2); padding: 0 4px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--ink); }
 .dot.no { background: none; box-shadow: inset 0 0 0 2px var(--soft); }
 
@@ -175,6 +176,14 @@ li .link { justify-content: flex-end; }
 .sizes .sm { font-weight: 500; }
 .sizes [aria-checked=true] { box-shadow: inset 0 0 0 4px var(--ink); }
 .wait { height: 56px; display: flex; flex-direction: column; justify-content: center; gap: 12px; text-align: center; }
+
+/* ---------- against the machine ---------- */
+.duel { justify-content: space-between; }
+/* The machine's turn lasts a second: its words are there at once. */
+.band.solo .in { animation: none; }
+.count { display: grid; grid-template-columns: 1fr 1fr; text-align: center; padding-top: 10px; } .count > span { min-width: 0; padding: 0 8px; } .count .sm { display: block; font-style: normal; }
+.duel .two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(112px, 1fr); gap: 10px; } .duel .two .btn { padding: 0 4px; }
+@media (max-width: 350px) { .half .btn { font-size: 14px; } .duel .two .btn { font-size: 18px; } .duel .two { grid-template-columns: minmax(0, 2fr) minmax(92px, 1fr); } }
 
 /* ---------- board screen ---------- */
 .play { padding: var(--top) 0 0; }
@@ -1565,6 +1574,449 @@ if (typeof window !== 'undefined') {
 })();
 </script>
 <script>
+/* Timbiriche · machine.js -> window.Machine (and module.exports)
+   The machine player. Pure: choose(state, level, random) -> edge. It only looks at the board everybody sees, keeps
+   nothing between calls and never looks at the clock: its work is counted in steps, so it takes the same everywhere.
+
+   easy    closes what it notices, now and then gives a square away, and does not count how much it hands over
+   normal  closes everything, gives nothing away while it can avoid it, and then hands over as little as possible
+   hard    plays for the control: when only chains are left, whoever must open the first one loses. It searches who that
+           will be, gives a small square away to change it, and leaves the last two squares of a chain (four of a loop)
+           when having to open the next one would cost more
+
+   Words: a square with 2 free sides is part of a string. A string ends at the border or at a joint (a square with 3 or
+   more free sides), or closes on itself (loop). A line is safe if it leaves no square with one free side.
+   Every value is a margin: squares from here on for whoever moves, minus those of the other. */
+(() => {
+'use strict';
+const LEVELS = ['easy', 'normal', 'hard'];
+// Work is counted in looks at the whole middle board: about 1,300 per thousandth of a second on the Mac this was made on.
+const SEARCH = 18000, SAMPLE = 2000;                   // for a search, and for games at random
+const CALM = 50, NEAR = 20, GIFTS = 5;                            // with more safe lines than this it does not count yet, with fewer it searches; gifts it looks at
+
+/* ---------- the board as numbers ---------- */
+const boards = {};
+let w, N, E, A, B, S, Z1, Z2, free, deg, mix, z1, z2, trail, tp, mark, stamp = 0;
+function shape(W, H) {
+  const g = boards[W + 'x' + H];
+  if (g) return g;
+  const nh = W * (H + 1), e = nh + (W + 1) * H, n = W * H, a = new Uint8Array(e), b = new Uint8Array(e), s = new Uint8Array(n * 4);
+  for (let y = 0; y <= H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; a[i] = y ? i - W : n; b[i] = y < H ? i : n; }
+  for (let y = 0; y < H; y++) for (let x = 0; x <= W; x++) { const i = nh + y * (W + 1) + x; a[i] = x ? y * W + x - 1 : n; b[i] = x < W ? y * W + x : n; }
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, v = nh + y * (W + 1) + x; s.set([i, v, v + 1, i + W], i * 4); }
+  let q = 1; const r = () => { q = Math.imul(q ^ q >>> 15, 0x2c1b3c6d) + 0x6D2B79F5 | 0; return q ^ q >>> 13; };      // the same numbers always
+  return boards[W + 'x' + H] = { a, b, s, n, e, z1: Int32Array.from(a, r), z2: Int32Array.from(a, r) };
+}
+function read(st) {
+  const g = shape(st.w, st.h), text = st.lines.h + st.lines.v;
+  w = st.w; N = g.n; E = g.e; A = g.a; B = g.b; S = g.s; Z1 = g.z1; Z2 = g.z2;
+  free = new Uint8Array(E); deg = new Uint16Array(N + 1); deg[N] = 999;      // N is everything outside the board
+  mix = new Uint8Array(N + 1);                         // the free lines of a square, XORed: with 1 free that is the line, with 2 one gives the other
+  trail = new Uint8Array(E); mark = new Int32Array(N + 1); tp = z1 = z2 = stamp = 0; cost = (N + 15) / 63;
+  for (let e = 0; e < E; e++) if (text[e] === '.') { free[e] = 1; deg[A[e]]++; deg[B[e]]++; mix[A[e]] ^= e; mix[B[e]] ^= e; z1 ^= Z1[e]; z2 ^= Z2[e]; }
+}
+const edge = e => { const nh = N + w; return e < nh ? { d: 'h', x: e % w, y: e / w | 0 } : { d: 'v', x: (e - nh) % (w + 1), y: (e - nh) / (w + 1) | 0 }; };
+function put(e) { const a = A[e], b = B[e]; free[e] = 0; deg[a]--; deg[b]--; mix[a] ^= e; mix[b] ^= e; z1 ^= Z1[e]; z2 ^= Z2[e]; trail[tp++] = e; }
+function back(to) { while (tp > to) { const e = trail[--tp], a = A[e], b = B[e]; free[e] = 1; deg[a]++; deg[b]++; mix[a] ^= e; mix[b] ^= e; z1 ^= Z1[e]; z2 ^= Z2[e]; } }
+const place = () => (z1 >>> 0) * 2097152 + (z2 & 2097151);
+const safe = e => deg[A[e]] > 2 && deg[B[e]] > 2;
+const other = (e, b) => A[e] === b ? B[e] : A[e];
+function side(b) { for (let i = b * 4; ; i++) if (free[S[i]]) return S[i]; }
+// Closes b and whatever follows from it. How many squares.
+function drain(b) {
+  let n = 0;
+  while (deg[b] === 1) { const e = mix[b]; b = other(e, b); put(e); n++; if (!deg[b]) n++; }
+  return n;
+}
+// Draws a line that gives squares away, and all of them are closed. How many.
+function open(e) { put(e); return drain(A[e]) + drain(B[e]); }
+
+/* ---------- strings ---------- */
+// scan() leaves them in size[], key[] (the line that opens it) and kind[] (0 border to border, 1 loop, 2 touches a joint);
+// strings() gives the same as a list of {n, e, kind}. Lists that live only for an instant are kept in fixed arrays: this
+// runs a few hundred thousand times per line drawn. Two squares are opened by the line between them: that way both have to be taken.
+let end, last, count;
+function walk(b, e) {
+  const from = b;
+  for (count = 0; ; count++) {
+    b = other(e, b); last = e; end = b;
+    if (b === from || deg[b] !== 2) return;
+    mark[b] = stamp; e ^= mix[b];
+  }
+}
+const size = new Uint8Array(200), key = new Uint8Array(200), kind = new Uint8Array(200);
+let found = 0, arms = 0, work = 0, cost = 1;
+function scan() {
+  stamp++; work -= cost; found = arms = 0;
+  for (let b = 0; b < N; b++) {
+    if (deg[b] !== 2 || mark[b] === stamp) continue;
+    mark[b] = stamp;
+    const e1 = side(b), e2 = mix[b] ^ e1, i = found++;
+    walk(b, e1);
+    if (end === b) { size[i] = count + 1; key[i] = e1; kind[i] = 1; continue; }
+    const j = end, n1 = count, l1 = last;
+    walk(b, e2);
+    const n = size[i] = n1 + count + 1;
+    key[i] = n === 2 ? n1 ? e1 : e2 : l1;
+    if (j === N && end === N) kind[i] = 0; else { kind[i] = 2; arms++; }
+  }
+}
+const strings = () => { scan(); return Array.from({ length: found }, (_, i) => ({ n: size[i], e: key[i], kind: kind[i] })); };
+// What the one who answers gets from n squares just opened, if the rest is worth v to whoever moves in it:
+// all of them and then move, or leave the last 2 (4 in a loop) and make the other move.
+const answer = (n, kind, v) => n < 3 ? n + v : Math.max(n + v, n - (kind === 1 ? 8 : 4) - v);
+
+/* ---------- only strings left ---------- */
+// Without joints it is enough to know the lengths: the shortest chain or the shortest loop is always a best one to open.
+const chain = new Uint8Array(200), loop = new Uint8Array(200), row = new Int16Array(200);
+function insert(list, n, v) { let i = n; for (; i && list[i - 1] < v; i--) list[i] = list[i - 1]; list[i] = v; }      // longest first
+function lengths(c, l) {                               // how many chains and loops there are in their arrays
+  row[0] = 0;
+  for (let i = 0; i <= c; i++) for (let j = 0; j <= l; j++) {
+    if (!i && !j) continue;
+    let v = -999;
+    if (i) v = -answer(chain[i - 1], 0, row[j]);
+    if (j) v = Math.max(v, -answer(loop[j - 1], 1, row[j - 1]));
+    row[j] = v;
+  }
+  return row[l];
+}
+let known, steps;
+// With joints every arm is tried, and when there are too many, the shortest ones go first as if they were loose.
+function ending(quick) {
+  scan();
+  if (arms && !quick && steps > 0) {
+    const id = place(), was = known.get(id);
+    if (was !== undefined) return was;
+    let v = -999;
+    for (const s of openings(strings())) v = Math.max(v, give(s));
+    known.set(id, v);
+    return v;
+  }
+  const at = tp;
+  let c = 0, l = 0;
+  for (; arms; scan()) { let m = -1; for (let i = 0; i < found; i++) if (kind[i] === 2 && (m < 0 || size[i] < size[m])) m = i; insert(chain, c++, open(key[m])); }
+  for (let i = 0; i < found; i++) if (kind[i]) insert(loop, l++, size[i]); else insert(chain, c++, size[i]);
+  back(at);
+  return lengths(c, l);
+}
+const shortest = (list, kind) => list.reduce((m, s) => s.kind === kind && (!m || s.n < m.n) ? s : m, null);
+const openings = list => [shortest(list, 0), shortest(list, 1), ...list.filter(s => s.kind === 2)].filter(Boolean).sort((a, b) => a.n - b.n);
+function give(s) { const at = tp, n = open(s.e); steps--; const v = -answer(n, s.kind, ending()); back(at); return v; }
+
+/* ---------- while there are safe lines ---------- */
+// Everything until the end, with up to `gifts` small gifts, which change who opens the first chain. Is the margin b or
+// more? The answer is a limit of the real one: b or above, or below b.
+let lines, merit, seen, rough;
+function search(b, gifts, from) {
+  const moves = [], id = place();
+  for (const e of from) if (free[e] && safe(e)) moves.push(e);
+  if (!moves.length) {
+    let v = known.get(id);
+    if (v === undefined) known.set(id, v = ending(rough));
+    return v;
+  }
+  if (--work <= 0) return 0;
+  const was = seen[gifts].get(id) || { lo: -999, hi: 999, e: -1 };
+  if (was.lo >= b) return was.lo;
+  if (was.hi < b) return was.hi;
+  moves.sort((x, y) => merit[y] - merit[x]);
+  let best = -999, top = -1;
+  const look = e => {
+    const at = tp;
+    let v;
+    if (safe(e)) { put(e); v = -search(1 - b, gifts, moves); } else { const n = open(e); v = -n - search(1 - n - b, gifts - 1, moves); }
+    back(at);
+    if (v > best) { best = v; top = e; }
+    return best >= b;
+  };
+  let done = false;
+  if (was.e >= 0) { done = look(was.e); if (work <= 0) return 0; }
+  if (!done) for (const e of moves) if (e !== was.e) { done = look(e); if (work <= 0) return 0; if (done) { merit[e] += moves.length; break; } }
+  if (!done && gifts) {
+    let loose = 0;                                     // of the ones that touch nothing, one of each length is enough
+    for (const s of strings()) if (s.n < 3 && !(s.kind === 0 && loose & s.n)) { if (!s.kind) loose |= s.n; done = look(s.e); if (work <= 0) return 0; if (done) break; }
+  }
+  seen[gifts].set(id, best >= b ? { lo: best, hi: was.hi, e: top } : { lo: was.lo, hi: best, e: was.e });
+  return best;
+}
+// The margin with no gifts, then with one, two... as far as the work allows; endings with joints are estimated, and if
+// there is work left all is done again with them exact. null if not even the first is finished.
+function solve() {
+  let best = null, v = 0;
+  work = SEARCH; merit = new Float64Array(E); seen = []; rough = true;
+  for (let round = 0; round <= GIFTS + 1; round++) {
+    const gifts = Math.min(round, GIFTS), exact = round > GIFTS;
+    if (exact) { rough = false; steps = work; known = new Map(); seen = seen.map(() => new Map()); } else seen.push(new Map());
+    let lo = -999, hi = 999;
+    while (lo < hi) { const b = v === lo ? v + 1 : v; v = search(b, gifts, lines); if (work <= 0) return best; if (v < b) hi = v; else lo = v; }
+    best = { e: seen[gifts].get(place()).e, v };
+  }
+  return best;
+}
+// Too much to search: many endings played at random, more of them where it goes well.
+function sample(lead, random) {
+  const all = lines.slice(), root = { e: -1, n: 0, sum: 0, kids: null }, at = tp;
+  const grow = () => { const k = []; for (const e of lines) if (free[e] && safe(e)) k.push({ e, n: 0, sum: 0, won: 0, kids: null }); return k; };
+  for (work = SAMPLE; work > 0; work -= lines.length / 50) {
+    const path = [root];
+    for (let t = root; ;) {
+      if (!t.kids) { if (t.n < 2 && t !== root) break; t.kids = grow(); }
+      if (!t.kids.length) break;
+      let pick = null, top = -Infinity; const ln = Math.log(t.n + 1);
+      for (const k of t.kids) { const u = k.n ? k.won / k.n + .7 * Math.sqrt(ln / k.n) : 9 + random(); if (u > top) { top = u; pick = k; } }
+      put(pick.e); path.push(pick); t = pick;
+    }
+    for (let j = all.length - 1; j >= 0; j--) { const q = random() * (j + 1) | 0, e = all[q]; all[q] = all[j]; all[j] = e; if (free[e] && safe(e)) put(e); }
+    let v = ending(true) * ((tp - at) % 2 ? -1 : 1);   // for whoever moves at the root
+    const win = Math.sign(v + lead) + v / N;
+    for (let d = 0; d < path.length; d++) { const s = d % 2 ? 1 : -1; path[d].n++; path[d].sum += s * v; path[d].won += s * win; }
+    back(at);
+  }
+  const best = root.kids.reduce((m, k) => k.n > m.n ? k : m);
+  return { e: best.e, v: best.sum / best.n };
+}
+// The best line when nothing can be closed: {e, v}
+function plan(lead, random, near) {
+  lines = []; for (let e = 0; e < E; e++) if (free[e]) lines.push(e);
+  known = new Map(); steps = SEARCH;
+  const moves = lines.filter(safe);
+  if (!lines.length) return { e: -1, v: 0 };
+  if (!moves.length) return openings(strings()).map(s => ({ e: s.e, v: give(s) })).reduce((m, o) => o.v > m.v ? o : m);
+  if (moves.length > CALM) return { e: near(moves), v: 0 };
+  return moves.length < NEAR && solve() || sample(lead, random);
+}
+
+/* ---------- the three levels ---------- */
+function hard(takes, lead, random, near) {
+  if (!takes.length) return plan(lead, random, near).e;
+  // What is open now, each piece with its squares: one: it goes on into the rest, two: both ends are open.
+  const pieces = []; stamp++;
+  for (let b = 0; b < N; b++) if (deg[b] === 1 && mark[b] !== stamp) {
+    mark[b] = stamp;
+    const e = mix[b], o = other(e, b);
+    if (deg[o] === 1) { mark[o] = stamp; pieces.push({ b, n: 2, both: true }); continue; }
+    if (deg[o] !== 2) { pieces.push({ b, n: 1, out: e }); continue; }
+    mark[o] = stamp; walk(o, mix[o] ^ e);
+    const both = deg[end] === 1;
+    if (both) mark[end] = stamp;
+    pieces.push({ b, n: count + 2 + both, both, out: last });
+  }
+  // The piece that could be left for the other. Everything else is taken first.
+  const keep = pieces.find(p => !p.both && p.n > 1) || pieces.find(p => p.both && p.n > 3);
+  const rest = pieces.find(p => p !== keep);
+  if (rest) return mix[rest.b];
+  const few = keep.both ? 4 : 2, take = mix[keep.b];
+  if (keep.n > few) return take;
+  const at = tp;
+  drain(keep.b);
+  const v = plan(lead + few, random, near).v;
+  back(at);
+  if (v >= -few) return take;
+  return keep.both ? mix[other(take, keep.b)] ^ take : keep.out;      // the middle of four, or the way out of two
+}
+const fewest = () => { const at = tp; return strings().map(s => { const n = open(s.e); back(at); return { e: s.e, n }; }).reduce((m, o) => o.n < m.n ? o : m).e; };
+
+function choose(st, level, random = Math.random) {
+  if (!st.left) return null;
+  read(st);
+  const all = []; for (let e = 0; e < E; e++) if (free[e]) all.push(e);
+  const takes = all.filter(e => deg[A[e]] === 1 || deg[B[e]] === 1), calm = all.filter(safe), l = st.last;
+  // People go on near the last line, and so does the machine: it is easier to follow.
+  const mid = e => e.d === 'h' ? [e.x + .5, e.y] : [e.x, e.y + .5], [lx, ly] = l ? mid(l) : [st.w / 2, st.h / 2];
+  const near = list => { let pick = list[0], top = Infinity; for (const e of list) { const [x, y] = mid(edge(e)), d = Math.hypot(x - lx, y - ly) + random() * 5; if (d < top) { top = d; pick = e; } } return pick; };
+  const close = list => list.reduce((m, e) => { const [x, y] = mid(edge(e)), d = Math.hypot(x - lx, y - ly); return d < m.d ? { e, d } : m; }, { e: list[0], d: Infinity }).e;
+
+  if (level === 'hard' && st.players === 2) {
+    let lead = 0; for (const c of st.cells) if (c !== '.') lead += +c === st.turn ? 1 : -1;
+    return edge(hard(takes, lead, random, near));
+  }
+  if (level === 'easy') {
+    // In the middle of a chain it goes on. Otherwise one square in eight goes unseen, and one line in five is drawn without looking at what it gives.
+    if (takes.length && (st.chain || random() > .12)) return edge(close(takes));
+    const others = all.filter(e => !takes.includes(e));
+    if (others.length) return edge(near(calm.length && random() > .22 ? calm : others));
+  }
+  return edge(takes.length ? close(takes) : calm.length ? near(calm) : fewest());
+}
+
+const Machine = { LEVELS, choose, _: { value(st) { read(st); return plan(0, Math.random, l => l[0]).v; }, lengths(c, l) { c.forEach((n, i) => insert(chain, i, n)); l.forEach((n, i) => insert(loop, i, n)); return lengths(c.length, l.length); } } };
+if (typeof module !== 'undefined' && module.exports) module.exports = Machine;
+if (typeof window !== 'undefined') window.Machine = Machine;
+})();
+</script>
+<script>
+/* Timbiriche · solo.js -> window.Solo, and window.Game learns to play against the machine (module.exports for the tests)
+   A game on this phone alone: no network and no clock. It gives the same view as an online game, plus view.solo, so the
+   screens are the same. wrap(Game, solo) puts both behind one door: only one of them is open at a time.
+   What is saved: the game, even if left half way, and for each level the count and who starts the next one. */
+(() => {
+'use strict';
+const COLOR = { you: 0, machine: 2 }, END = 6e5;       // the end screen is not opened again after this long
+const FIRST = 400, MORE = 800;                         // it thinks from 0.4 to 1.2 s
+const PACE = 520, FASTER = .86, FAST = 170;            // from one square to the next, faster each time: the end of a big board is 50 in a row
+const pace = chain => Math.max(FAST, PACE * FASTER ** (chain - 1));
+const ABC = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
+const letters = s => Array.from(String(s).toUpperCase().normalize('NFC'), c => c === 'Ñ' ? c : c.normalize('NFD')[0]).filter(c => ABC.includes(c));
+
+// name() = what the machine is called, in the language of the moment
+function create({ me, name = () => 'Máquina', Rules, Machine, storage, random = Math.random, now = () => Date.now(), later = setTimeout.bind(null), drop = clearTimeout.bind(null) }) {
+  const { SIZES } = Rules, { LEVELS } = Machine, KEY = 'timbiriche.solo', zero = () => ({ you: 0, machine: 0, ties: 0, first: 0 });
+  let g = null, timer = 0, tell = () => {};      // g = {level, size, board, game} while it is on screen
+  const asleep = new Set();                            // why it is not playing now: 'away', 'sheet'
+
+  /* ---------- storage ---------- */
+  const natural = n => Number.isSafeInteger(n) && n >= 0 ? n : 0;
+  let mem = null;                                      // also without storage it works until the page closes
+  function read() {
+    let o = mem;
+    try { o = JSON.parse(storage.getItem(KEY)) || mem; } catch {}
+    const count = {};
+    for (const l of LEVELS) { const c = o && o.count && o.count[l] || {}; count[l] = { you: natural(c.you), machine: natural(c.machine), ties: natural(c.ties), first: c.first === 1 ? 1 : 0 }; }
+    let game = o && o.game || null;
+    if (game) {
+      const board = Rules.load(game.board), z = SIZES[game.size];
+      game = board && LEVELS.includes(game.level) && Object.hasOwn(SIZES, String(game.size)) && board.players === 2 && board.w === z.w && board.h === z.h &&
+        !(Rules.over(board) && !(now() - game.at < END)) ? { level: game.level, size: game.size, board, game: natural(game.game) || 1, open: !!game.open, at: natural(game.at) } : null;
+    }
+    return { count, game };
+  }
+  function write(o) { mem = JSON.parse(JSON.stringify(o)); try { storage.setItem(KEY, JSON.stringify(o)); } catch {} }
+  const save = (open = true, count = read().count) => write({ count, game: { ...g, open, at: now() } });
+
+  /* ---------- the game ---------- */
+  function begin(level, size) {
+    const { count } = read(), c = count[level];
+    g = { level, size, game: c.you + c.machine + c.ties + 1, board: Rules.create({ ...SIZES[size], players: 2, first: c.first }) };
+    save(); go();
+  }
+  function go() { tell(); think(); }
+  function move(edge) {
+    const next = Rules.play(g.board, g.board.turn, edge);
+    if (next.error) return false;
+    g.board = next;
+    const { count } = read();
+    if (Rules.over(next)) {                            // whoever lost starts the next one; after a tie, whoever did not start this one
+      const [you, machine] = Rules.scores(next), c = count[g.level];
+      c[you > machine ? 'you' : you < machine ? 'machine' : 'ties']++;
+      c.first = you === machine ? 1 - next.first : you < machine ? 0 : 1;
+    }
+    save(true, count); go();
+    return true;
+  }
+  // The machine waits until the last line has been seen, chooses, and if its line closes nothing takes a little longer.
+  function think() {
+    drop(timer); timer = 0;
+    if (!g || asleep.size || Rules.over(g.board) || g.board.turn !== 1) return;
+    const at = g, { chain, step } = g.board, same = () => g === at && g.board.step === step;
+    timer = later(() => {
+      if (!same()) return;
+      const edge = Machine.choose(g.board, g.level, random), closes = Rules.play(g.board, 1, edge).last.closed.length;
+      if (closes) return void move(edge);
+      timer = later(() => { if (same()) move(edge); }, chain ? 250 : random() * MORE);
+    }, chain ? pace(chain) : FIRST);
+  }
+
+  /* ---------- what the screen gets ---------- */
+  function view() {
+    const { board, level, size, game } = g, over = Rules.over(board), squares = Rules.scores(board), c = read().count[level], who = me();
+    const mine = letters(who.name)[0] || 'A', its = ['M', ...letters(name()), ...ABC].find(l => l !== mine);
+    const ranking = over ? Rules.ranking(board) : [], winners = ranking.filter(r => r.place === 1).map(r => r.player);
+    const both = { online: true, left: false };
+    return {
+      phase: over ? 'end' : 'play', error: null, code: null, isHost: true, net: 'online', host: 'online', me: 0, game, size,
+      players: [{ id: who.id, name: who.name || '?', letter: mine, color: COLOR.you, squares: squares[0], wins: c.you, ...both, host: true, you: true },
+        { id: 'machine', name: name(), letter: its, color: COLOR.machine, squares: squares[1], wins: c.machine, ...both, host: false, you: false, machine: true }],
+      canStart: false, canAgain: over, board, turn: over ? -1 : board.turn, myTurn: !over && board.turn === 0, waiting: -1, timeLeft: 0, turnTime: 0,
+      pending: [], refused: null, events: [], ended: over ? 'full' : null, ranking, winners, tie: winners.length > 1,
+      solo: { level, you: c.you, machine: c.machine, ties: c.ties },
+    };
+  }
+
+  /* ---------- what the screen can do ---------- */
+  return {
+    LEVELS, view,
+    onchange(fn) { tell = fn; },
+    get active() { return !!g; },
+    // With a level: a new game. Without: the one left half way. false if there is none.
+    start({ level, size } = {}) {
+      if (level !== undefined) { begin(LEVELS.includes(level) ? level : 'normal', Object.hasOwn(SIZES, String(size)) ? size : 'medium'); return true; }
+      const o = read().game;
+      if (!o) return false;
+      g = { level: o.level, size: o.size, board: o.board, game: o.game };
+      save(); go();
+      return true;
+    },
+    // Out of the screen. The game stays saved unless it was over.
+    close() { if (!g) return; drop(timer); timer = 0; const { count } = read(); if (Rules.over(g.board)) write({ count, game: null }); else save(false); g = null; },
+    // An online game opens: this one waits, and a page that opens again no longer goes back to it.
+    park() { const { count, game } = read(); if (!g && game && game.open) write({ count, game: { ...game, open: false } }); },
+    act(type, data) {
+      data = data || {};
+      if (!g) return false;
+      if (type === 'line') return !Rules.over(g.board) && g.board.turn === 0 && move({ d: data.d, x: data.x, y: data.y });
+      if (type === 'again') { if (!Rules.over(g.board)) return false; begin(LEVELS.includes(data.level) ? data.level : g.level, Object.hasOwn(SIZES, String(data.size)) ? data.size : g.size); return true; }
+      return false;
+    },
+    // With the phone in another app, or with something open on top of the board, the machine does not play: its line would not be seen.
+    sleep(on, why = 'away') { if (asleep.has(why) === on) return; asleep[on ? 'add' : 'delete'](why); think(); },
+    // {game: {level, size, left, lines, you, machine, open} | null, count: {easy: {you, machine, ties}, ...}}
+    info() {
+      const { game, count } = read();
+      if (!game) return { game: null, count };
+      const { level, size, board, open } = game, [you, machine] = Rules.scores(board);
+      return { game: { level, size, left: board.left, lines: board.lines.h.length + board.lines.v.length, you, machine, over: Rules.over(board), open }, count };
+    },
+  };
+}
+
+// One Game for the screen: everything as before, and also solo() and soloInfo().
+function wrap(Game, solo) {
+  const hear = [], view = () => solo.active ? solo.view() : Game.view();
+  const send = () => { const v = view(); for (const fn of hear) try { fn(v); } catch (e) { console.error(e); } };
+  const shut = () => { if (!solo.active) { solo.park(); return false; } solo.close(); return true; };
+  solo.onchange(send);
+  Game.on(() => { if (!solo.active && hear.length) send(); });
+  return {
+    ...Game, view,
+    on(fn) { hear.push(fn); fn(view()); },
+    timeLeft: () => solo.active ? 0 : Game.timeLeft(),
+    host(o) { shut(); return Game.host(o); },
+    join(...a) { shut(); return Game.join(...a); },
+    solo(o) {
+      if (o === undefined && !solo.info().game) return false;
+      shut();
+      if (Game.view().phase !== 'none') Game.act('leave');
+      return solo.start(o);
+    },
+    soloInfo: () => solo.info(),
+    rest: on => solo.sleep(on, 'sheet'),
+    act(type, data) {
+      if (!solo.active) return Game.act(type, data);
+      if (type === 'name') { Game.act(type, data); send(); return true; }
+      if (type === 'leave' || type === 'lobby') { shut(); send(); return true; }
+      return solo.act(type, data);
+    },
+    // A page that opens again goes back to where it was.
+    saved() { const { game } = solo.info(); return game && game.open ? { role: 'solo', code: null, level: game.level, size: game.size } : Game.saved(); },
+    resume() { const { game } = solo.info(); return solo.active || (game && game.open ? solo.start() : Game.resume()); },
+  };
+}
+
+// line(chain) = how long its line takes to be drawn, so that it arrives before the next one.
+const Solo = { create, wrap, line: chain => Math.min(280, pace(Math.max(1, chain)) - 40) };
+if (typeof module !== 'undefined' && module.exports) module.exports = Solo;
+if (typeof window !== 'undefined') {
+  let storage = null;
+  try { storage = window.localStorage; } catch {}
+  const solo = create({ me: () => window.Net.me, name: () => window.T ? window.T('machine') : 'Máquina', Rules: window.Rules, Machine: window.Machine, storage });
+  document.addEventListener('visibilitychange', () => solo.sleep(document.hidden));
+  window.Solo = Solo;
+  window.Game = wrap(window.Game, solo);
+}
+})();
+</script>
+<script>
 /* Timbiriche · glyphs.js -> window.Glyphs
    The game's own alphabet: every letter is one thick stroke, 16 units wide, in an 80 unit box.
    That is why a letter can be written by hand when a square closes.
@@ -1665,6 +2117,18 @@ const TEXT = {
   rule: ['Cierra un cuadro y es tuyo', 'Close a square and it’s yours'],
   create: ['Crear juego', 'New game'],
   useCode: ['Entrar con código', 'Enter a code'],
+  versus: ['Contra la máquina', 'Against the machine'],
+  machine: ['La máquina', 'The machine'],
+  robot: ['Máquina', 'Machine'],
+  level: ['Nivel', 'Level'],
+  easy: ['Fácil', 'Easy'], normal: ['Normal', 'Normal'], hard: ['Difícil', 'Hard'],
+  goOn: ['Seguir, {0} a {1}', 'Continue, {0} to {1}'],
+  restart: ['De nuevo', 'Restart'],
+  toLevels: ['Cambiar nivel o tablero', 'Change level or board'],
+  wonOn: ['Ganaste en {0}', 'You won on {0}'],
+  lostOn: ['Te ganó en {0}', 'Beaten on {0} by'],
+  someoneWonOn: ['Ganó en {0}', 'Winner on {0}'],                  // the shared picture
+  tieOn: ['Empate en {0}', 'Tie on {0}'],
   enter: ['Entrar', 'Join'],
   gameOf: ['Juego de {0}', '{0}’s game'],
   nearby: ['Cerca de ti, {0} jugadores', 'Near you, {0} players'],
@@ -2029,8 +2493,8 @@ class Board {
   }
 
   /* A new state. how: 'mine' = I just drew it (at once), 'theirs' = somebody did (it is seen being drawn),
-     nothing = put it as it is. Resolves when the line has arrived. */
-  async set(s, how) {
+     nothing = put it as it is. ms = how long their line takes. Resolves when the line has arrived. */
+  async set(s, how, ms = 280) {
     if (this.stop) this.stop();
     const l = s.last, was = this.s, fresh = l && free(was, l) && !free(s, l);
     this.s = s;
@@ -2040,7 +2504,7 @@ class Board {
       // It starts at the end that already has more lines, like a hand that goes on drawing.
       const busy = (x, y) => [{ d: 'h', x, y }, { d: 'h', x: x - 1, y }, { d: 'v', x, y }, { d: 'v', x, y: y - 1 }].filter(e => R.line(was, e) >= 0).length;
       const from = busy(l.x + (l.d === 'h'), l.y + (l.d === 'v')) > busy(l.x, l.y) ? 1 : 0;
-      await this.run(l, this.who(l.player).color, 0, 1, from, 280);
+      await this.run(l, this.who(l.player).color, 0, 1, from, ms);
       if (this.hold !== l) return;
       this.hold = null;
     }
@@ -2223,7 +2687,7 @@ function picture(v) {
   top.forEach((w, i) => {
     const p = P.find(q => q.id === w.id), x = i * part, pad = i ? 40 : M, score = String(p.squares), alone = top.length === 1;
     box(x, 0, part + 1, head, p.fill); g.fillStyle = p.text;
-    if (!i) { type(600, 40); g.fillText(T(alone ? 'won' : 'tie'), x + pad, 86); }
+    if (!i) { type(600, 40); g.fillText(v.solo ? T(alone ? 'someoneWonOn' : 'tieOn', T(v.solo.level).toLowerCase()) : T(alone ? 'won' : 'tie'), x + pad, 86); }
     const sh = alone ? 130 : top.length < 4 ? 64 : 0, sw = sh ? measure(score) * sh / 80 : 0;
     const room = part - pad - 40 - (alone ? sw + M : top.length < 4 ? sw + 20 : 0);
     g.fillText(fit(p.name, 700, alone ? 110 : 60, room), x + pad - 2, 196);
@@ -2265,7 +2729,7 @@ function picture(v) {
 // 'sent', 'saved' or ''
 // Call prepare() when the end screen opens: phones only allow sharing right after the touch.
 let made = null;
-const prepare = v => { const key = JSON.stringify([v.code, v.game, v.board, T.lang, css('paper')]); if (!made || made.key !== key) made = { key, blob: document.fonts.load('600 40px Jost').catch(() => {}).then(() => picture(v)) }; return made.blob; };
+const prepare = v => { const key = JSON.stringify([v.code, v.game, v.solo, v.board, T.lang, css('paper')]); if (!made || made.key !== key) made = { key, blob: document.fonts.load('600 40px Jost').catch(() => {}).then(() => picture(v)) }; return made.blob; };
 async function sharePicture(v) {
   const blob = await prepare(v), file = new File([blob], 'timbiriche.png', { type: 'image/png' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) try { await navigator.share({ files: [file] }); return 'sent'; } catch (e) { if (e.name === 'AbortError') return ''; }
@@ -2337,6 +2801,16 @@ function toast(text) {
   setTimeout(() => { t.style.opacity = 0; }, 2400); setTimeout(() => t.remove(), 2700);
 }
 
+// A nervous double tap: the second one lands on a screen that was not there, and must not choose anything in it.
+let lastTap = { t: -1e9, x: 0, y: 0 }, changed = 0, echo = false;
+app.addEventListener('pointerdown', ev => {
+  const t = performance.now();
+  echo = t - lastTap.t < 350 && changed >= lastTap.t && Math.hypot(ev.clientX - lastTap.x, ev.clientY - lastTap.y) < 30;
+  lastTap = { t, x: ev.clientX, y: ev.clientY };
+  if (echo) { changed = t; ev.stopPropagation(); }     // and a third one neither
+}, true);
+app.addEventListener('click', ev => { if (echo && ev.detail) { ev.stopPropagation(); ev.preventDefault(); } echo = false; }, true);
+
 let sheetNow = null;
 function sheet(html, { update, closed, label = '' } = {}) {
   closeSheet();
@@ -2344,11 +2818,11 @@ function sheet(html, { update, closed, label = '' } = {}) {
   veil.className = 'veil';
   veil.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}">${html}</div>`;
   veil.onclick = ev => { if (ev.target === veil || ev.target.closest('.x')) closeSheet(); };
-  app.append(veil);
+  app.append(veil); changed = performance.now(); Game.rest(true);      // behind a sheet the machine's lines would not be seen
   sheetNow = { el: veil, root: $('.sheet', veil), update, closed };
   return sheetNow.root;
 }
-function closeSheet() { const s = sheetNow; sheetNow = null; if (s) { s.el.remove(); if (s.closed) s.closed(); } }
+function closeSheet() { const s = sheetNow; sheetNow = null; if (s) { s.el.remove(); changed = performance.now(); Game.rest(false); if (s.closed) s.closed(); } }
 const title = t => `<div class="head"><h2 class="h3 ell">${esc(t)}</h2>${ico(X, T('close'), 'r x')}</div>`;
 // A question with a yes and a no. careful: yes undoes something, so the solid button is the other one.
 function ask(text, { sub = '', yes, no, then, otherwise, careful }) {
@@ -2387,7 +2861,7 @@ screens.home = {
     s = { ...s, lines: { ...s.lines, v: [...s.lines.v].map((k, i) => i === 7 || i === 11 ? '0' : k).join('') } };
     app.innerHTML = `<div class="scr home"><h1 class="hero" aria-label="Timbiriche"><div style="height:${ch * 4}px"></div></h1>
       <div class="foot"><div class="slotbox"></div>
-      <div class="pair"><button class="btn a new">${T('create')}</button><button class="btn b code">${T('useCode')}</button></div>
+      <div class="pair"><button class="btn a new">${T('create')}</button><div class="half"><button class="btn b code">${T('useCode')}</button><button class="btn b vs">${T('versus')}</button></div></div>
       <div class="head"><button class="link who" style="gap:10px;min-width:0;flex:0 1 auto">${tile(mine(), 28, { h: 14 })}<b class="ell"></b></button><button class="link pals" style="gap:8px"></button></div></div></div>`;
     $('.who b').textContent = name();
     const b = this.b = new Board(s, c, (p, x, y) => ({ letter: title[x + ',' + y] || mine().letter, color: p }), { still: true, ch }), zone = $('.hero > div');
@@ -2402,7 +2876,7 @@ screens.home = {
     zone.addEventListener('pointerup', () => { if (b.s === s) hint(); });
     listen('.new', () => { if (!Net.ok) return toast(T('noHttps')); Sound.join(); Game.host({ size: store.get('size') || 'medium' }); });
     listen('.code', () => go('code')); listen('.who', () => go('me')); listen('.pals', () => go('friends'));
-    this.slot(); this.pals();
+    this.slot(); this.pals(); listen('.vs', rival);
     if (name() && Net.ok) Net.nearby.watch(list => { near = list; if (cur === 'home') this.slot(); });
   },
   slot() {
@@ -2455,6 +2929,42 @@ const askName = editing => ({
 });
 screens.name = askName(false);
 screens.me = askName(true);
+
+/* Against the machine: who plays, the level, the board, and one button. rival = what was chosen last. */
+const LEVELS = ['easy', 'normal', 'hard'];
+function rival() {
+  const { game } = Game.soloInfo();
+  if (game) store.set('rival', { level: game.level, size: game.size });      // the one left half way is what is chosen
+  go('solo');
+}
+screens.solo = {
+  build() {
+    const tiny = H < 600, c = Math.floor((W - 2 * GUT) / 2), ch = Math.min(c, H - safeTop() - (tiny ? 432 : low() ? 488 : 540)), me = mine();
+    const last = store.get('rival') || {};
+    this.level = LEVELS.includes(last.level) ? last.level : 'easy'; this.size = R.SIZES[last.size] ? last.size : store.get('size') || 'medium';
+    // A level is how many squares the machine takes in a row.
+    const row = n => { const z = tiny ? 14 : low() ? 18 : 22; return `<svg width="${n * z + (n - 1) * 2}" height="${z}" fill="var(--p2)" aria-hidden="true">${[...Array(n)].map((_, i) => `<rect x="${i * (z + 2)}" width="${z}" height="${z}"/>`).join('')}</svg>`; };
+    app.innerHTML = `<div class="scr duel"><div class="head">${ico(BACK, T('back'), 'l')}<b>${T('versus')}</b><span style="width:32px"></span></div>
+      <section><div style="position:relative;height:${ch}px"></div><div class="count"><span><b class="ell"></b><i class="sm"></i></span><span><b class="ell"></b><i class="sm"></i></span></div></section>
+      <section class="sizes" role="radiogroup" aria-label="${T('level')}">${LEVELS.map((k, i) => `<button role="radio" data-l="${k}">${row(i + 1)}<span>${T(k)}</span></button>`).join('')}</section>
+      ${boards()}<div class="cta"></div></div>`;
+    const b = new Board(closedState(2, 1, '01', true), c, p => p ? { letter: me.letter === 'M' ? T('machine')[0] : 'M', color: 2 } : me, { still: true, ch, dot: 5 });
+    $('.duel section > div').append(b.el);
+    $$('.count b').forEach((el, i) => { el.textContent = i ? T('machine') : name(); });
+    listen('.head .ico', () => go('home'));
+    const pick = (key, el, v) => { if (this[key] === v) return; this[key] = v; store.set('rival', { level: this.level, size: this.size }); Sound.line(); this.paint(); };
+    listen('[data-l]', el => pick('level', el, el.dataset.l)); listen('[data-s]', el => pick('size', el, el.dataset.s));
+    this.paint();
+  },
+  paint() {
+    const { level, size } = this, { game, count } = Game.soloInfo(), n = count[level], o = game && !game.over && game.level === level && game.size === size ? game : null;
+    $$('[data-l]').forEach(el => el.setAttribute('aria-checked', el.dataset.l === level)); $$('[data-s]').forEach(el => el.setAttribute('aria-checked', el.dataset.s === size));
+    $$('.count i').forEach((el, i) => { const w = i ? n.machine : n.you; el.textContent = T(w === 1 ? 'wins1' : 'wins', w); el.style.visibility = n.you + n.machine + n.ties ? '' : 'hidden'; });
+    $('.cta').innerHTML = o ? `<div class="two"><button class="btn a on">${T('goOn', o.you, o.machine)}</button><button class="btn b start">${T('restart')}</button></div>` : `<button class="btn a start">${T('start')}</button>`;
+    listen('.on', () => { Sound.join(); Game.solo(); });
+    listen('.start', () => { Sound.join(); store.set('rival', { level, size }); Game.solo({ level, size }); });
+  },
+};
 
 const CODE = /[^A-HJ-NP-Z2-9]/g;
 let draft = '', typed = false;                         // a code to correct; whether the one in use was written by hand
@@ -2542,20 +3052,25 @@ let returning = false;
 
 /* ---------- lobby ---------- */
 const SIZES = ['small', 'medium', 'large'];
+// The three boards to choose from, as dots.
+function boards() {
+  const tiny = H < 600, gap = tiny ? 6 : 8, g = tiny ? 6 : low() ? 7 : 8;
+  const dots = ({ w, h }) => { let o = ''; for (let y = 0; y <= h; y++) for (let x = 0; x <= w; x++) o += `<circle cx="${x * g + 2}" cy="${y * g + 2}" r="${g < 8 ? 1.25 : 1.5}"/>`; return `<svg width="${w * g + 4}" height="${h * g + 4}" fill="currentColor" aria-hidden="true">${o}</svg>`; };
+  return `<section class="sizes" role="radiogroup" aria-label="${T('board')}">${SIZES.map(k => `<button role="radio" data-s="${k}" style="padding-top:${gap + 4}px;gap:${gap + 2}px">${dots(R.SIZES[k])}<span>${T(k)}<br><span class="sm">${R.SIZES[k].w} × ${R.SIZES[k].h}</span></span></button>`).join('')}</section>`;
+}
 screens.lobby = {
   build(v) {
     this.n = 0; this.v = v; this.shown = false;
     if (!v.isHost) return this.guest(v);
-    const c = this.c = Math.floor((W - 40) / 6), tiny = H < 600, short = low(), gap = tiny ? 6 : 8;
+    const c = this.c = Math.floor((W - 40) / 6), tiny = H < 600, short = low();
     const codeH = (W - 2 * GUT) * 80 / measure(v.code, 20), box = tiny ? 141 : short ? 166 : 205;
-    const dots = ({ w, h }) => { const g = tiny ? 6 : short ? 7 : 8; let o = ''; for (let y = 0; y <= h; y++) for (let x = 0; x <= w; x++) o += `<circle cx="${x * g + 2}" cy="${y * g + 2}" r="${g < 8 ? 1.25 : 1.5}"/>`; return `<svg width="${w * g + 4}" height="${h * g + 4}" fill="currentColor" aria-hidden="true">${o}</svg>`; };
     const inline = H < 740;
     app.innerHTML = `<div class="scr lobby"><div class="head">${ico(X, T('leave'), 'l')}<span class="sm own"></span></div>
       <div class="qrs"><div class="qr">${qr(Share.link(v), box)}</div><div>${tiny ? '' : `<p class="h3">${T('scan')}</p>`}
       ${inline ? word(v.code, tiny ? 34 : 26, { gap: 14, max: W - 2 * GUT - box - 20 }) : ''}<button class="btn b s inv">${T('invite')}</button></div></div>
       ${inline ? '' : `<div>${word(v.code, codeH, { gap: 20 })}</div>`}
       <section><div class="seats" style="height:${c}px"></div><div class="names" style="grid-template-columns:repeat(6,${c}px)"></div><p class="sm" style="text-align:center;margin-top:${tiny ? 0 : 6}px">${T('letterHint')}</p></section>
-      <section class="sizes" role="radiogroup" aria-label="${T('board')}">${SIZES.map(k => `<button role="radio" data-s="${k}" style="padding-top:${gap + 4}px;gap:${gap + 2}px">${dots(R.SIZES[k])}<span>${T(k)}<br><span class="sm">${R.SIZES[k].w} × ${R.SIZES[k].h}</span></span></button>`).join('')}</section>
+      ${boards()}
       <div class="cta"></div></div>`;
     const ids = {}; this.ids = ids;
     this.b = new Board(closedState(6, 1, '......', true), c, p => this.v.players[p], { still: true });
@@ -2680,7 +3195,7 @@ screens.play = {
     this.refused = v.refused ? v.refused.n : 0; this.game = v.game;
     b.wake(v.myTurn);
     this.clock = requestAnimationFrame(t => this.tick(t));
-    if (v.myTurn) Sound.turn();
+    if (v.myTurn && !v.solo) Sound.turn();
     this.teach();
   },
   close() { cancelAnimationFrame(this.clock); if (this.finger) this.finger.cancel(); },
@@ -2715,14 +3230,14 @@ screens.play = {
           if (l.closed.length) { Sound.close(l.chain, l.closed.length); if (me) buzz(l.closed.length > 1 ? [12, 60, 12] : 12); }
         };
         if (fresh) { if (!me) Sound.theirs(); else Sound.line(); }
-        const p = b.set(v.board, fresh ? me ? 'mine' : 'theirs' : null);
-        if (me || !fresh) done(); else p.then(() => { if (this.v.board.step === v.board.step) done(); });
+        const p = b.set(v.board, fresh ? me ? 'mine' : 'theirs' : null, v.solo ? window.Solo.line(v.board.chain) : undefined);
+        if (me || !fresh) done(); else p.then(() => { if (cur === 'play' && this.b === b && this.v.board.step === v.board.step) done(); });
       }
     } else if (b.s !== v.board) { b.s = v.board; }
     if (!v.myTurn && this.finger.busy()) this.finger.cancel();
     this.strip(); this.band(); b.wake(v.myTurn && v.net === 'online');
     if (v.myTurn !== old.myTurn || v.net !== old.net) this.teach();
-    if (v.myTurn && !old.myTurn) { Sound.turn(); buzz(20); }
+    if (v.myTurn && !old.myTurn && !v.solo) { Sound.turn(); buzz(20); }   // the machine answers at once: a bell every time would be too much
   },
 
   strip() {
@@ -2741,16 +3256,16 @@ screens.play = {
     const key = [mode, v.turn, mode === 'me' || mode === 'other' ? again && v.board.chain : '', p && p.online, tip, v.waiting].join();
     if (key === this.turnKey) return;
     this.turnKey = key; this.sec = -1;
-    el.className = 'band' + (mode === 'me' ? ' me' : '');
+    el.className = 'band' + (mode === 'me' ? ' me' : '') + (v.solo ? ' solo' : '');
     el.style.cssText = mode === 'me' ? `--c:var(--p${p.color});color:var(--q${p.color})` : '';
     const two = (t, s, big) => `<span class="grow in"><span class="sm ell" style="color:inherit;opacity:.75">${esc(t)}</span><span class="who ell">${esc(big)}</span></span>`;
-    const time = `${tip ? `<p class="tip">${tip}</p>` : ''}<div class="time"><u></u><i></i></div>`, sweep = '<div class="sweep" style="margin-top:14px"><i></i></div>';
+    const time = `${tip ? `<p class="tip">${tip}</p>` : ''}${v.solo ? '' : '<div class="time"><u></u><i></i></div>'}`, sweep = '<div class="sweep" style="margin-top:14px"><i></i></div>';
     el.innerHTML = mode === 'me' ? `<div class="top"><span class="in">${word(T(again ? 'again1' : 'yourTurn'), 40, { gap: 11, max: W - 2 * GUT - 64 })}</span><span class="n"></span></div>${time}`
       : mode === 'other' ? `<div class="top">${tile(p, 44, { h: 24, open: !p.online })}${two(T(!p.online ? 'offTurn' : again ? 'againOf' : 'turnOf'), '', p.name)}<span class="n"></span></div>${time}`
       : mode.startsWith('off') ? `<div class="top">${two(T('meOffSub'), '', T(v.net === 'connecting' ? 'meWait' : 'meOff'))}</div>${sweep}`
       : mode === 'wait' ? `<div class="top">${tile(v.players[v.waiting], 44, { h: 24, open: true })}${two(T('weWait'), '', v.players[v.waiting].name)}<button class="btn b s stop">${T('finishIt')}</button></div>${sweep}`
       : mode === 'away' ? `<div class="top">${tile(host(v), 44, { h: 24, open: true })}${two(T('hostAwaySub'), '', T('hostAway', host(v).name))}</div>${sweep}`
-      : `<div class="top"><span class="in">${word(T('finish'), 40, { gap: 11, max: W - 2 * GUT })}</span></div><div class="time"><u></u></div>`;
+      : `<div class="top"><span class="in">${word(T('finish'), 40, { gap: 11, max: W - 2 * GUT })}</span></div>${v.solo ? '' : '<div class="time"><u></u></div>'}`;
     const who = $('.who', el); if (who) fit(who, [28, 24, 20]);
     listen('.stop', () => ask(T('finishAsk'), { sub: T('finishSub'), yes: T('finishIt'), no: T('waitMore'), careful: true, then: () => Game.act('finish') }), el);
   },
@@ -2772,16 +3287,17 @@ screens.end = {
   // from = where the board was on the game screen. calm = the same screen again, without its entrance.
   build(v, from, calm) {
     const top = v.winners.map(i => v.players[i]), n = top.length, alone = n === 1, rows = Math.ceil(v.players.length / 2);
-    const label = !alone ? T('tie') : top[0].you ? T('youWon') : T('won'), why = this.why = this.reason(v), more = v.players.some(p => p.wins) && v.game > 1;
+    const label = v.solo ? T(!alone ? 'tieOn' : top[0].you ? 'wonOn' : 'lostOn', T(v.solo.level).toLowerCase()) : !alone ? T('tie') : top[0].you ? T('youWon') : T('won'), why = this.why = this.reason(v), more = v.players.some(p => p.wins) && v.game > 1;
     const paint = p => `style="background:var(--p${p.color});color:var(--q${p.color})"`, score = h => word(top[0].squares, h);
     // One or two: the name and the number. Three: three columns with the same. More: their letters, and the number once.
     const head = n < 3 ? `<div class="won">${top.map((p, i) => `<div ${paint(p)}><p>${i ? '' : esc(label)}</p><div class="line"><h1></h1>${score(alone ? low() ? 44 : 56 : 36)}</div></div>`).join('')}<div style="display:contents;color:var(--q${top[n - 1].color})">${ico(MENU, T('menu'))}</div></div>`
       : `<div class="won all"><div class="bar">${word(label.toUpperCase(), 28)}${n > 3 ? score(28) : ''}${ico(MENU, T('menu'))}</div><div class="cols">${top.map(p => `<div ${paint(p)}>${n > 3 ? word(p.letter, 40) : `<h1></h1>${score(H < 600 ? 28 : 36)}`}</div>`).join('')}</div></div>`;
     app.innerHTML = `<div class="scr fin ${calm ? 'calm' : ''}">${head}
       <div class="stage"></div>${why ? `<p class="up" style="text-align:center;color:var(--soft)">${esc(why)}</p>` : ''}
-      <ol class="rank up" style="grid-template-rows:repeat(${rows},auto);animation-delay:.15s">${v.ranking.map(r => { const p = v.players[r.player]; return `<li><span class="pos">${r.place}</span>${tile(p, 32, { h: 18 })}<span class="grow"><span class="nm ell">${esc(p.name)}</span>${more ? `<span class="sm wins">${T(p.wins === 1 ? 'wins1' : 'wins', p.wins)}</span>` : ''}</span>${word(r.squares, 18, { gap: 10 })}</li>`; }).join('')}</ol>
+      <ol class="rank up" style="grid-template-rows:repeat(${rows},auto);animation-delay:.15s">${v.ranking.map(r => { const p = v.players[r.player]; return `<li><span class="pos">${r.place}</span>${tile(p, 32, { h: 18 })}<span class="grow"><span class="nm ell">${esc(p.machine ? T('robot') : p.name)}</span>${more ? `<span class="sm wins">${T(p.wins === 1 ? 'wins1' : 'wins', p.wins)}</span>` : ''}</span>${word(r.squares, 18, { gap: 10 })}</li>`; }).join('')}</ol>
       <div class="two up" style="animation-delay:.2s"><button class="btn a go"></button><button class="btn b sh">${T('share')}</button></div></div>`;
     $$('.won h1').forEach((h, i) => { h.textContent = top[i].name; const ok = fit(h, alone ? [44, 36, 28, 22] : n < 3 ? [28, 22, 18, 15, 13] : [20, 18, 16, 14, 13], alone ? 1 : 2); if (!ok && n > 2) h.className = 'ell'; });
+    $('.won').style.height = $('.won').offsetHeight + 'px';      // whole pixels, also with a name of two lines
     $$('.rank .nm').forEach(fitName);
     if (more && $$('.rank .nm').some(e => e.offsetHeight > 20)) $('.rank').classList.add('tall');
     const zone = $('.stage'), { w, h } = v.board, c = Math.min(Math.floor((W - 2 * GUT) / w), Math.floor((zone.clientHeight - 8) / h));
@@ -2818,11 +3334,11 @@ function menu() {
   function update() {
     const v = view, pals = friends().map(f => f.id);
     if (v.phase !== 'play' && v.phase !== 'end') return closeSheet();
-    $('.people', r).innerHTML = v.players.map((p, i) => `<li style="height:${H < 620 && v.players.length > 4 ? 46 : 52}px">${tile(p, 36, { h: 20, open: !p.online })}<span class="grow"><b class="ell" style="line-height:20px">${esc(p.name)}</b><span class="sm">${p.left ? T('gone') : !p.online ? T('notOnline') : T(p.squares === 1 ? 'squares1' : 'squares', p.squares)}</span></span>${p.you ? `<span class="sm">${T('you')}</span>` : pals.includes(p.id) ? `<span class="sm">${T('added')}</span>` : `<button class="link" data-a="${i}"><span>${T('add')}</span></button>`}</li>`).join('');
+    $('.people', r).innerHTML = v.players.map((p, i) => `<li style="height:${H < 620 && v.players.length > 4 ? 46 : 52}px">${tile(p, 36, { h: 20, open: !p.online })}<span class="grow"><b class="ell" style="line-height:20px">${esc(p.name)}</b><span class="sm">${p.left ? T('gone') : !p.online ? T('notOnline') : T(p.squares === 1 ? 'squares1' : 'squares', p.squares)}</span></span>${p.you || p.machine ? `<span class="sm">${T(p.you ? 'you' : v.solo.level)}</span>` : pals.includes(p.id) ? `<span class="sm">${T('added')}</span>` : `<button class="link" data-a="${i}"><span>${T('add')}</span></button>`}</li>`).join('');
     $('.snd i', r).textContent = T(Sound.on ? 'on' : 'off');
-    $('.pair', r).innerHTML = `${v.phase === 'end' && v.isHost ? `<button class="btn b lob">${T('toLobby')}</button>` : ''}<button class="btn b out">${T('leave')}</button>`;
+    $('.pair', r).innerHTML = `${v.solo || v.phase === 'end' && v.isHost ? `<button class="btn b lob">${T(v.solo ? 'toLevels' : 'toLobby')}</button>` : ''}<button class="btn b out">${T('leave')}</button>`;
     listen('[data-a]', el => { const p = view.players[+el.dataset.a]; Net.friends.add(p.id, p.name.replace(/ \d+$/, '')); Sound.join(); update(); }, r);
-    listen('.lob', () => { closeSheet(); Game.act('lobby'); }, r);
+    listen('.lob', () => { closeSheet(); Game.act('lobby'); if (v.solo) rival(); }, r);
     listen('.out', leave, r);
   }
   $('.snd', r).onclick = () => { Sound.set(!Sound.on); update(); Sound.join(); };
@@ -2830,7 +3346,7 @@ function menu() {
 }
 function leave() {
   const v = view, out = () => { page = 'home'; Game.act('leave'); };
-  if (v.phase === 'end' || v.players.length < 2) { closeSheet(); return out(); }
+  if (v.phase === 'end' || v.players.length < 2 || v.solo) { closeSheet(); return out(); }
   ask(T('leaveAsk'), { sub: T(v.isHost ? 'leaveHost' : 'leaveGuest'), yes: T('leaveYes'), no: T(v.phase === 'play' ? 'stay' : 'stayHere'), careful: true, then: out });
 }
 
@@ -2838,7 +3354,7 @@ function leave() {
 function show(key, v = view, ...more) {
   if (cur && screens[cur].close) screens[cur].close();
   closeSheet(); $$('.lens').forEach(l => l.remove());
-  cur = key; app.dataset.screen = key;
+  cur = key; app.dataset.screen = key; changed = performance.now();
   screens[key].build(v, ...more);
   network();
   const tint = key === 'home' ? 'p0' : key === 'end' ? v.winners.length > 2 ? 'ink' : 'p' + v.players[v.winners[0]].color : 'paper';
@@ -2864,7 +3380,7 @@ function render(v) {
     screens.play.update(v); closeSheet();
     hold = setTimeout(() => { hold = 0; const r = screens.play.b.el.getBoundingClientRect(); if (view.phase === 'end') show('end', view, r); else render(view); }, v.ended === 'full' ? 1150 : 500);
   } else show(v.phase);
-  if (v.phase === 'play' || v.phase === 'end') remember(v);
+  if ((v.phase === 'play' || v.phase === 'end') && !v.solo) remember(v);
   known = true;
   awake();
 }
@@ -2905,13 +3421,13 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) awak
 // Nothing goes out to the network until there is a nickname: the first visit stays inside the phone.
 let started = false;
 function network() {
-  if (started || !name() || !Net.ok) return;
+  if (started || !name() || !Net.ok || view.solo) return;
   started = true;
   Net.friends.oninvite(({ name: who, code, app: game, host: boss }) => {
     const here = game === Net.app;
     if (here && view.code === code) return;
     Sound.turn(); buzz(20);
-    ask(T('invitesYou', who || T('someone'), GAMES[game]), { sub: ['play', 'lobby'].includes(view.phase) ? T('leaves') : '', yes: T('enter'), no: T('notNow'), then: () => here ? enter(code, boss) : sister(game, code, boss) });
+    ask(T('invitesYou', who || T('someone'), GAMES[game]), { sub: ['play', 'lobby'].includes(view.phase) && !view.solo ? T('leaves') : '', yes: T('enter'), no: T('notNow'), then: () => here ? enter(code, boss) : sister(game, code, boss) });
   });
   Net.friends.online(map => { on = map; if (cur === 'home') screens.home.pals(); if (cur === 'friends' && !sheetNow) screens.friends.list(); if (sheetNow && sheetNow.update) sheetNow.update(view); });
 }
