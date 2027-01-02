@@ -4,7 +4,7 @@
 <!-- Tripalabra. Made by tools/build.py: change the files in Source, not this one.
 Font: Commissioner, (c) 2019 The Commissioner Project Authors, SIL Open Font License 1.1. QR: qrcode-generator 1.4.4, (c) Kazuhiko Arase, MIT. -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vUGsQoDIcEB2KpIdSf4vOCyBZ+GJpZtHvfWzWMcgcjM=' 'sha256-RdYTSdidTzK3djfn7heuvY3Klvj9h02Oplr63Zxfrq8=' 'sha256-3O+5C6WqLl/G3EVhkMaZf1xgFbSn88nXh9lXx+2JVKc=' 'sha256-oyuSN5G5GdOwX0Q1Yc+uDI53zxihgXvmV5W1BOAvVTE=' 'sha256-WuhnCiQz5HgrAD1hgxnusJoQTQWDwrtzgX0Hbpu9tdA=' 'sha256-bhAAn/l9CORiPX2URuEtyWi119KmTHEgGWopbKMJy/k=' 'sha256-D9c6ovu/V/DjdAg8DZ1FCi0I3OXrwPrJYCeFHPddup0=' 'sha256-MqdxGrwFRPLStmNvktFiFOx6AGCaOAxRgz4LLAVxHRE=' 'sha256-qUzrZpO8ZdCNtC9MNhZq8ei/Xy5ZB+d9aTaEwhsE2gU=' 'sha256-0ocFmyZBAEZ/fF9L92dG6TzAGdmdmFPOZoqh1WbxL4c=' 'sha256-y8KuWHQXbYHQnsLHRCsOTGwu5dG++s2ZyeqolIOPZ7I=' 'sha256-geCRm92iTaF9n5Bhx7oYjSsUSWL5kBZxtg4gboVSB6k=' 'sha256-+nbrUft4W2EEGDz8VlpczlacRRuQ0TieGAlatW9fccg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://api.ipify.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vUGsQoDIcEB2KpIdSf4vOCyBZ+GJpZtHvfWzWMcgcjM=' 'sha256-RdYTSdidTzK3djfn7heuvY3Klvj9h02Oplr63Zxfrq8=' 'sha256-Ss7ugyfDgcf1AISsvct4h8fo5D2t3bFywCGE3sEw8H0=' 'sha256-oyuSN5G5GdOwX0Q1Yc+uDI53zxihgXvmV5W1BOAvVTE=' 'sha256-WuhnCiQz5HgrAD1hgxnusJoQTQWDwrtzgX0Hbpu9tdA=' 'sha256-ijYKXn/vSzHLquFsr/CZ8cSv/PcXzH+tPM48f+mdO1E=' 'sha256-7Ky07vd8n5MeXEjvV0DcXNaup+vn6FAW5Tbp6IOiKHg=' 'sha256-rphJJ7+EC905Kq1AEDj9oWx+rBo/RvPL7ECDAbWyDvI=' 'sha256-D9c6ovu/V/DjdAg8DZ1FCi0I3OXrwPrJYCeFHPddup0=' 'sha256-MqdxGrwFRPLStmNvktFiFOx6AGCaOAxRgz4LLAVxHRE=' 'sha256-qUzrZpO8ZdCNtC9MNhZq8ei/Xy5ZB+d9aTaEwhsE2gU=' 'sha256-0ocFmyZBAEZ/fF9L92dG6TzAGdmdmFPOZoqh1WbxL4c=' 'sha256-AudwcHkJoodjNT4Od1o45k5MjKCeck1+m8Nk7W0WMbU=' 'sha256-FUm/GMb5IoYdatYTJMrXd7BlJj9AMOjC7Hn/THEPB9M=' 'sha256-Lg9BIcGtxYL1hK19JOAV0qQlTMNhIaDJejKZfdaHTdo=' 'sha256-Wlh2NWMKY6VNVNg8nJBtZdxPvZ0ahRvrxcbb1CeHLN8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://api.ipify.org; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Tripalabra</title>
 <meta name="description" content="Tres palabras cada quien y sale un crucigrama o una sopa de letras.">
@@ -288,6 +288,23 @@ button.tg:active{opacity:.6}
 .sinpista.palabras{gap:20px}
 @media (max-height:700px){.sinpista.palabras{gap:12px}}
 </style>
+<style>
+.solo_{flex:none;margin-top:8px;box-shadow:inset 0 0 0 2px var(--raya)}
+.tallas{display:grid;margin-top:20px;flex:none}
+.tallas button{display:flex;align-items:center;gap:12px;min-height:84px;padding:0 4px;text-align:left;border-top:1px solid var(--raya)}
+.tallas button:last-child{border-bottom:1px solid var(--raya)}
+.tallas .dato{margin-left:auto;text-align:right;color:var(--suave)}
+.tallas .dato b,.tallas .dato small{display:block;font:500 17px/22px Texto}.tallas .dato small{font-size:14px;line-height:20px}
+.tallas [aria-pressed=true] .dato b{font-weight:700;color:var(--negro)}
+.medias .cerca{border:0;min-height:64px}.medias p b{display:block;font:600 17px/22px Texto;color:var(--negro)}
+.carrera.una{pointer-events:none}.carrera.una p{justify-content:center}
+.banda:has(.hechos){position:relative}.hechos{position:absolute;right:var(--m);bottom:10px;text-align:right;font:600 14px/20px Texto}
+.tec.sinn [data-k=A]{grid-column:2/span 2}
+.cual{font:600 17px/24px Texto;margin-top:12px}
+.noche:has(.va.sola){justify-content:space-between}.noche .va.sola{min-width:44px;text-align:left}.noche .va.sola,.noche .va.sola~.va{font-size:15px;line-height:44px;height:44px}
+@media (max-height:700px){.tallas button{min-height:72px}}
+@media (max-height:620px){.tallas{margin-top:12px}.tallas button{min-height:58px}}
+</style>
 <style>/* the way back to the Workshop (nav.js), only on the website: only on the home */
 html.has-nav{--sat:calc(env(safe-area-inset-top,0px) + 8px);--nav-y:8px;--nav-x:16px}
 html.has-nav .s[data-s=home]>.barra{padding-left:56px}
@@ -554,9 +571,18 @@ function receive(link, topic, bytes) {
 const refresh = () => { for (const set of channels.values()) for (const ch of set) ch.check(); };
 const trim = () => { const t = now() - RESEND_MS; outbox = outbox.filter(m => m.at > t).slice(-80); };
 
+// Playing alone connects to nothing: everything stays as it was, without a single link, until rest(false).
+let resting = false;
+function rest(on) {
+  if (on === resting) return; resting = on;
+  if (on) { if (mine && links.length) mine.send({ k: 'bye' }); clearTimeout(restTimer); restTimer = setTimeout(() => { links.forEach(l => l.close()); links = []; }, mine ? 250 : 0); return; }
+  need(0); friendsSeen();
+}
+
 // Links are open only while somebody needs them.
 function need(n) {
   wanted += n;
+  if (resting) return;
   clearTimeout(restTimer);
   if (!wanted) restTimer = setTimeout(() => { links.forEach(l => l.close()); links = []; }, 1500);
   else if (!links.length) {
@@ -919,7 +945,7 @@ window.Net = {
   ok: SECURE && !!window.WebSocket,   // false on a page without https
   setName(n) { const was = me.name; me.name = clean(n); store.set('me', me); if (me.name !== was) sayHere(); return me.name; },
   setColor(c) { if (ink(c) === me.color) return; me.color = ink(c); store.set('me', me); sayHere(); nearSay(); },
-  room, nearby, friends,
+  room, nearby, friends, rest,
   _setBrokers(list) {
     brokers = list.slice();
     const old = links;
@@ -1459,6 +1485,8 @@ window.Net = {
  *   host -> all     s   public state             g  empty grid and clues      d  live letters   x closed
  *   host -> one     p   private state + answer to the last action             no refused
  * Anything lost is repaired by the heartbeats. Times travel as "milliseconds left", never as clock times.
+ * Playing alone (solo.js) is a race of one: the same Host and Client, with S.solo set, people who only lend the
+ * colors of their words (ghost) and a net that goes nowhere.
  * Nobody is trusted: the host checks every action, and every phone checks the shape of what the host says.
  */
 (function (root) {
@@ -1466,7 +1494,8 @@ window.Net = {
 
   const T = {
     COUNTDOWN: 3000, TURN: 40000, SOUP: 20000, LAST: 10000, GRACE: 700, PAUSE: 3000, BLOCK: 15000,
-    TICK: 250, BEAT: 4000, GONE: 11000, RETRY: 1500, KNOCK: 2000, NOBODY: 9000, SLEEP: 3000, ABSENT: 60000, KEEP: 12 * 3600e3
+    TICK: 250, BEAT: 4000, GONE: 11000, RETRY: 1500, KNOCK: 2000, NOBODY: 9000, SLEEP: 3000, ABSENT: 60000, KEEP: 12 * 3600e3,
+    ONE_HINT: 15000, ONE_PAUSE: 1500      // playing alone: a hint adds to the time instead of stopping the keyboard
   };
   const MAX = 8, MIN = 2, WORDS = 3, MINLEN = 3, MAXLEN = 12, CLUE = 60, NAME = 24, LIVES = 3, PER_TURN = 2;
   const ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', VERSION = 2;
@@ -1533,6 +1562,7 @@ window.Net = {
         if (m.en) o.en = { why: one(m.en.why, ['solved', 'lives', 'left', 'last', 'stopped']), winner: maybe(m.en.winner, id), loser: maybe(m.en.loser, id), ms: n(m.en.ms),
           rank: arr(m.en.rank, 2 * MAX, r => ({ id: id(r.id), place: int(r.place, 1, 2 * MAX), solved: few(r.solved), total: maybe(r.total, few), lives: maybe(r.lives, v => int(v, 0, LIVES)) })) };
         if (m.er === 'grid') o.er = 'grid';
+        if (m.solo) o.solo = { size: few(m.solo.size), hints: few(m.solo.hints), lang: m.solo.lang === 'en' ? 'en' : 'es' };
         if (o.gm === 'soup' && !o.at && (o.ph === 'end' || (o.ph === 'play' && o.mode === 'potato'))) bad();
         if ((o.ph === 'end') !== !!o.en || (o.ph === 'play' && o.mode === 'potato' && !(o.tu && o.so)) || (/countdown|play|end/.test(o.ph) && !o.g)) bad();
         return o;
@@ -1642,9 +1672,9 @@ window.Net = {
       if (S.phase === 'words' && here().length >= MIN && here().every(p => p.ready)) begin();
     }
     function begin() {
-      const list = shuffle(here().flatMap(p => p.words.map(w => ({ author: p.id, text: w.text, clue: w.clue }))));
+      const mix = S.solo ? l => l : shuffle, list = mix(here().flatMap(p => p.words.map(w => ({ author: p.id, text: w.text, clue: w.clue }))));
       list.forEach((w, i) => { w.id = 'w' + i; });
-      let g = null;
+      let g = S.solo ? S.solo.grid : null; if (S.solo) delete S.solo.grid;
       for (let i = 0; i < 4 && !g; i++) {
         try {
           const r = (soup() ? env.soup : env.grid).build(list.map(w => ({ id: w.id, text: w.text })), 1 + rnd(2147483646), env.lang);
@@ -1661,15 +1691,16 @@ window.Net = {
       S.gid = S.round + '.' + rnd(1e9);
       S.done = {}; S.at = {}; S.turn = null; S.end = null; S.startAt = null; S.phase = 'countdown';
       for (const p of S.players) {
-        Object.assign(p, { playing: !p.left, done: {}, at: {}, hints: {}, pause: {}, block: null, n: 0, lives: LIVES, lastAt: 0, dirty: true });
+        Object.assign(p, { playing: !p.left && !p.ghost, done: {}, at: {}, hints: {}, pause: {}, block: null, n: 0, lives: LIVES, lastAt: 0, dirty: true });
         if (S.mode === 'race' && !soup()) {
           for (const e of S.grid.entries) if (e.author === p.id) p.done[e.id] = 1;
           cascade(p.done, p.hints);
           count(p);
         }
       }
-      setClock(T.COUNTDOWN);
       newGrid = dirty = true;
+      if (S.solo) return play();
+      setClock(T.COUNTDOWN);
     }
     const counts = (e, p) => soup() || e.author !== p.id;      // in the soup one's own words are to be found too
     const count = p => { p.n = S.grid.entries.filter(e => counts(e, p) && p.done[e.id]).length; };
@@ -1777,7 +1808,7 @@ window.Net = {
         const e = E(d.e), why = refuse(p, d, e);
         if (why) return why;
         if ((S.mode === 'race' ? p.done : S.done)[e.id]) return;
-        if (d.w !== e.text) { p.pause[e.id] = { id: ++S.tid, at: now() + T.PAUSE }; return 'wrong'; }
+        if (d.w !== e.text) { p.pause[e.id] = { id: ++S.tid, at: now() + (S.solo ? T.ONE_PAUSE : T.PAUSE) }; return 'wrong'; }
         solve(p, e);
       },
       hint(p, d) {
@@ -1786,12 +1817,14 @@ window.Net = {
         if (why) return why;
         if (p.done[e.id]) return 'solved';
         if (soup() && p.hints[e.id]) return 'hinted';
+        if (S.solo) { S.solo.hints++; S.startAt -= T.ONE_HINT; S.startId = ++S.tid; dirty = true; }
+        if (soup() && S.solo) { p.hints[e.id] = 1; return; }
         if (soup()) { p.hints[e.id] = 1; p.block = { id: ++S.tid, at: now() + T.BLOCK }; return; }
         const seen = new Set(Object.keys(p.hints));
         for (const o of S.grid.entries) if (p.done[o.id]) cellsOf(o, o.text.length).forEach(c => seen.add(c));
         const free = cellsOf(e, e.text.length).filter(c => !seen.has(c)), want = keyOf(d.x, d.y);
         p.hints[free.includes(want) ? want : free[0]] = 1;
-        p.block = { id: ++S.tid, at: now() + T.BLOCK };
+        if (!S.solo) p.block = { id: ++S.tid, at: now() + T.BLOCK };
         settle(p, cascade(p.done, p.hints));
       },
       pass(p, d) {
@@ -1895,6 +1928,7 @@ window.Net = {
       }
       if (S.end) { m.en = S.end; m.an = {}; for (const e of S.grid.entries) m.an[e.id] = e.text; }
       if (S.fault) m.er = S.fault;
+      if (S.solo) m.solo = { size: S.solo.size, hints: S.solo.hints, lang: S.solo.lang };
       return m;
     }
     function priv(p) {
@@ -1977,8 +2011,9 @@ window.Net = {
     function tick() {
       const t = now(), dt = t - last; last = t;
       if (dt > T.SLEEP) { shift(dt, true); newIds(); dirty = true; } // this phone slept: nobody loses that time
+      if (S.solo) { if (S.phase === 'words') begin(); if (env.hidden()) { shift(dt); S.slept = true; } else if (S.slept) { S.slept = false; newIds(); dirty = true; } }      // the time runs only while it is being looked at
       for (const p of S.players) {
-        const on = !p.left && (p.id === me || t - p.seen < T.GONE);
+        const on = !p.left && (p.ghost || p.id === me || t - p.seen < T.GONE);
         if (on !== p.on) { p.on = on; dirty = true; }
       }
       if (S.phase === 'play' && S.mode === 'potato') {
@@ -2340,6 +2375,7 @@ window.Net = {
         grid: null, cells: [], sel: null, turn: null, timeLeft: null, timeTotal: null, elapsed: null, waiting: false, blocked: 0,
         progress: [], ranking: [], winner: null, loser: null, endWhy: null, missing: null, gone: [], events: [], can: {} };
       if (ph === 'joining' || ph === 'closed' || !s) return v;
+      if (isHost && s.solo) v.solo = s.solo;
       const sc = id => s.sc[id] || { wins: 0, losses: 0, played: 0 }, inGame = ph === 'countdown' || ph === 'play' || ph === 'end';
       v.players = s.pl.map((o, i) => ({ id: o.id, name: o.name, initial: o.name ? Array.from(o.name)[0].toUpperCase() : String(i + 1), color: o.c, me: o.id === me, host: o.id === hostId,
         online: o.on, left: o.left, ready: o.ready, playing: o.in, solved: o.n, total: o.tot, lives: s.mode === 'potato' && inGame ? o.li : null, turn: !!(s.tu && s.tu.id === o.id), score: sc(o.id) }));
@@ -2411,6 +2447,7 @@ window.Net = {
       now: () => g.performance.now(), date: () => Date.now(),
       random: () => { try { return g.crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296; } catch (e) { return Math.random(); } },
       // The other tabs of this browser with the same person: say(x) and hear(f).
+      hidden: () => { try { return g.document.visibilityState === 'hidden'; } catch (e) { return false; } },
       tabs: name => { try { const c = new g.BroadcastChannel('tripalabra.' + name); return { say: m => c.postMessage(m), hear: f => { c.onmessage = e => f(e.data); }, close: () => c.close() }; } catch (e) { return null; } },
       setInterval: (f, ms) => g.setInterval(f, ms), clearInterval: id => g.clearInterval(id), setTimeout: (f, ms) => g.setTimeout(f, ms)
     }, {});
@@ -2428,17 +2465,18 @@ window.Net = {
       waiting: false, blocked: 0, progress: [], ranking: [], winner: null, loser: null, endWhy: null, missing: null, gone: [], events: [], can: {} });
     function saved() {
       const s = read(KEY);
-      return s && s.code && Math.abs(env.date() - s.at) < T.KEEP ? s : null;
+      return s && s.code && (s.S && s.S.solo || Math.abs(env.date() - s.at) < T.KEEP) ? s : null;
     }
     function open(code, state, old, color, pin, quiet) {
       drop(quiet);
-      const net = env.net, me = net.me.id, room = net.room(code), my = ses = { code, room, host: null, client: null, timer: null, over: false, tabs: null };
+      const net = env.net, me = net.me.id, room = net.room(code), my = ses = { code, room, host: null, client: null, timer: null, over: false, tabs: null, save: null };
       const c = Number.isInteger(color) ? color : read(COLOR);
       const save = () => {
         if (ses !== my || my.over || !my.client) return;
         const extra = my.client.saved();
         write(KEY, state ? { role: 'host', code, at: env.date(), now: env.now(), S: state, draft: extra.draft } : { role: 'join', code, at: env.date(), hostId: extra.hostId, draft: extra.draft });
       };
+      my.save = save;
       const out = {
         send: (m, to) => { if (my.host) my.host.rx(clone(m), me); else room.send(m, to); },
         status: () => { try { return room.status(); } catch (e) { return 'off'; } },
@@ -2450,20 +2488,21 @@ window.Net = {
           if (to !== me) room.send(m, to);
           if (to == null || to === me) my.client.rx(clone(m), me);
         }, save);
-        if (old) my.host.restore(old.now);
+        if (old) my.host.restore(old.now); else if (state.solo) my.host.tick();
       }
       room.on((m, from) => { if (ses !== my || from === me || from == null) return; (my.host || my.client).rx(m, from); });
       if (room.onstatus) room.onstatus(() => { if (ses !== my) return; my.host ? my.host.beat() : my.client.wake(); my.client.emit(); });
       my.timer = env.setInterval(() => { if (my.host) my.host.tick(); my.client.tick(); }, T.TICK);
       // One game is open in one tab. The newest one takes it; the other saves, says so and lets go.
-      const tabs = my.tabs = env.tabs && env.tabs(me + '.' + code), token = Math.floor(env.random() * 1e15);
+      // Playing alone there is one place to keep a game, whatever its code: all those tabs share a channel, and only the same game is saved on letting go.
+      const tabs = my.tabs = env.tabs && env.tabs(me + '.' + (state && state.solo ? 'solo' : code)), token = Math.floor(env.random() * 1e15);
       if (tabs) {
         tabs.hear(m => {
           if (ses !== my || !m || m.token === token) return;
-          if (m.take && !my.client.isClosed()) { save(); my.over = true; env.clearInterval(my.timer); if (my.host) my.host.hush(); try { room.close(); } catch (e) { /* already closed */ } my.host = null; my.client.moved(); tabs.say({ gave: m.token }); }
-          else if (m.gave === token && state) { const s = saved(); if (s && s.code === code && s.role === 'host') open(code, s.S, s, color, '', true); }      // with the last thing that happened there
+          if (m.take && !my.client.isClosed()) { if (!m.code || m.code === code) save(); my.over = true; env.clearInterval(my.timer); if (my.host) my.host.hush(); try { room.close(); } catch (e) { /* already closed */ } my.host = null; my.client.moved(); tabs.say({ gave: m.token }); }
+          else if (m.gave === token && state && (old || !state.solo)) { const s = saved(); if (s && s.code === code && s.role === 'host') open(code, s.S, s, color, '', true); }      // with the last thing that happened there
         });
-        if (!quiet) tabs.say({ take: true, token });
+        if (!quiet) tabs.say({ take: true, token, code });
       }
       my.client.knock();
       save();
@@ -2484,6 +2523,14 @@ window.Net = {
     const newCode = () => Array.from({ length: 5 }, () => CODES[Math.floor(env.random() * CODES.length)]).join('');
 
     return {
+      // For solo.js: words = [{id, text, clue, author, color}] already laid out in `grid`. park() leaves the game as it is, to come back later.
+      alone({ game, size, words, grid, color, lang }) {
+        const S = newState(newCode(), env.net.me.id, 'race', game), one = (id, color, more) => ({ id, name: '', raw: '', words: [], bad: [], ready: true, playing: false, left: false, on: true, v: 0, q: 0, nonce: '', res: null, pause: {}, block: null, done: {}, hints: {}, n: 0, lives: LIVES, seen: env.now(), color, ...more });
+        S.solo = { size, hints: 0, lang, grid }; S.phase = 'words';
+        S.players = [one(env.net.me.id, color), ...[...new Set(words.map(w => w.author))].map(a => { const l = words.filter(w => w.author === a); return one(a, l[0].color, { ghost: true, words: l.map(w => ({ text: w.text, clue: w.clue })) }); })];
+        return open(S.code, S);
+      },
+      park() { if (ses && ses.save) ses.save(); drop(true); },
       create, checkWord: t => checkWord(env.grid, t), checkWords: l => checkWords(env.grid, l),
       host(opts) {
         opts = opts || {};
@@ -2501,7 +2548,7 @@ window.Net = {
         if (mine && s.role === 'host' && s.S.hostId === env.net.me.id) return !!open(code, s.S, s);
         return !!open(code, null, mine ? s : null, opts.color, opts.host);
       },
-      saved() { const s = saved(); return s ? { code: s.code, role: s.role } : null; },
+      saved() { const s = saved(); if (!s) return null; const o = { code: s.code, role: s.role }, S = s.S; if (S && S.solo) o.solo = { game: S.game, size: S.solo.size, phase: S.phase, solved: (S.players.find(p => !p.ghost) || {}).n || 0 }; return o; },
       resume() { const s = saved(); return s ? this.join(s.code) : false; },
       on(fn) { listeners.push(fn); return () => { const i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); }; },
       view: () => ses ? ses.client.view() : home(),
@@ -2521,6 +2568,2461 @@ window.Net = {
   if (typeof module !== 'undefined' && module.exports) module.exports = Game;
   if (typeof window !== 'undefined') window.Game = Game;
 })(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* Tripalabra: the words for playing alone, in Mexican Spanish and English. -> window.Bank = {es, en}, lists of [WORD, clue, level 1 to 3]
+   One per line: WORD|clue|level. 3 to 12 letters, no accents (Ñ yes), clue of 60 characters at most, and never the word inside its clue.
+   Everything here is ours: no lines of songs, films, riddles or other puzzles. test/solo.test.js checks the form. */
+(function (root) {
+'use strict';
+const ES = `
+GUACAMOLE|Nunca alcanza para todos|1
+TORTILLA|Plato, cuchara y servilleta al mismo tiempo|1
+SALSA|«No pica», dijo el mesero, mintiendo|1
+TACO|Se come inclinando la cabeza, no la comida|1
+LIMON|Cura la sopa, el pescado y casi todo lo demás|1
+AGUACATE|Duro el lunes, negro el martes|1
+MOLE|Chile y chocolate en la misma olla, y funciona|1
+POZOLE|Caldo con maíz reventado que pide rábano|1
+TAMAL|Viene envuelto y no es regalo|1
+ATOLE|Espeso, calientito y pareja del tamal|1
+ELOTE|Se come a mordidas de lado a lado, con mayonesa|1
+ESQUITES|El elote dejó el palo y se metió a un vaso|1
+NOPAL|Hay que quitarle las espinas antes de asarlo|1
+CHURRO|Largo, frito y revolcado en azúcar|1
+CONCHA|Pan dulce con nombre de mar|1
+BOLILLO|Dicen que cura el susto|1
+TORTA|Medio kilo de comida entre dos panes|1
+QUESADILLA|El eterno pleito capitalino: ¿con o sin?|2
+CHILAQUILES|¿Verdes o rojos? Con crujido de totopo|1
+TLAYUDA|Oaxaca servida en un disco gigante|2
+BARBACOA|Se cocina bajo tierra y se come en domingo|1
+CARNITAS|Cerdo en su propia manteca, orgullo de Michoacán|1
+PASTOR|Gira en el trompo con una piña de sombrero|1
+CEBOLLA|Nadie la pica sin sonarse la nariz|1
+CILANTRO|A unos les sabe a gloria y a otros a jabón|1
+AJO|Espanta vampiros y también besos|1
+CHILE|Entra con valor y sale con venganza|1
+HABANERO|Chiquito, naranja y sin piedad|1
+JALAPEÑO|Chile que nació con apellido de Veracruz|1
+CHIPOTLE|Lo que es un chile después de pasar por el humo|2
+FRIJOL|La magia de Juan creció de uno de estos|1
+ARROZ|Se lo avientan a los novios y se pega en la olla|1
+SOPA|A veces trae letras, pero nadie la lee|1
+CALDO|Remedio de pollo para gripas y corazones rotos|1
+HUEVO|Todavía se discute si llegó antes que la gallina|1
+TOCINO|Su olor despierta mejor que cualquier alarma|1
+QUESO|Mientras más lo jalas, más feliz eres|1
+PIZZA|Redonda, en caja cuadrada, cortada en triángulos|1
+PASTEL|El único que llega prendido a la fiesta|1
+GALLETA|Un segundo de más en la leche y se hunde|1
+HELADO|Cura corazones y congela cerebros|1
+PALETA|Carrera contra el sol con un palito en la mano|1
+NIEVE|La pides de limón o la esquías|1
+GELATINA|Tiembla, pero no de miedo|1
+FLAN|Postre que baila bajo el caramelo|1
+CHOCOLATE|Desayuno de Moctezuma, terapia de los demás|1
+CARAMELO|Azúcar que aguantó el fuego y se puso dorada|2
+CHICLE|Mucho masticar y nada de comer|1
+PALOMITAS|Se acaban antes de que empiece la película|1
+SANDIA|Verde, blanca y roja: fruta muy patriota|1
+MANGO|Con chile, en palo y escurriendo hasta el codo|1
+PIÑA|Trae corona y armadura|1
+FRESA|Fruta roja y también la que dice «o sea»|1
+PLATANO|Viene con cierre y se vuelve pecoso|1
+NARANJA|Fruta que no batalló para elegir color|1
+UVA|Doce de estas y un atragantón a medianoche|1
+MANZANA|Blancanieves debió rechazarla|1
+PAPAYA|Desayuno de hotel lleno de bolitas negras|2
+GUAYABA|Perfuma el ponche y la cocina entera|1
+TUNA|Fruta del nopal, serenata de estudiantes|2
+TAMARINDO|Vaina café que se hace dulce, agua y pulpa|1
+JAMAICA|Flor que se toma fría y mancha todo|1
+HORCHATA|Arroz con canela que se volvió agua fresca|1
+CAFE|Antes de esto, favor de no hablarme|1
+TEQUILA|Con limón y sal, tres bastan para cantar|1
+MEZCAL|Se toma a besitos y huele a humo|1
+CERVEZA|Rubia, fría y con su gorrito de espuma|1
+LECHE|Deja bigote sin necesidad de esperar|1
+AGUA|La pides «al tiempo» y siempre llega helada|1
+REFRESCO|Agítalo antes de abrir y verás|1
+CANELA|Rajitas que perfuman el café de olla|1
+VAINILLA|Orquídea de Papantla que acabó en el postre|2
+SAL|La pizca que siempre se pasa de pizca|1
+AZUCAR|Las hormigas la encuentran antes que tú|1
+PAN|Con él, las penas son menos|1
+CEMITA|Torta poblana con ajonjolí y mucho quesillo|2
+MACHACA|Carne seca que desayuna el norte|2
+MENUDO|Caldo del domingo para quien abusó del sábado|1
+CEVICHE|Pescado que se cocina sin lumbre|1
+CAMARON|Del coctel, del aguachile o de la playa sin bloqueador|1
+PULPO|Tres corazones y ocho pretextos para abrazar|1
+PESCADO|Entero, frito y mirándote desde el plato|2
+CAZUELA|Ahí cabe mole para cuarenta|2
+COMAL|Ahí se inflan las tortillas|1
+MOLCAJETE|Licuadora de piedra que jamás se descompone|1
+METATE|La piedra donde la bisabuela hacía ejercicio|2
+LICUADORA|Nadie en casa duerme mientras hace el desayuno|1
+OLLA|La de presión silba; la de barro, no|1
+SARTEN|Sirve para freír y, en caricaturas, para pegar|1
+CUCHARA|Avioncito para bebés que no quieren comer|1
+TENEDOR|Cuatro picos y cero utilidad con la sopa|1
+CUCHILLO|En casa siempre hay uno que sí corta|1
+SERVILLETA|Papelito donde nacen las grandes ideas|1
+PLATO|El que tocas justo cuando te dicen que quema|1
+VASO|Medio lleno o medio vacío, según tu día|1
+TAZA|Tu favorita, y pobre del que la use|1
+POPOTE|Sirve para hacer burbujas; de paso, para beber|1
+COLADOR|Lleno de hoyos y aun así hace su trabajo|1
+ESTUFA|Regresas a la casa a ver si la apagaste|1
+HORNO|No está para bollos|1
+REFRI|Lo abres cada diez minutos por si cambió algo|1
+MICROONDAS|Tu sopa: hirviendo por fuera, helada por dentro|1
+MANTEL|Cubre la mesa y colecciona manchas de mole|1
+DELANTAL|Capa de superhéroe, pero por enfrente|1
+RECETA|La abuela la resume en «le echas al tanteo»|1
+PROPINA|Un gracias que se puede gastar|1
+MESERO|Llega a preguntar justo con tu boca llena|1
+CUENTA|Todos se hacen los dormidos cuando llega|1
+DESAYUNO|La comida que se pierde quien ama la almohada|1
+CENA|«Algo ligerito», y acabaste en los tacos|1
+ANTOJO|Hambre con nombre y apellido|2
+HAMBRE|Convierte a gente amable en dragones|1
+DIETA|Empieza el próximo lunes|1
+SOBREMESA|Ya nadie come, pero nadie se levanta|2
+ITACATE|La fiesta que te llevas en un traste|2
+BOTANA|Lo que te quita el hambre antes de comer|1
+CACAHUATE|Uno llama al otro hasta que queda la bolsa|1
+PEPITA|Semilla de calabaza con sal y mucha paciencia|2
+MIEL|Las abejas la hacen y los osos la roban|1
+MAIZ|De aquí salen la tortilla, el elote y la palomita|1
+CALABAZA|Carroza con toque de queda|1
+PAPA|Puré, frita o al horno: nunca falla|1
+TOMATE|Verde o rojo, según el estado donde lo pidas|2
+JITOMATE|Jura ser verdura, pero es fruta|1
+ZANAHORIA|El conejo la pide y el mono de nieve la huele|1
+LECHUGA|La coartada verde de una hamburguesa|1
+BROCOLI|Arbolito que los niños no quieren talar|1
+PEPINO|En la ensalada o sobre los ojos en el spa|1
+BETABEL|Pinta de morado la ensalada, el plato y tu camisa|2
+RABANO|Oaxaca lo talla en una noche de diciembre|2
+CHAYOTE|Verdura pálida que a veces trae espinas|2
+ESPINACA|Hoja verde que en las caricaturas daba músculos|1
+AVENA|La desayunan igual el caballo y el atleta|2
+CEREAL|¿Primero la leche? Hay amistades rotas por eso|1
+YOGUR|Leche con cultura|2
+CREMA|La que corona las flautas y las enchiladas|1
+MANTEQUILLA|Dura del refri, imposible de untar|1
+MAYONESA|Huevo y aceite que lograron ponerse de acuerdo|2
+MOSTAZA|Pinta de amarillo el hot dog y tu camisa|1
+CATSUP|Nada, nada, nada… y de pronto todo el frasco|1
+VINAGRE|Baño ácido de zanahorias y jalapeños|2
+ACEITE|Con el agua, ni de vecinos|1
+ROMPOPE|El licor de monjas que a la abuela sí le gusta|2
+PONCHE|Posada en vaso, con tejocote y caña|1
+TEJOCOTE|Frutita de ponche que nadie compra en mayo|2
+BUÑUELO|Crujiente, enorme y te deja el suéter azucarado|2
+CAJETA|Cabra, azúcar y Celaya|2
+OBLEA|Dos hojitas casi de papel pegadas con cajeta|2
+ALEGRIA|Dulce de amaranto y emoción que da risa|2
+COCADA|Dulce playero de ralladura y azúcar|2
+JICAMA|Blanca, crujiente y feliz con chile y limón|1
+ENCHILADA|Tortilla en salsa, o la tía cuando se enoja|1
+FLAUTA|Instrumento de viento o taco bien dorado|1
+SOPE|Gordita con bordes para que no escape el frijol|2
+GORDITA|Masa rellena con nombre cariñoso|1
+TOSTADA|Imposible morderla sin que explote|1
+HUARACHE|Lo mismo lo calzas que te lo comes con nopales|1
+TLACOYO|Óvalo de masa azul relleno de haba|3
+PAMBAZO|Torta bañada en rojo que mancha con cariño|2
+MILANESA|Carne con pijama de pan molido|1
+ALBONDIGA|Pelota de carne que nada en chipotle|1
+CHORIZO|Pinta de rojo el huevo del desayuno|1
+LONGANIZA|Donde atan perros con ella, sobra de todo|3
+CHICHARRON|Cruje solo, pero en salsa verde se ablanda|1
+ESPAGUETI|Se enrolla en el tenedor y salpica la camisa blanca|1
+HAMBURGUESA|Siempre más alta en la foto que en la caja|1
+ENSALADA|La pides para compensar el postre|1
+SANDWICH|Comida de lonchera cortada en dos triángulos|1
+LONCHERA|Ahí viajaba el sándwich aplastado|2
+POSTRE|Va a un estómago aparte|1
+MERENGUE|Nube dulce que se jugaba en un volado|2
+HOJALDRE|Mil capas y todas acaban en tu ropa|2
+OREJA|Pan dulce que no escucha|2
+POLVORON|Galleta que no te deja hablar sin empanizar|2
+CUERNITO|Pan con forma de luna y relleno de jamón|2
+JAMON|Pan, queso y él: la torta más humilde|1
+SUSHI|Arroz con pescado que se pelea con los palillos|1
+FONDA|Comida corrida, agua del día y trato de sobrino|1
+TAQUERIA|Abierta a las tres de la mañana, como debe ser|1
+MERCADO|«¿Qué va a llevar, güerita?»|1
+TIANGUIS|Calle que un día a la semana amanece con toldos|1
+PANADERIA|Entras por un bolillo y sales con charola|1
+TIENDITA|Vende de todo y fía casi nada|2
+KILO|El de tortillas envuelto en papel|1
+MASA|En la tortillería se palmea; en física, se mide|2
+ABARROTES|Arroz, focos, jabón y chisme en la esquina|2
+CANTINA|Puertas que se abren para los dos lados|2
+BRINDIS|Discurso con el vaso en alto|1
+CRUDA|La factura que llega al día siguiente|1
+PERRO|Se alegra igual si te fuiste un año o un minuto|1
+GATO|Vive en tu casa y te cobra con desprecio|1
+RATON|Roba queso o mueve flechitas en la pantalla|1
+CONEJO|Vive en la luna, según nuestros abuelos|1
+TORTUGA|Nunca llega tarde a casa: la trae puesta|1
+ELEFANTE|Orejas enormes y una memoria que da miedo|1
+JIRAFA|Su bufanda costaría una fortuna|1
+LEON|Presume melena, pero quien caza es ella|1
+TIGRE|Gato con rayas que no cabe en tu sillón|1
+CEBRA|Nadie sabe si es blanca con negro o al revés|1
+MONO|El de nieve usa bufanda; el otro come plátano|1
+GORILA|Se golpea el pecho antes de presentarse|1
+OSO|Duerme todo el invierno sin sentir culpa|1
+PANDA|Ojeras adorables y bambú todo el día|1
+LOBO|Sopla casas y se disfraza de abuelita|1
+ZORRO|Astuto, pelirrojo o justiciero con antifaz|1
+COYOTE|Aúlla en el desierto, pariente flaco del lobo|1
+VENADO|Trae un perchero en la cabeza|1
+CABALLO|Corre en el hipódromo y salta en ajedrez|1
+BURRO|Carga leña; en la escuela, orejas de papel|1
+VACA|Anda manchada y come sin parar|1
+TORO|Lo mismo embiste que se monta mecánico|1
+BORREGO|Lo cuentas para dormir|1
+CHIVO|Barba sin edad y apetito sin límite|2
+PUERCO|Feliz en el lodo, famoso en la taquería|1
+GALLO|Despertador con plumas y sin botón|1
+GALLINA|Cuida huevos y da nombre a los miedosos|1
+PATO|Camina chistoso y si pierdes, lo pagas|1
+GUAJOLOTE|Ave que le teme a diciembre|1
+PALOMA|Mensajera antes, dueña de la plaza hoy|1
+PERICO|Repite justo lo que no debía oír|1
+COLIBRI|Aletea tan rápido que parece flotar|1
+AGUILA|Dejó de volar para posar en un escudo|1
+BUHO|Trasnocha y nadie lo regaña|1
+LECHUZA|Cara de corazón y vuelo de fantasma|2
+PINGUINO|Siempre de etiqueta y nunca en la fiesta|1
+FLAMENCO|Rosa por comer camarones, parado en un pie|1
+CISNE|El final feliz del patito feo|1
+PAVORREAL|Abre la cola y se acabó la modestia|2
+CUERVO|Negro, listo y amigo de los espantapájaros|2
+MURCIELAGO|Trae todas las vocales y duerme de cabeza|1
+ABEJA|Trabaja por flor y cobra en miel|1
+AVISPA|Como abeja, pero de malas|1
+MOSCA|La invitada que nadie llamó a la carne asada|1
+MOSQUITO|Espera a que apagues la luz para cantar|1
+HORMIGA|Carga diez veces su peso y no se queja|1
+ARAÑA|Ocho patas y un talento para las esquinas|1
+GRILLO|Concierto nocturno de patas|1
+CHAPULIN|Brinca en el campo y cruje en el taco|1
+MARIPOSA|Antes de volar, comía hojas en pijama|2
+ORUGA|Come hoja tras hoja hasta que le salen alas|1
+CATARINA|Roja con lunares, y dicen que da suerte|1
+CUCARACHA|Prendes la luz de la cocina y corre más que tú|1
+LUCIERNAGA|Trae la luz prendida donde menos lo esperas|1
+CARACOL|Sin prisa y con la casa a cuestas|1
+LOMBRIZ|Jardinera sin manos|3
+SAPO|Tocó besar a varios antes del príncipe|1
+RANA|Croa en la charca y brinca sin calentar antes|1
+AJOLOTE|Eterno niño de Xochimilco con sonrisa|1
+IGUANA|Toma el sol en las ruinas como turista|1
+LAGARTIJA|Suelta la cola y se escapa; también, ejercicio|1
+CAMALEON|Experto en combinar con la pared|1
+COCODRILO|Sus lágrimas no convencen a nadie|1
+SERPIENTE|Le recomendó a Eva la manzana|1
+VIBORA|Sisea, se enrolla y vacía el sendero en un segundo|1
+DINOSAURIO|Se extinguió de todos lados menos de las pijamas|1
+BALLENA|Viaja hasta Baja California a tener crías|1
+DELFIN|Siempre sonríe, hasta cuando no es chiste|1
+TIBURON|Su aleta vacía la playa en diez segundos|2
+FOCA|Aplaude sin que haya show|1
+CANGREJO|Avanza de ladito|1
+MEDUSA|Gelatina marina con mal carácter|2
+ESTRELLA|Fugaz, de mar o de cine|1
+JAGUAR|El gato con manchas que veneraban los mayas|1
+PUMA|Felino americano, sin manchas y gran saltador|2
+ARMADILLO|Se hace bolita y se acabó la plática|1
+TLACUACHE|Se hace el muerto mejor que tú los lunes|1
+MAPACHE|Ladrón de basura con antifaz de fábrica|1
+ARDILLA|Entierra nueces y luego olvida dónde|1
+ZORRILLO|Nadie le discute a su perfume|1
+CANGURO|Su bolsa viene con bebé incluido|1
+KOALA|Abraza un eucalipto y se duerme|1
+CAMELLO|Dos jorobas y cero sed|1
+RINOCERONTE|Unicornio blindado y de mal humor|2
+HIPOPOTAMO|Nombre de caballo de río, cuerpo de tanque|2
+UNICORNIO|Caballo que solo existe en mochilas|1
+DRAGON|Encendedor con alas|1
+SIRENA|Canta en el mar o grita en la ambulancia|1
+XOLO|Perro sin pelo y guía al más allá|2
+CACHORRO|Se come tu zapato y se lo perdonas|1
+ALEBRIJE|Cuerpo de sueño, pintura de Oaxaca|2
+MASCOTA|Familiar que no heredó tu apellido|1
+CORREA|La agarras y el perro se vuelve loco|2
+VETERINARIO|Doctor al que los pacientes llegan arrastrados|1
+HOCICO|La parte húmeda que te despierta con lamidas|2
+GARRA|La que el gato afila en tu sillón nuevo|1
+PLUMA|Escribe en el banco o abriga al pájaro|1
+NIDO|Casa de ramitas que un día queda vacía|1
+PANAL|Edificio de cuartos hexagonales|2
+TELARAÑA|Trampa de seda que aparece en la cara|1
+PECERA|Televisión muda con piedritas al fondo|2
+GRANJA|Ahí el gallo despierta a la vaca y el lodo espera|1
+SELVA|Verde y húmeda, con monos por vecinos|3
+DESIERTO|Mucha playa y nada de mar|1
+BOSQUE|Caperucita debió rodearlo|1
+MONTAÑA|Entre más la subes, menos platicas|1
+VOLCAN|Cerro con problemas de ira|1
+RIO|Cuando suena, agua lleva|1
+LAGO|El de los cisnes se baila de puntitas|1
+CASCADA|El agua que no vio el escalón|1
+PLAYA|Te la llevas a casa dentro del zapato|1
+ARENA|Material de castillos que duran una ola|1
+OLA|En el estadio la hacen miles sin mojarse|1
+MAR|Salado, enorme y buenísimo para olvidar el lunes|1
+ISLA|¿Qué tres cosas te llevarías?|1
+CUEVA|Casa sin ventanas de osos y murciélagos|1
+CENOTE|Alberca sagrada de los mayas|1
+LLUVIA|Llega justo cuando acabas de lavar el coche|1
+TRUENO|El ruido que llega tarde al relámpago|1
+RAYO|Según dicen, nunca cae dos veces en el mismo lugar|1
+NUBE|Borrego que pasa volando|1
+ARCOIRIS|Siete colores y una olla de oro que nadie ve|1
+VIENTO|Peinador gratuito y muy malo|1
+GRANIZO|Hielo que nadie pidió sobre tu coche|1
+NEBLINA|La nube que bajó a estorbar|1
+TORMENTA|Después de ella viene la calma|1
+HURACAN|Le ponen nombre de persona y trae mal carácter|1
+TEMBLOR|¿Lo sentiste o fue el camión?|1
+SOL|El único que sale diario sin cansarse|1
+LUNA|Crece, mengua y a veces ni viene|1
+COMETA|Visita que vuelve cada setenta y tantos años|2
+PLANETA|A Plutón le quitaron este título|1
+ECLIPSE|La luna se atraviesa y todos buscan lentes|1
+GALAXIA|La nuestra es láctea|1
+COHETE|Va al espacio o asusta al perro en la feria|1
+ASTRONAUTA|De niño querías serlo; de grande, también|1
+MARTE|Planeta rojo con robots de visita|1
+SATURNO|El planeta que dijo «sí, acepto» con varios anillos|2
+TIERRA|Gira a toda velocidad y ni te mareas|1
+INVIERNO|La temporada del «échale más cobijas»|1
+VERANO|Se va en lo que encuentras el traje de baño|1
+OTOÑO|Los árboles se despeinan|1
+PRIMAVERA|Flores, abejas y estornudos|1
+ARBOL|Da sombra, fruta y dónde colgar un columpio|1
+RAIZ|La parte del árbol que nunca presume|1
+HOJA|Cae en octubre o espera en el cuaderno|1
+FLOR|Se deshoja por amor: me quiere, no me quiere|1
+ROSA|Pide perdón, pero con espinas|1
+GIRASOL|La flor que sí sabe de qué lado viene la luz|2
+CEMPASUCHIL|Camino naranja para los que vuelven|1
+BUGAMBILIA|La enredadera morada que se roba la barda|2
+NOCHEBUENA|Planta roja que solo recuerdas en diciembre|1
+CACTUS|La planta para quien olvida regar|1
+PASTO|No pisar|1
+TREBOL|Con una hoja de más, es un tesoro|1
+SEMILLA|Un árbol en versión de bolsillo|1
+JARDIN|Ahí los enanos son de barro|2
+MACETA|Departamento de una sola planta|2
+AHUEHUETE|El del Tule necesita treinta para abrazarlo|3
+JACARANDA|Pinta de lila la ciudad en marzo|1
+PALMERA|Árbol con peinado de vacaciones|1
+COCO|Asusta niños o refresca en la playa|1
+BAMBU|Comida, flauta y andamio|3
+MUSGO|Pasto del nacimiento navideño|2
+HONGO|Sombrerito que sale después de la lluvia|1
+PIEDRA|Gana a tijera y pierde con papel|1
+ORO|Medalla de quien no llegó segundo|1
+PLATA|Taxco vive de ella|2
+DIAMANTE|Carbón que aguantó la presión|1
+LODO|Agua y tierra haciendo travesuras|1
+HIELO|En la fiesta siempre hay que ir por más|1
+FUEGO|No se juega con él, decía mamá|1
+HUMO|Te sigue a donde te sientes en la fogata|1
+CENIZA|Lo último que dice el fuego|3
+SOMBRA|En agosto todos los coches se pelean por ella|1
+AMANECER|El premio de quien no pudo dormir|1
+ATARDECER|La foto naranja que todos subimos|1
+HORIZONTE|Por más que camines, nunca llegas|2
+ECO|Siempre quiere tener la última palabra… abra… abra|1
+COLMILLO|El elefante presume dos; el vampiro también|2
+AULLIDO|Serenata a la luna llena|2
+MAULLIDO|Tres de la mañana, en el techo del vecino|2
+ESTABLO|Hotel para caballos|2
+MILPA|Maíz, frijol y calabaza viviendo juntos|3
+COSECHA|El día en que la tierra te paga|2
+RASTRILLO|Junta hojas o te quita la barba|2
+NARIZ|Gotea en invierno y crece si mientes|1
+ABUELA|Para ella siempre estás muy flaco|1
+ABUELO|Cuenta la misma historia y cada vez mejora|1
+MAMA|Lo encuentra en el lugar donde ya buscaste|1
+HERMANO|Tu primer rival y tu primer cómplice|1
+PRIMO|Siempre hay uno que sabe arreglar celulares|1
+TIA|¿Y el novio, mija? ¿Y para cuándo?|1
+SUEGRA|Mamá que viene incluida con el matrimonio|1
+CUÑADO|Llega a la carne asada con las manos vacías|1
+COMPADRE|Amigo ascendido por un bautizo|1
+PADRINO|En la boda pone el pastel; en el cine, respeto|2
+BEBE|Jefe de la casa que no sabe hablar|1
+GEMELOS|Dos por uno en la sala de partos|1
+NIETO|Con él, la abuela sí da permiso|1
+VECINO|Conoces su música mejor que su nombre|1
+AMIGO|Te dice que traes frijol en el diente|1
+NOVIO|En el altar suda y espera|1
+ESPOSA|Dijo que sí frente a testigos|1
+BODA|El vals, el ramo y el mariachi a la una|1
+QUINCEAÑERA|Vestido enorme, chambelanes y vals|1
+BAUTIZO|Agua en la cabeza y bolo a la salida|2
+PIÑATA|Fiesta a palazos|1
+CUMPLEAÑOS|Un día al año en que no sabes qué cara poner|2
+VELITA|Le pides un deseo y luego la soplas|1
+GLOBO|Se va al cielo si lo sueltas|1
+REGALO|«No te hubieras molestado»|1
+MOÑO|Corona el paquete o el pelo de la niña|1
+CONFETI|Lo sigues encontrando meses después|1
+SERPENTINA|Rollito de papel que se lanza soplando|2
+DISFRAZ|Por una noche fuiste pirata|1
+MASCARA|La que un luchador jamás quiere perder|1
+LUCHADOR|Vuela de la tercera cuerda y nunca da la cara|1
+POSADA|Unos piden entrar y otros cantan que no|1
+NAVIDAD|Empieza en octubre, según los supermercados|1
+NACIMIENTO|Borregos más grandes que los Reyes, y nadie opina|2
+VILLANCICO|Se saca en diciembre, igual que el arbolito|2
+OFRENDA|Mesa puesta para quien viene del otro mundo|1
+CALAVERA|De azúcar y con tu nombre en la frente|1
+CATRINA|La flaca más elegante de noviembre|1
+PAPEL|Picado en fiestas, higiénico en urgencias|1
+ROSCA|Ojalá no te salga el muñeco|1
+REYES|Tres, y uno llegó en elefante|1
+JUGUETE|El caro se olvida; la caja, no|2
+MUÑECA|Juguete que también une mano con brazo|1
+TROMPO|Gira en la banqueta o en la taquería|1
+BALERO|Ensartar el palito: infinita paciencia|2
+CANICAS|Agüita, ojo de gato y a chiras pelas|2
+YOYO|Sube, baja y se enreda|1
+PAPALOTE|Lo mantienes volando con un hilo|1
+RESORTERA|La pesadilla de las ventanas del barrio|2
+COLUMPIO|Ir y venir sin llegar a ningún lado|1
+RESBALADILLA|Subir cuesta; bajar quema|1
+ESCONDIDAS|Uno, dos, tres por mí y por todos mis amigos|1
+AVIONCITO|Se brinca en la banqueta con gis y una piedra|3
+MEMORAMA|Juego donde los niños siempre humillan a adultos|2
+LOTERIA|¡Corre y se va! Con frijolitos|1
+DOMINO|Mula de seises y mesa llena de tíos|1
+AJEDREZ|La reina hace todo y el rey se esconde|1
+BARAJA|Se parte, se reparte y alguien hace trampa|2
+DADO|Seis caras y ninguna opina|3
+ROMPECABEZAS|Siempre falta una pieza, y estaba bajo el sillón|1
+CRUCIGRAMA|Horizontales, verticales y una goma gastada|1
+ADIVINANZA|Ya casi la tengo… no me digas… bueno, dime|2
+TRABALENGUAS|Tres tristes tigres|1
+CHISTE|Si lo explicas, se muere|1
+CUENTO|Había una vez…|1
+LEYENDA|Le pasó al primo de un amigo, te lo juro|2
+LLORONA|¡Ay, mis hijos!|1
+FANTASMA|Atraviesa paredes y aun así arrastra cadenas|1
+BRUJA|Barre y viaja con lo mismo|1
+VAMPIRO|Nunca sale bien en el espejo|1
+MOMIA|La envolvieron y nadie la ha abierto|2
+ZOMBI|Camina como tú antes del café|1
+MONSTRUO|Renta barata: debajo de tu cama|1
+PIRATA|Parche, loro y cero descargas legales|2
+PRINCESA|Un chícharo no la dejó dormir|1
+CASTILLO|De piedra, de arena o inflable|1
+REY|Manda en el ajedrez, la baraja y la ranchera|2
+CORONA|Pesa en la cabeza del que manda|1
+HADA|Madrina con varita y horario límite|1
+DUENDE|El culpable de que no encuentres las llaves|2
+GIGANTE|Para él, todos los techos son bajos|2
+ESCUELA|Lo mejor era el recreo|1
+RECREO|La mejor materia de la primaria|1
+MAESTRA|Tiene ojos en la nuca y gis en las manos|1
+TAREA|Se la comió el perro|1
+EXAMEN|Estudiaste todo menos lo que vino|1
+CUADERNO|Las primeras hojas, letra bonita; luego, no|1
+LAPIZ|Se equivoca con derecho a corregir|2
+GOMA|Trabaja solo cuando te equivocas|2
+SACAPUNTAS|Se alimenta de lápices|1
+TIJERAS|Nunca se corre con ellas|1
+PEGAMENTO|Une todo, pero primero tus dedos|1
+MOCHILA|Pesaba más que tú en la primaria|1
+REGLA|Mide treinta y tiene su excepción|1
+PIZARRON|Ahí el gis rechina y a ti se te olvida todo|1
+GIS|Blanco, polvoso y a veces chillón|1
+LIBRO|Siempre es mejor que la película|1
+BIBLIOTECA|Ahí hasta los zapatos susurran|1
+DICCIONARIO|Tiene todas las palabras y ninguna historia|1
+POEMA|Rima cuando quiere y duele cuando no|3
+NOVELA|La de las nueve hacía llorar a la abuela|1
+LETRA|La de los doctores no se entiende|1
+ACENTO|El del norte canta; el escrito va en la sílaba|3
+ALFABETO|Veintisiete en fila y la Ñ presumiendo|2
+NUMERO|Ese que ya nadie se sabe de memoria|2
+CERO|Tu saldo el día catorce|1
+SIETE|Las vidas del gato, en México|2
+TABLAS|La del nueve tenía truco con los dedos|2
+HISTORIA|La materia llena de fechas y traiciones|1
+GRADUACION|Togas, birretes y mamás llorando|1
+DIPLOMA|Cuatro años de desvelos en un marco|3
+OFICINA|Aire acondicionado, grapas y pastel de cumpleaños|1
+JEFE|Pregunta si tienes un minutito|1
+JUNTA|Pudo ser un correo|1
+SUELDO|Llega el quince y se despide el dieciséis|1
+QUINCENA|Hace que el viernes haya tráfico y antojos|1
+AGUINALDO|Dinero de diciembre o dulces de posada|1
+RENTA|Siempre llega el primero, nunca tarde|2
+AHORRO|Lo que ibas a hacer este año|2
+COCHINITO|Engorda con monedas y termina roto|1
+MONEDA|La que lanzas cuando no sabes decidir|1
+BILLETE|Feliz sorpresa en un pantalón viejo|1
+CARTERA|Flaca a fin de mes, llena de tickets|1
+BANCO|Lugar para sentarse o para hacer fila|1
+DEUDA|La única que nunca se olvida de ti|2
+TRABAJO|Lo que interrumpe tus fines de semana|2
+VACACIONES|Necesitas otras para descansar de ellas|1
+LUNES|Nadie lo invitó y vuelve cada semana|1
+VIERNES|A las seis de la tarde ya nadie contesta correos|1
+SABADO|El día que no necesita alarma|1
+DOMINGO|Barbacoa, familia y miedo al día siguiente|1
+ENERO|Mes de propósitos y cuesta muy larga|1
+FEBRERO|El mes más corto y el más cursi|1
+ABRIL|Llueven mil aguas, dice el refrán|2
+MAYO|El mes de las mamás y del calor en serio|1
+SEPTIEMBRE|Mes de banderas, gritos y pozole|1
+OCTUBRE|Mes de disfraces a medio hacer y pan de muerto|3
+DICIEMBRE|Mes que cobra lo de todo el año|1
+RELOJ|El de la cocina va cinco minutos adelantado|2
+ALARMA|Cinco minutitos más|1
+CALENDARIO|Colgaba en la cocina, cortesía de la carnicería|2
+SIGLO|Lo que tarda tu hermana en el baño|2
+MINUTO|Sesenta segundos; en la plancha, una eternidad|1
+AYER|Hoy, pero ya ni modo|2
+MAÑANA|El día favorito de los flojos|1
+AHORITA|En cinco minutos, en tres horas o nunca|1
+PUENTE|Cruza el río o junta viernes con lunes|1
+SIESTA|«Nomás cierro los ojos»|1
+DOCTOR|Te dice «no va a doler» y miente|1
+DENTISTA|Te platica cuando no puedes contestar|1
+ENFERMERA|Encuentra la vena a la segunda|2
+HOSPITAL|Ahí el amor se mide en sillas incómodas|2
+AMBULANCIA|Trae su nombre escrito al revés|1
+VACUNA|Un piquete a cambio de una paleta|1
+JARABE|Sabe horrible o se baila con sombrero|2
+PASTILLA|Chiquita, blanca y difícil de tragar sin agua|1
+PARCHE|Tapa el hoyo del pantalón, y con orgullo|2
+YESO|Brazo roto que todos firman|1
+GRIPA|Empieza con un estornudo y acaba en caldo|1
+FIEBRE|Tu cuerpo con la calefacción prendida|2
+TOS|Ataca justo en el silencio del concierto|2
+HIPO|Dicen que se quita con un susto|1
+ESTORNUDO|¡Salud!|1
+COSQUILLAS|Risa a la fuerza|1
+RONQUIDO|El autor jura que no lo hizo|1
+BOSTEZO|Se contagia con solo leer esta pista|1
+PIQUETE|Recuerdo que te deja el mosco|1
+CICATRIZ|Una historia escrita en la piel|2
+ABOGADO|Cobra por leer las letras chiquitas|1
+BOMBERO|Baja por el tubo y sube por el gato|1
+POLICIA|Corre tras ladrones en el patio de la escuela|2
+CARTERO|Los perros no le perdonan el uniforme|1
+PLOMERO|Llega cuando la fuga ya es alberca|1
+ALBAÑIL|Levanta tu casa y pone la mejor música|2
+MECANICO|«Uy, joven, le va a salir caro»|1
+PELUQUERO|«Nomás las puntitas», y no escuchó|1
+TAXISTA|Arregla el país en lo que llegas|1
+CHEF|Gorro alto y gritos en la cocina|1
+CARPINTERO|Oficio de quien llega con serrucho y se va con aserrín|1
+SASTRE|Mide dos veces para cortar una|2
+COSTURERA|Sabe tu talla mejor que tú|2
+PINTOR|Deja manchas caras en un lienzo|2
+ACTOR|Le pagan por ser otro|1
+MAGO|Te saca un conejo y una moneda de la oreja|1
+PAYASO|Nariz roja, zapatos del cincuenta|1
+DETECTIVE|Lupa, gabardina y demasiadas preguntas|1
+LADRON|En las caricaturas trae antifaz y costal|1
+CARNICERO|«¿Molida o en bistec, jefa?»|1
+VELADOR|Trabaja mientras sueñas|3
+SECRETARIA|La que de verdad dirige la oficina|2
+JUEZ|Golpea la mesa y todos se callan|1
+PILOTO|Su oficina tiene la mejor ventana|1
+MARINERO|Conoce nudos que tú no|2
+SOLDADO|Uno de plomo se enamoró de una bailarina|2
+CAMPEON|El que da la vuelta olímpica|1
+ARBITRO|En el estadio todos saludan a su mamá|1
+PORTERO|El único que sí puede meter las manos|1
+GUITARRA|Siempre hay un amigo que solo se sabe tres canciones|2
+PIANO|Ochenta y ocho teclas y nadie lo quiere cargar|1
+VIOLIN|Chilla al aprender y llora al tocarlo bien|2
+TROMPETA|Despierta al cuartel y presume en el mariachi|1
+TAMBOR|Mal regalo para un niño con vecinos|1
+MARIMBA|Chiapas tocada con baquetas|2
+ARPA|Cuerdas de ángeles y jarochos|2
+ACORDEON|Alma del norteño y ayuda ilegal en exámenes|2
+MARACAS|Se sacuden para que haya sabor|1
+BAJO|Instrumento que notas solo cuando falta|3
+BATERIA|Hace ruido en la banda y se acaba en tu celular|1
+ARMONICA|Cabe en la bolsa y suena a vaquero triste|2
+ORGANILLERO|Da vueltas a la manivela y pasa la gorra|2
+MARIACHI|Cobra por canción y cura por docena|1
+BANDA|Tuba, tambora y nadie sentado|1
+CORO|La parte que todos sí nos sabemos|1
+CANCION|Se te pega y no se va en todo el día|1
+SERENATA|Cantar bajo un balcón y rezar que sea el correcto|1
+RANCHERA|Se canta con tequila y el corazón en la mano|1
+CORRIDO|Noticia con acordeón|2
+BOLERO|Se baila pegadito o te limpia los zapatos|2
+CUMBIA|Basta la primera nota para levantar a las tías|1
+ROCK|Pelo largo, guitarra eléctrica y papás preocupados|1
+REGUETON|Dembow hasta el amanecer|1
+JAZZ|Música donde equivocarse se llama improvisar|2
+OPERA|Mueren cantando durante veinte minutos|1
+VALS|La quinceañera lo ensayó tres meses|1
+TANGO|Drama de Buenos Aires con la pierna cruzada|1
+DANZON|En Veracruz se baila sobre un ladrillito|3
+HUAPANGO|Zapateado con falsete de la Huasteca|3
+BALLET|Parecen flotar, pero les duelen los dedos|1
+MICROFONO|Suelta a un tío frente a él y se acabó la fiesta|2
+BOCINA|El vecino compró una y ahora la conoces|1
+AUDIFONOS|Señal de «no me hables» que se pone en la cabeza|1
+KARAOKE|Donde el que no sabe cantar repite|1
+CONCIERTO|Lo viste entero por la pantalla del de enfrente|1
+DISCO|Gira en la tornamesa o duele en la espalda|2
+RITMO|O lo traes, o aplaudes a destiempo|3
+SILENCIO|Lo que hay cuando preguntan quién rompió el jarrón|1
+RADIO|Acompaña al taxista desde antes del celular|1
+NOTA|La do o la que dejaste en el refri|3
+CHIFLIDO|Llama al perro, al taxi y al primo|2
+APLAUSO|Ruido que hacen las manos contentas|1
+BAILE|A esto se va a la boda, no al discurso|1
+TEATRO|Ahí «mucha suerte» se dice de otra forma|3
+CINE|Oscuro, palomitas caras y alguien que habla|1
+PELICULA|Dos horas para elegirla y diez minutos despierto|1
+TELENOVELA|La mala usa parche y la buena es pobre|1
+VILLANO|Explica todo su plan antes de perder|2
+HEROE|Siempre llega en el último segundo|1
+CAPA|Tela que te da poderes a los seis años|1
+ESPIA|Te ve, pero tú no lo ves|2
+ROBOT|Te pide demostrar que no eres uno|1
+CIRCO|Tres pistas bajo una carpa|1
+MUSEO|No tocar|1
+PINTURA|Va en el cuadro y también en la pared|1
+ESTATUA|Solo la visitan las palomas|1
+MURAL|Un cuadro que no cabría en tu sala|3
+FOTO|Digan «whisky»|1
+SELFI|Con el brazo estirado y cara de sorpresa|1
+CAMARA|La volteas cuando sales feo|2
+RETRATO|Cuelga en la pared y sus ojos te siguen|2
+DIBUJO|Primera obra expuesta en el refri|1
+COLOR|«¿Cuál es tu favorito?», y todos dicen azul|1
+AZUL|Como el príncipe, el cielo y el agave|1
+ROJO|En el semáforo, unos cuantos lo respetan|1
+AMARILLO|Significa «acelera», según algunos|1
+VERDE|Sin madurar, con envidia o ya puedes pasar|2
+MORADO|Como queda la rodilla tras el golpe|1
+NEGRO|Adelgaza, combina y atrae pelusa|1
+BLANCO|Color imán de la salsa|1
+CELULAR|Lo buscas mientras hablas por él|1
+CARGADOR|Lo prestas una vez y nunca vuelve|1
+PANTALLA|Lo primero que se estrella y lo último que ves|1
+TELEFONO|En las caricaturas se hacía con vasos e hilo|1
+CONTRASEÑA|Una mayúscula, un número y un llanto|1
+INTERNET|Cuando se va, conoces a tu familia|1
+CORREO|Ojalá este mensaje te encuentre bien|1
+MENSAJE|Dos palomitas azules y nada|1
+AUDIO|De siete minutos, «perdón que me alargué»|1
+EMOJI|Carita que evita que tu mensaje suene enojado|1
+STICKER|Contesta por ti cuando no sabes qué escribir|2
+VIDEO|Uno más y me duermo, dijiste hace tres horas|1
+MEME|Chiste con imagen y fecha de caducidad|1
+CHISME|Empieza con «no le digas a nadie»|1
+SECRETO|Solo se lo dije a una persona… y ella a otra|1
+COMPUTADORA|Ya la apagó y la volvió a prender, ¿verdad?|1
+TECLADO|La Q vive junto a la W|1
+IMPRESORA|Huele tu prisa y se atasca|1
+CABLE|Lo guardas ordenado y amanece hecho nudo|1
+ENCHUFE|Carita con dos ojos en la pared|2
+CONTROL|Vive entre los cojines del sillón|1
+VIDEOJUEGO|No se puede pausar, mamá, es en línea|1
+TELEVISION|Antes venía con antena y un tío que la movía|1
+FOCO|Se prende sobre tu cabeza con una buena idea|1
+LINTERNA|Ilumina tu cara al contar historias de miedo|1
+PILA|Nunca incluida|1
+TRAFICO|Nunca eres tú, siempre son los demás|2
+COCHE|El bebé se duerme en cuanto arranca|2
+CAMION|Hazte para atrás, que atrás hay lugar|1
+METRO|La capital bajo tierra, naranja y apretada|1
+TAXI|Libre hasta que llueve|1
+BICICLETA|Dicen que nunca se olvida|1
+MOTO|Dos ruedas y mucha prisa|1
+AVION|Lo haces de papel en clase o te da miedo el despegue|1
+BARCO|Flota en la tina o te marea en altamar|1
+TREN|Silba, llega puntual y nunca se sale de la vía|1
+HELICOPTERO|Libélula de metal que despeina a todos|1
+SUBMARINO|Barco que se hunde a propósito|2
+TRAJINERA|Xochimilco con flores, mariachi y remo|1
+PATINETA|Cuatro rueditas y una rodilla raspada|1
+PATINES|Ruedas en los pies, moretones atrás|1
+SEMAFORO|El único que cambia de color sin pena|1
+BACHE|Lo esquivas de memoria camino a tu casa|1
+TOPE|No lo viste, pero tu coche sí lo sintió|1
+GLORIETA|Dar vueltas hasta atreverse a salir|1
+GASOLINA|Marca en cero, joven|1
+LLANTA|La de refacción siempre está baja|1
+VOLANTE|Lo suelta un segundo y todos gritan|2
+CLAXON|Suena un milisegundo después del verde|1
+FRENO|Pedal imaginario del copiloto|2
+CARRETERA|¿Ya llegamos? ¿Ya llegamos?|1
+CASETA|En la autopista, aquí se paga por pasar|1
+MAPA|X marca el tesoro|1
+BRUJULA|Siempre sabe dónde queda el norte|1
+MALETA|Regresa con más ropa de la que llevó|1
+PASAPORTE|Ahí tienes tu peor foto y tus mejores sellos|1
+BOLETO|Lo compras en la fila y lo pierdes en la bolsa|1
+HOTEL|Shampoo chiquito y almohadas enormes|1
+TURISTA|Calcetín con sandalia y mapa al revés|1
+POSTAL|Antes se presumía el viaje con una estampilla|2
+AEROPUERTO|Un café ahí cuesta lo que un vuelo|1
+SOUVENIR|Llavero que compras a la tía por compromiso|2
+PIRAMIDE|La del Sol te deja sin aire|1
+RUINAS|Lo que queda cuando se va el imperio|2
+IGLESIA|Campanas los domingos, arroz los sábados|1
+CAMPANA|Hidalgo tocó una y empezó todo|1
+ZOCALO|Plaza donde cabe una bandera gigante|1
+ESTADIO|Cien mil directores técnicos|1
+PARQUE|Palomas, globeros y besos en la banca|1
+FERIA|Ruedas, algodón de azúcar… o dinero suelto|2
+CALLE|Ahí jugabas hasta que gritaba tu mamá|1
+BANQUETA|La levantan las raíces y la barre la vecina|1
+ESQUINA|Ahí te espero, junto al puesto de tamales|1
+BARRIO|Lo llevas aunque te mudes|2
+PUEBLO|Mágico si tiene letras de colores|1
+CIUDAD|Nunca duerme, y por el ruido tú tampoco|1
+FRONTERA|Una línea con mucha fila|1
+RANCHO|Donde el gallo es el que pone el horario|2
+HACIENDA|Casona con caballos o dueña de tus impuestos|2
+CASA|Donde por fin te quitas los zapatos|1
+VENTANA|Por ahí se asoma la vecina enterada|1
+PUERTA|Dice «empuje» y tú jalas|1
+LLAVE|En la otra bolsa. No, en la otra|1
+CANDADO|Lo ponen los enamorados en un puente|2
+TIMBRE|Tocar y echarse a correr|1
+ESCALERA|Por debajo, nunca; dicen que es mala suerte|1
+ELEVADOR|Silencio incómodo de ocho pisos|1
+AZOTEA|Tinacos, tendederos y la mejor vista|1
+TINACO|Alberca privada del techo|2
+TECHO|Lo miras a las tres de la mañana pensando|2
+PATIO|Ahí se tiende la ropa y se prende el carbón|1
+COCHERA|Hay de todo menos lugar para el auto|2
+SALA|La de la abuela tenía plástico en los sillones|1
+SILLON|Cama oficial del que llegó tarde|1
+SILLA|No es clóset, pero la ropa no lo sabe|1
+MESA|Cuatro patas y una coja|1
+CAMA|El único lugar del que cuesta irse a diario|1
+ALMOHADA|El lado frío es el bueno|1
+COBIJA|La del tigre calienta más que todas|1
+SABANA|La de la esquina siempre se zafa|1
+COLCHON|Se vende en camioneta y guarda billetes de la abuela|2
+HAMACA|Subirse es fácil; bajarse con dignidad, no|1
+LAMPARA|Frótala por si trae un genio|1
+ESPEJO|Te dice la verdad antes del café|1
+REGADERA|El mejor escenario para cantar|1
+JABON|Resbala justo cuando más lo necesitas|1
+SHAMPOO|Su etiqueta se leía en el baño antes del celular|2
+TOALLA|La olvidas y gritas desde el baño|1
+CEPILLO|El niño jura que ya lo usó, y está seco|2
+PEINE|Antes vivía en la bolsa trasera de los galanes|1
+ESCOBA|Detrás de la puerta corre a las visitas|1
+TRAPEADOR|Baila contigo y deja el piso mojado|2
+CUBETA|Recibe goteras y enfría cervezas|1
+LAVADORA|Se come un calcetín por semana|1
+TENDEDERO|Se vacía corriendo en cuanto llueve|1
+PLANCHA|Alisa camisas o te hace temblar en el gimnasio|2
+BASURA|Oyes la campana y sales corriendo con ella|1
+MARTILLO|Busca el clavo y encuentra el dedo|1
+CLAVO|Dicen que uno saca a otro|1
+TORNILLO|Siempre sobra uno al armar el mueble|1
+ESCRITORIO|Debajo de esos papeles, seguro existe|2
+CAJON|El de la cocina donde vive lo que no tiene lugar|2
+CORTINA|Telón de la casa contra el sol y los vecinos|1
+ALFOMBRA|Voladora en cuentos, polvosa en casa|1
+CHIMENEA|La entrada de Santa Claus|1
+COLADERA|En la calle se traga la lluvia y a veces tus llaves|2
+ZAPATO|Aprieta en la fiesta y estorba en el baile|1
+CALCETIN|Su pareja desaparece siempre|1
+CHANCLA|Proyectil materno de alta precisión|1
+BOTA|La del vaquero pisa; la de piel lleva vino|2
+TACONES|Empiezan en los pies y acaban en la mano|1
+TENIS|Calzado para correr o deporte de raqueta|1
+AGUJETA|Si te la pisas, conoces el piso|1
+PANTALON|Dos túneles que terminan en zapatos|2
+CAMISA|La de once varas es mal lugar para meterse|2
+PLAYERA|La más vieja es la mejor pijama|1
+SUETER|Te lo pones porque tu mamá tiene frío|1
+CHAMARRA|«Llévatela, va a hacer frío», y tenía razón|1
+ABRIGO|Pesa tres kilos y sale del clóset en enero|2
+VESTIDO|Lo mejor es cuando tiene bolsas|3
+FALDA|Escocia se la pone a los señores|2
+CORBATA|Nudo elegante que no deja respirar|1
+CINTURON|Gana un hoyito cada Navidad|1
+SOMBRERO|El de charro no cabe en el metro|1
+GORRA|La pasan después del show callejero|2
+GUANTE|Cinco dedos sin un solo hueso|1
+BUFANDA|Abrazo de lana para el cuello|1
+PIJAMA|Uniforme oficial del domingo|1
+CALZON|En rojo para el amor, en Año Nuevo|1
+BOTON|Saltó después de la cena|1
+CIERRE|Oye… lo traes abajo|1
+BOLSA|Una llena de otras iguales, bajo el fregadero|1
+REBOZO|Abriga a la abuela y carga al bebé|1
+SARAPE|Saltillo a rayas sobre los hombros|2
+PONCHO|Cobija con un hoyo para la cabeza|1
+CHARRO|Traje con botonadura y caballo obediente|1
+LENTES|Los buscas y los traes puestos|1
+ARETE|Cuando pierdes uno, el otro queda viudo|1
+ANILLO|Redondo compromiso|1
+COLLAR|Joya de señora y credencial de perro|2
+PULSERA|La tejida no te la quitas hasta que se cae|2
+RIZOS|La humedad los gobierna|3
+TRENZA|Tres mechones que se llevan bien|1
+PELUCA|El viento es su peor enemigo|1
+BIGOTE|Vive bajo la nariz y siempre prueba la espuma|1
+BARBA|Los niños se la jalan al Santa de la plaza|1
+CEJA|La levanta mamá y ya sabes por qué|1
+PESTAÑA|Pide un deseo y sóplala|1
+OJO|El de buey no ve, el de venado protege|2
+BOCA|Se abre para comer y para meter la pata|1
+LENGUA|La tienes en la punta cuando olvidas un nombre|1
+DIENTE|Se cambia por monedas bajo la almohada|1
+MUELA|La del juicio llega sin él|1
+LABIOS|Arden con chile y se pintan de rojo|1
+CUELLO|La jirafa exageró|1
+HOMBRO|Ahí se llora gratis|2
+CODO|Dobla el brazo y cuida el dinero|1
+MANO|Se da al saludar y se pide para casarse|1
+DEDO|El chiquito del pie halla todos los muebles|1
+UÑA|Comida de los nerviosos|1
+PANZA|Curva de la felicidad|1
+OMBLIGO|Botón que no prende nada|1
+RODILLA|Conoce el piso desde la infancia|2
+PIE|El izquierdo no es para levantarse|1
+ESPALDA|Justo donde no alcanzas a rascarte|1
+CEREBRO|Te recuerda tus osos a las tres de la mañana|2
+CORAZON|Trabaja día y noche, y se acelera cuando la ves|1
+HUESO|Tesoro enterrado del perro|1
+SANGRE|La comparte la familia y la pide el vampiro|1
+MUSCULO|Lo descubres el día después del gimnasio|1
+SUDOR|Así llora el cuerpo en el gimnasio|1
+LAGRIMA|Sale igual por risa que por cebolla|1
+SONRISA|Curva que endereza el día|1
+BESO|Se truena, se roba y se manda volando|1
+ABRAZO|Aprieta, pero no duele|1
+CARICIA|Ternura que camina con los dedos|2
+GUIÑO|Cerrar uno para decir mucho|2
+AMOR|Ciego, según dicen; sordo cuando conviene|1
+AMISTAD|La familia que sí pudiste escoger|1
+CELOS|¿Quién te escribe a esta hora?|1
+MIEDO|No anda en burro|1
+TRISTEZA|Busca helado y canciones de lluvia|1
+ENOJO|«No tengo nada», dijo muy seria|2
+VERGUENZA|Saludar a quien no te saludaba a ti|1
+NOSTALGIA|Extrañar hasta lo que no era tan bueno|2
+PACIENCIA|La de mamá tiene límite: cuenta hasta tres|1
+ESPERANZA|Lo último que se pierde|1
+ORGULLO|Cuesta mucho tragárselo|2
+ENVIDIA|Si la tienen, que sea de la buena|2
+SORPRESA|Todos escondidos y la luz apagada|1
+SUSTO|Te saca un grito y pide un bolillo|1
+SUEÑO|Lo tienes de noche y lo persigues de día|1
+PESADILLA|Llegar al examen en pijama y no poder gritar|1
+RISA|Peor si estás en misa|1
+LLANTO|Banda sonora del vuelo con bebé a bordo|2
+GRITO|El quince de septiembre a las once|1
+SUSPIRO|Aire que se va pensando en alguien|1
+DESEO|Uno por estrella, tres por genio|1
+PROMESA|Con meñiques vale más|2
+MENTIRA|Tiene patas cortas|1
+VERDAD|La dicen los niños y los borrachos|1
+PERDON|Con flores sale mejor|2
+GRACIAS|La palabra mágica que va después de «por favor»|1
+SUERTE|Siempre le toca al principiante|2
+DESTINO|Excusa de quienes se toparon tres veces|3
+RECUERDO|Lo que traes de un viaje y no pesa|2
+OLVIDO|Entrar a un cuarto y… ¿a qué venía?|1
+PREGUNTA|Viene entre dos ganchos|2
+RESPUESTA|La genial se te ocurre ya en la regadera|2
+IDEA|A medianoche parecía buenísima|2
+DUDA|Nadie la tiene cuando el profe pregunta|2
+CONSEJO|Gratis, no pedido y de tu tía|1
+FAVOR|«¿Estás ocupado?» anuncia uno|3
+PRETEXTO|Mañana empiezo, es que hoy llueve|1
+BROMA|El veintiocho de diciembre abundan|1
+PROBLEMA|El de trenes que salen de dos ciudades|3
+SOLUCION|Desconectar y volver a conectar|2
+CONFIANZA|Tarda años y se va en un segundo|2
+VALOR|Lo que pides prestado para invitarla a bailar|3
+FLOJERA|Ni ganas de escribir esta pista|1
+PRISA|Vísteme despacio, que la llevo|2
+CALOR|Te despega de la cobija y te pega al ventilador|1
+FRIO|Hace que tu cama pese el doble|1
+FUTBOL|Once contra once y el país detenido|1
+GOL|Palabra que se estira hasta quedarse sin aire|1
+PORTERIA|Dos mochilas en el patio y ya quedó|2
+PENALTI|Once pasos y todo un país rezando|1
+BALON|El dueño decide cuándo acaba el partido|1
+CANCHA|Pasto, cemento o la calle con dos piedras|1
+PARTIDO|Noventa minutos y el vecino gritando antes que tú|2
+BEISBOL|Tres strikes y nueve entradas|1
+BOX|Doce rounds y una campana|1
+NATACION|El deporte donde no se nota que sudas|1
+ALBERCA|El que se avienta al último salpica a todos|1
+BUCEO|Ver peces en su propia casa|3
+SURF|Esperar la ola parado en una tabla|1
+GOLF|Caminar mucho detrás de una bolita|1
+KARATE|Cinturones que no detienen pantalones|3
+YOGA|Estirarse como gato y respirar como santo|1
+GIMNASIO|Lo pagas en enero y lo visitas en febrero|1
+PESAS|Se levantan para volver a bajarse|3
+MARATON|Cuarenta y dos kilómetros por una medalla y un plátano|1
+CARRERA|Se corre en pista o se estudia cuatro años|1
+META|La cruzas sin aliento y con los brazos arriba|1
+MEDALLA|Se muerde para la foto|1
+TROFEO|Acumula polvo con orgullo|1
+EQUIPO|Uno trabaja y los demás ponen su nombre|2
+EMPATE|Nadie pierde y nadie está contento|1
+DERROTA|La culpa fue del árbitro, obvio|2
+VICTORIA|Dos dedos en V|1
+RAQUETA|Coladera que pega pelotas|2
+PORRA|Gritos en equipo para que caiga el gol|2
+SILBATO|Un soplido y todos se detienen|1
+SALTO|El mortal no mata a nadie, si sale bien|2
+PELOTA|La que cayó en casa del vecino gruñón|1
+FOGATA|Bombones, guitarra y cuentos de espantos|1
+CAMPAMENTO|Dormir sobre una piedra por gusto|1
+LUPA|Hace enormes a las hormigas|1
+TELESCOPIO|Acerca la luna y a veces a los vecinos|1
+ANCLA|Que nadie mueva el barco|1
+TESORO|Por él hay mapa, pala y piratas|1
+COFRE|Del pirata, con oro; del coche, con motor|3
+ESPADA|La de la piedra escogió a Arturo|1
+ESCUDO|El nuestro trae águila y nopal|2
+FLECHA|Cupido tiene pésima puntería|1
+BOMBA|Explota o la dice un yucateco rimando|3
+LAZO|Con él, el vaquero agarra al becerro|2
+CUERDA|Floja para el equilibrista, tensa en la guitarra|2
+HILO|Lo que se pierde a media plática|2
+AGUJA|Imposible de hallar en un pajar|1
+DEDAL|Casco de un solo dedo|3
+NUDO|Se hace solo en los cables y en la garganta|2
+CARTA|La escribes a mano y se te va el corazón|2
+SOBRE|Trae cartas o salsa de la pizza|2
+PERIODICO|Hoy noticia, mañana envuelve aguacates|1
+REVISTA|En la sala de espera siempre es de hace años|1
+BANDERA|Los lunes se saluda con la mano al pecho|1
+HIMNO|Se canta de pie y con una estrofa dudosa|1
+PRESIDENTE|Da el Grito desde el balcón de Palacio|2
+VOTO|Se hace en una caja y te pintan el pulgar|1
+CENSO|Tocan la puerta para contarte|3
+IMPUESTO|Lo único seguro, además de la muerte|2
+MULTA|Papelito bajo el limpiaparabrisas|1
+TRAMITE|Le falta una copia, joven|1
+FILA|Siempre te toca la más lenta|1
+COPIA|Lleve tres, por si las dudas|3
+FIRMA|Tu garabato más importante|1
+SELLO|Golpe de tinta que hace oficial las cosas|2
+VENTANILLA|No es aquí, es en la siete|2
+NOMBRE|Mamá lo dice completo cuando está enojada|1
+APODO|Te lo pusieron en la secundaria y ahí sigue|1
+APELLIDO|En la escuela te llamaban por él|2
+SALUDO|«¿Qué onda?»|1
+ADIOS|Se dice en la puerta durante cuarenta minutos|1
+BIENVENIDO|Lo dice el tapete, aunque no conozca a nadie|2
+FIESTA|«¿A qué hora empieza?» A las ocho, o sea diez|1
+INVITADO|Trae hielos y se va al último|2
+ANFITRION|No se sienta en toda la noche|2
+TARJETA|Sin intereses… por ahora|2
+OFERTA|Compraste lo que no querías, pero a mitad|1
+DESCUENTO|Lo pides con «¿y ya lo menos?»|2
+TICKET|¿Se lo doy o se lo tiro?|2
+CAMBIO|No traigo, joven, ¿no tiene más chico?|1
+CARRITO|En el súper siempre tiene una rueda loca|1
+PASILLO|En el avión: ¿ventana o…?|1
+FARMACIA|Entras por una pastilla y sales con champú|2
+BOTARGA|Baila bajo el sol con alguien cocido adentro|2
+ESTETICA|Entras por un corte y sales con chismes|2
+LAVANDERIA|Donde tu ropa da vueltas con público|2
+FERRETERIA|«Busco una cosita así, como de este tamaño»|1
+PAPELERIA|Ahí corres la noche antes de la maqueta|1
+MAQUETA|Sistema solar de unicel para mañana|1
+UNICEL|Blanco, ligero y rechina horrible|2
+DISCOTECA|La bola de espejos y el humo de mentira|2
+ZOOLOGICO|Los monos te ven a ti|1
+ACUARIO|Peces tras el vidrio o signo de febrero|2
+CEMENTERIO|Todos ahí son muy callados|1
+CARRUSEL|Caballos que galopan en círculo sin cansarse|1
+LABERINTO|Entras fácil; salir ya es otra cosa|1
+FUENTE|Cobra deseos a moneda cada uno|2
+KIOSCO|En medio de la plaza, esperando a la banda|2
+PUERTO|Veracruz, por ejemplo, con café lechero|2
+FARO|Guiña toda la noche para los barcos|1
+MUELLE|Ahí se despide a los barcos con pañuelo|2
+PAÑUELO|El mundo es uno de estos|2
+PARAGUAS|Lo olvidas solo los días que llueve|1
+SOMBRILLA|En la playa, la primera en volar con el viento|1
+BLOQUEADOR|No te lo pusiste y ahora eres camarón|2
+BIKINI|Ropa que empieza y acaba muy pronto|2
+CHAPALA|El lago más grande del país|2
+OAXACA|Mole, mezcal y Guelaguetza|1
+PUEBLA|Talavera, camotes y un cinco de mayo|1
+YUCATAN|Cochinita, hamacas y calor húmedo|1
+JALISCO|Tierra del tequila, el mariachi y la birria|1
+CHIAPAS|Café, ámbar y el Sumidero|2
+SONORA|Desierto, carne asada y tortillas enormes|2
+VERACRUZ|Jarochos, danzón y café en el puerto|1
+ACAPULCO|Clavadistas que se avientan de La Quebrada|1
+TEPITO|Barrio bravo de la capital|2
+TAXCO|Callecitas empinadas que brillan de plata|2
+PARIS|La ciudad con una torre que era provisional|1
+ROMA|Todos los caminos llevan ahí|1
+EGIPTO|Faraones, gatos y el Nilo|1
+JAPON|Ahí el sol madruga y los trenes no fallan|2
+CHINA|Nos dio la pólvora, el papel y el té|2
+ITALIA|Un país con forma de bota|1
+BRASIL|Samba, Amazonas y cinco estrellas en la playera|1
+VENECIA|Sus calles se recorren en góndola|1
+LONDRES|Té, lluvia y un reloj famoso|1
+VOLADO|¿Águila o sol?|1
+MAGIA|El truco está en la otra mano|1
+SANTO|Tiene su altar y su día en el calendario|1
+ANGEL|En Reforma es dorado y recibe campeonatos|1
+DIABLO|Más sabe por viejo|1
+MILAGRO|Encontrar estacionamiento a la primera|1
+MISA|Domingo, campanas y darse la paz|1
+VELA|Regresa cuando se va la luz|1
+APAGON|De pronto, todo el barrio sale a la calle|1
+NOVIA|Lanza el ramo sin mirar|1
+RAMO|Vuela sobre las solteras|1
+VELO|Tela que esconde la cara más feliz del día|2
+ALTAR|Ahí esperan los novios y las veladoras|2
+ANIVERSARIO|Que no se te olvide, por tu bien|1
+COQUETEO|Reírse de un chiste que no dio risa|3
+CITA|Del dentista o con velas|1
+PIROPO|Mal hecho, da pena; bien hecho, sonroja|2
+CHAPERON|Va a la cita y nadie lo invitó|2
+MATRIMONIO|¿Qué quieres cenar? Lo que tú quieras. Por años|2
+DIVORCIO|Uno se queda con el perro|2
+SOLTERO|En las bodas, lo sientan con los primos|2
+HOGAR|Donde sabes qué escalón rechina|3
+FAMILIA|Un grupo de chat que no puedes abandonar|1
+HERENCIA|La nariz del abuelo, por ejemplo|3
+RETRASO|«Ya voy llegando», dijo desde la cama|2
+PUNTUAL|El único en la fiesta a la hora en que empieza|1
+INSOMNIO|Contar borregos hasta saberte sus nombres|1
+SONAMBULO|Camina sin haber despertado|1
+ANTIFAZ|Solo esconde los ojos, y basta|2
+NIÑERA|Cuida hijos ajenos y negocia la hora de dormir|1
+GENIO|Sale de la lámpara o saca puro diez|1
+SABIO|Entre más aprende, menos presume|3
+TERCO|Ni con pruebas cambia de opinión|1
+TACAÑO|Se le olvida la cartera cada cena|1
+METICHE|¿Y a ti quién te preguntó?|1
+PRESUMIDO|Te cuenta su viaje aunque no preguntes|1
+DISTRAIDO|Guardó el control remoto en el refri|1
+GOLOSO|Ya vio tu postre|1
+TIMIDO|Ensaya la llamada antes de marcar|1
+VALIENTE|Prueba la salsa sin preguntar si pica|1
+COBARDE|Ve la de terror entre los dedos|2
+TRAVIESO|Si está muy callado, ve a revisar|1
+LOCO|Habla solo, baila solo y nadie lo para|1
+ZURDO|Las tijeras no piensan en él|1
+CHAPARRO|No alcanza la repisa, pero nunca pega en el marco|2
+ALTO|Le preguntan si juega basquetbol|2
+CALVO|No gasta en peine|1
+PECAS|Constelaciones en la nariz|1
+LUNAR|Puntito de nacimiento que presume en la mejilla|1
+TATUAJE|Dibujo que mamá no aprobó|1
+MAQUILLAJE|Cuarenta minutos para verse natural|1
+PERFUME|Llegas tú y luego llega tu olor|2
+ESPUMA|Corona de la cerveza y de la tina|3
+BURBUJA|Redonda, brillante y dura tres segundos|1
+ESPONJA|Se bebe toda el agua y luego la exprimen|1
+PLASTICO|La bolsa que vive más que tú|3
+CARTON|El regalo era caro; el gato prefirió esto|3
+VIDRIO|Solo lo notas cuando chocas con él|1
+MADERA|Tócala para no atraer la mala suerte|1
+METAL|El oro lo es, y el rock pesado también|1
+IMAN|Pega recuerdos al refri|1
+BARRO|Negro en Oaxaca, cantarito en Jalisco|2
+TALAVERA|Platos azules que dan miedo usar|3
+CANTARITO|Barro con cítricos, sal y risas|3
+ARTESANIA|Hecha a mano, y luego le regatean|2
+CEMENTO|Los niños escriben su nombre si está fresco|1
+MURO|Lo brincas en la calle y lo lees en redes|3
+TUNEL|Al final hay una luz|1
+POZO|Se le piden deseos, aunque no tenga fondo|2
+TRAMPA|Ver las cartas del otro en el reflejo|3
+CARCEL|Rayas, rejas y mucho tiempo libre|3
+TORRE|La de Pisa no supo quedarse derecha|1
+BALCON|Romeo miraba hacia ahí|1
+SOTANO|Nadie debería bajar, y siempre bajan|1
+BAUL|Mueble con secretos de la bisabuela|2
+LIENZO|Pánico blanco del pintor|3
+PINCEL|Varita con pelos y mucho talento|2
+ACUARELA|Pintura que necesita un vasito de agua|1
+PLASTILINA|Empieza de colores y siempre acaba café|1
+GARABATO|Lo que dibujas en una llamada larga|2
+ESTAMPA|La repetida se cambia en el recreo|1
+ALBUM|Siempre le faltan tres estampas|1
+HISTORIETA|Aquí la gente habla en globos|1
+CARICATURA|Desayuno de sábado frente a la tele|2
+TITERE|Alguien más le mueve los hilos|1
+PINOCHO|Muñeco que nunca podría jugar póker|1
+CENICIENTA|Perdió el zapato y ganó el reino|1
+CAPERUCITA|¡Qué ojos tan grandes tienes!|1
+BELLA|Como linda, pero con más poema|2
+QUIJOTE|Se peleó con molinos y perdió|1
+VILLA|Casa de descanso con jardín y mucho dinero|2
+HIDALGO|Estado de pastes, aguas termales y Tula|2
+JUAREZ|Ciudad fronteriza con El Paso enfrente|2
+AZTECA|Vio un águila y dijo «aquí es»|2
+MAYA|Inventó el cero y calendarios famosos|2
+ZAPOTECA|Construyó Monte Albán|3
+TENOCHTITLAN|Ciudad sobre un lago, hoy Zócalo|2
+AJUA|Grito que remata la ranchera|2
+ORALE|Sirve para admirar, apurar y aceptar|1
+NETA|La pura verdad, pero con confianza|1
+CHIDO|Que está padre, pero más barrio|1
+PADRE|Da la misa, es tu papá o está increíble|1
+CHAMBA|La que te paga la renta y quita los viernes|1
+LANA|Calienta en suéter y falta en la cartera|1
+CHELA|La cerveza, de cariño|1
+CUATE|Camarada o gemelo|1
+CHAVO|Muchacho al que ya casi le sale el bigote|1
+CHAMACO|«¡Ven acá!», le grita su mamá desde la puerta|2
+GUERO|En el mercado todos lo somos, aunque no|2
+CHILANGO|El de la capital, según todos los demás|1
+REGIO|De Monterrey y dueño de un asador|1
+TAPATIA|De Guadalajara, como el jarabe|2
+NORTEÑO|Como el acordeón, las botas y la carne asada|2
+MITOTE|Alboroto por algo que no era para tanto|2
+RELAJO|Lo que arman los primos cuando se juntan|1
+PACHANGA|Fiesta que ya no cupo en la sala|1
+TILICHE|Cosa que no sirve y no tiras|2
+CACHIVACHE|Vive en el clóset «por si algún día»|2
+CHUNCHE|La cosa esa, ¿cómo se llama?|3
+TAMBACHE|Montón de ropa amarrado en una sábana|3
+APAPACHO|Abrazo con alma, del náhuatl|1
+ESCUINCLE|Niño latoso con nombre de perro azteca|2
+TOCAYO|Grita tu nombre y voltea él|1
+COLADO|No lo invitaron, pero ya está en la mesa|2
+GORRON|Siempre llega a la hora de comer|2
+CARNAL|Hermano, aunque sea de otra mamá|1
+CURIOSO|Ya leyó la etiqueta de «no abrir»|3
+ENREDO|Trama de comedia y estado de tus audífonos|3
+LIO|En el que te metes por decir «yo voy»|3
+REGATEO|Deporte nacional del tianguis|1
+PILON|Uno más, por ser buen cliente|3
+MARCHANTE|Así te dicen y así le dices en el mercado|2
+VITRINA|Guarda las copas que nadie puede usar|3
+VAJILLA|La buena solo sale en Navidad|1
+CORCHO|Salta del espumoso y rompe lámparas|1
+COPA|Se alza al brindar y al ganar|1
+BARRA|Ahí el cantinero lo escucha todo|2
+VINO|Mejora con los años, como algunos tíos|1
+TEPACHE|Piña que se fue de fiesta unos días|2
+PULQUE|Bebida babosita de los dioses|1
+MICHELADA|Cerveza con limón, sal y escándalo|1
+AGAVE|Piña del tequila que tarda años|1
+RASPADO|Hielo molido con jarabe de colores|1
+BOMBON|Se dora en la fogata o se cae|1
+MALTEADA|Dos popotes y un enamorado|2
+DONA|Le falta el centro y nadie reclama|1
+PAY|El de limón nunca sobra|1
+WAFLE|Hot cake con cuadrícula|1
+CREPA|Delgadita, francesa y con cajeta|2
+MAZAPAN|Abrirlo sin romperlo: el gran reto|1
+PALANQUETA|Cacahuates presos en caramelo duro|3
+CHAMOY|Dulce, ácido, salado y picosito a la vez|1
+PINOLE|No puedes chiflar y comerlo|2
+EPAZOTE|Hierba que los frijoles agradecen|2
+OREGANO|Se frota entre las palmas sobre el pozole|1
+COMINO|Lo que te importa algo cuando no te importa|3
+PIMIENTA|Hace estornudar a las caricaturas|1
+LAUREL|Hojita que sacas del guiso o corona de César|2
+LENTEJA|Un puñado para el dinero en Año Nuevo|2
+GARBANZO|Bolita del caldo tlalpeño y del humus|2
+COLIFLOR|Brócoli que vio un fantasma|1
+CHICHARO|Verde, redondo y huye del tenedor|1
+CAMOTE|Su carrito silba tristísimo en la noche|1
+MELON|Naranja por dentro, con red por fuera|1
+PERA|Fruta con cadera|1
+DURAZNO|Fruta con piel de terciopelo|1
+CEREZA|La de arriba del pastel|1
+MANDARINA|La pelas y todo el salón se entera|1
+TORONJA|Cítrico amargo de los propósitos de enero|1
+MAMEY|Café por fuera, naranja intenso por dentro|2
+CHIRIMOYA|Verde, escamosa y dulce como natilla|3
+GUANABANA|Fruta verde con picos y pulpa blanca para agua|2
+NUEZ|La ardilla y el chile en nogada la necesitan|1
+NOGADA|Blanca salsa de agosto, con granada encima|1
+GRANADA|Rubíes que se comen|2
+ALMENDRA|Hay ojos muy bonitos con esta forma|2
+CHIA|Semillitas que se atoran en los dientes|1
+`;
+const EN = `
+GUACAMOLE|The bowl everyone at the party hovers around|2
+AVOCADO|Rock hard for five days, perfect for ten minutes|1
+PIZZA|Round food, square box, triangle slices|1
+COFFEE|Do not speak to me until I've had it|1
+TEA|Britain's answer to every crisis|1
+MILK|Leaves a white mustache|1
+BREAD|Ducks shouldn't eat it, but everyone brings some|1
+TOAST|Breakfast that pops up, or a speech at a wedding|1
+BUTTER|Straight from the fridge, it tears your toast apart|2
+CHEESE|Mice in cartoons will risk everything for it|1
+EGG|Was it here before the chicken?|1
+BACON|Its smell is a very effective alarm clock|1
+PANCAKE|The first one always comes out ugly|1
+WAFFLE|Breakfast with built-in syrup pools|1
+SYRUP|The sticky finish on a tall stack|1
+HONEY|Made by thousands of workers who never get paid|1
+JAM|Goes on your toast, or ruins your commute|2
+CEREAL|Dinner when you've given up on dinner|2
+SOUP|Grandma's cure for everything|1
+SALAD|What you order so you can have dessert|1
+TACO|Tilt your head, not the food|1
+BURRITO|A whole meal wrapped up like a newborn|1
+NACHOS|The last ones never have any cheese|2
+SALSA|You can dip it or dance it|1
+SUSHI|Raw fish, rice, and a green paste that bites back|1
+NOODLE|Floats in your soup, or in the pool|2
+PASTA|It's done if it sticks to the wall|2
+SPAGHETTI|Twirl it on a fork and pray for your white shirt|2
+MEATBALL|Round, saucy, and hard to keep on the fork|2
+LASAGNA|Comfort food with several floors|2
+GARLIC|Delicious, unless you're a vampire|1
+ONION|Cut it and you're the one who cries|1
+TOMATO|A fruit pretending to be a vegetable|1
+POTATO|Chips, fries, mash: it can do everything|1
+CARROT|The snowman's nose|1
+CUCUMBER|In the salad, or over your eyes at the spa|1
+PICKLE|It went into the jar as something else|2
+CORN|Butter runs down your chin when you eat it|2
+POPCORN|Gone before the movie starts|1
+PEPPER|Salt's lifelong partner|1
+SALT|Two shakes on the fries, tons in the sea|1
+SUGAR|One lump or two?|1
+CINNAMON|Makes the whole house smell like December|2
+VANILLA|The flavor people call boring and then finish|1
+CHOCOLATE|Melts in your hand, fixes your day|1
+COOKIE|Leave one out for Santa|1
+CAKE|The reason people stay until the singing ends|2
+CUPCAKE|Dessert that doesn't need to be shared|2
+BROWNIE|The corner piece starts arguments|3
+DONUT|The best part of it is missing from the middle|1
+PIE|3.14, but with apples|2
+MUFFIN|An excuse to eat cake at breakfast|2
+CANDY|What strangers hand out on October 31|1
+LOLLIPOP|Candy with a handle, for being brave at the barber|2
+GUM|Chew, blow, pop, regret under the desk|1
+SUNDAE|Sounds like a day off, comes with a cherry|3
+MILKSHAKE|One glass, two straws, first date|2
+LEMONADE|A kid's first business, sold by the cup|1
+LEMON|When life gives you one, you know what to do|1
+LIME|Green, sour, and best friends with tequila|1
+ORANGE|The poets say nothing rhymes with it|1
+APPLE|One a day scares the physician|1
+BANANA|Slippery when dropped in cartoons|1
+GRAPE|Wait long enough and it's wine|1
+RAISIN|It had a juicy youth|3
+CHERRY|The last thing on top|1
+PEACH|Fuzzy, sweet, and a flirty emoji|2
+PEAR|Fruit that sounds like two of something|2
+PLUM|Before it became a prune|2
+MANGO|Delicious, and now it's stuck in all your teeth|2
+PINEAPPLE|Start a fight: put it on a pizza|1
+COCONUT|Falls from palm trees with bad intentions|1
+WATERMELON|Green outside, red inside, seeds everywhere|1
+STRAWBERRY|Wears its seeds on the outside|1
+BLUEBERRY|Small, round, and turns the muffin purple|2
+PEANUT|It's no nut, whatever the jar says|2
+ALMOND|They somehow get milk out of it|2
+WALNUT|Looks like a tiny brain|3
+RICE|Where your wet phone spends the night|1
+BEAN|Jack got a magic one for his cow|1
+CHILI|Texans will fight you about putting beans in it|2
+CURRY|India's gift to cold nights, mild to volcanic|2
+MUSTARD|The yellow one at the hot dog stand|1
+KETCHUP|Nothing, nothing, nothing, then half the bottle|1
+GRAVY|What mashed potatoes swim in|2
+STEAK|Rare, medium, or ruined|1
+SAUSAGE|You don't want to know how it's made|2
+TURKEY|Has every reason to fear November|1
+SHRIMP|Small, pink, and always in a cocktail|2
+LOBSTER|The dinner that comes with a bib and tools|2
+OYSTER|Slurp it, and check for pearls|2
+TUNA|Every cat in the house hears that can open|1
+SALMON|Swims upstream just to start a family|2
+SANDWICH|Lunch between two slices|1
+BAGEL|Breakfast with a hole, best in New York|1
+CROISSANT|Half of it ends up as crumbs on your shirt|2
+PRETZEL|Bread that got itself in a knot|2
+CRACKER|Soup's crunchy sidekick|2
+OATMEAL|Goldilocks would call it porridge|3
+YOGURT|The fruit is at the bottom, so stir|2
+TOFU|Takes on the taste of whoever it's with|2
+MUSHROOM|Pops up overnight after the rain|1
+SPINACH|A cartoon sailor's secret muscle food|2
+BROCCOLI|Tiny trees that kids won't eat|1
+LETTUCE|The crunch in your burger, mostly water|2
+PUMPKIN|Gets a scary face every fall|1
+GINGER|Root in your tea, or your friend with red hair|2
+MINT|Your breath's best friend|1
+BASIL|The green leaf on a Margherita pizza|3
+WINE|Gets better with age, like you|1
+BEER|Cold one with foam on top|1
+CHAMPAGNE|It makes a pop and everybody cheers|1
+TEQUILA|Salt, a shot, lime, questionable decisions|2
+COCKTAIL|A drink with a tiny umbrella|1
+WATER|Two parts H, one part O|1
+ICE|It cracks when you pour the drink on it|2
+JUICE|Comes in a box with a tiny straw|1
+SODA|Shake it and run|1
+SMOOTHIE|Fruit's last ride in the blender|2
+ESPRESSO|Tiny cup, enormous consequences|2
+LATTE|Somebody drew a heart in your foam|2
+SPOON|Soup tool, or a way to cuddle|1
+FORK|Don't put it in the outlet|1
+KNIFE|The sharpest one in the drawer|1
+CHOPSTICKS|Two of these, a lot of patience, and one stabbed roll|2
+PLATE|Spinning one on a stick is a circus job|2
+BOWL|Cereal needs it, fish live in it|1
+MUG|World's Best Dad is printed on it|1
+NAPKIN|Lap protection for messy people|2
+STRAW|The last one broke the camel's back|2
+OVEN|Hansel and Gretel's witch ended up inside|2
+MICROWAVE|Stop it at 0:01 like a bomb expert|1
+FRIDGE|You open it again hoping something changed|1
+FREEZER|Where bread and leftovers go to be forgotten|2
+BLENDER|The loudest thing in the kitchen at 7 a.m.|2
+TOASTER|Its two settings are pale and burnt|1
+KETTLE|It whistles when it's ready|2
+SINK|Where you let the pan soak for three days|2
+SPONGE|It lives by the faucet or under the sea|2
+DISHES|Your turn to do them, allegedly|1
+RECIPE|Grandma's says just a little of everything|1
+APRON|Kiss the cook, it says on the front|2
+CHEF|The tallest hat in the building|1
+WAITER|Asks how everything is when your mouth is full|1
+MENU|You study it for ages and get the usual|1
+TIP|Good advice, or a few bucks on the table|2
+BILL|Everyone goes to the bathroom when it arrives|2
+BUFFET|All you can eat, and then a bit more|1
+PICNIC|Lunch with ants|1
+BARBECUE|Dad's moment of glory, with tongs|2
+LEFTOVERS|Tonight's dinner, tomorrow's lunch, Friday's regret|2
+BREAKFAST|The most important meal, often skipped|1
+LUNCH|There's no such thing as a free one|2
+DINNER|Half the day goes to deciding what it'll be|2
+BRUNCH|Too late for one meal, too early for the other|1
+SNACK|A little something between little somethings|1
+DESSERT|There's a separate stomach for it|1
+DIET|Starts on Monday. Always.|1
+CRUMB|The evidence on your shirt|2
+CRUST|Kids leave this part of the sandwich|2
+FROSTING|The part of the birthday cake you lick off|2
+FONDUE|A pot of melted cheese and long forks|3
+MAYO|Creamy stuff that makes the sandwich slide apart|2
+OMELET|You can't make one without breaking a few|2
+DUMPLING|A little pocket full of joy and steam|2
+RAMEN|Student cuisine: just add hot water|2
+KEBAB|Meat and peppers sharing a stick|2
+BURGER|Bun, patty, bun|1
+FRIES|You said you didn't want any, then ate mine|1
+CHIPS|The bag is half air|1
+MARSHMALLOW|Campfire fluff on a stick|1
+CARAMEL|Sugar that stayed on the stove on purpose|3
+LICORICE|The black candy nobody trades for|3
+SPICY|It says mild. It lied.|2
+CRUNCHY|How cereal stays for about two minutes|2
+BURNT|How the smoke alarm describes your cooking|2
+HUNGRY|Never go grocery shopping like this|1
+THIRSTY|How you wake up after the salty popcorn|2
+CAT|Pushes the glass off the table, looks at you|1
+DOG|The only one truly happy you're home|1
+PUPPY|Chewed your shoe and got away with it|1
+KITTEN|Small claws climbing up your curtains|1
+HAMSTER|Runs all night and gets nowhere|1
+RABBIT|The magician's roommate|1
+MOUSE|It clicks, or it steals the cheese|1
+RAT|He tells everything to the cops|2
+HORSE|The reason cowboys never walk home|1
+PONY|Every kid's most unrealistic birthday wish|2
+DONKEY|Blindfolded kids try to pin its tail back on|2
+COW|It turns grass into ice cream|1
+BULL|Keep him out of the china shop|1
+PIG|The third one built with bricks|1
+SHEEP|Count them until you're asleep|1
+GOAT|Farm animal, or the best of all time|1
+CHICKEN|Lays breakfast before you're even up|1
+ROOSTER|The farm's alarm, with no snooze button|1
+DUCK|Quack!|1
+GOOSE|The bravest bully in any park|2
+SWAN|The ugly duckling, years later|1
+PIGEON|City bird with a taste for statues|1
+SEAGULL|It stole your fries at the beach|1
+PARROT|It repeats what you said about the neighbors|1
+OWL|Who? Who?|1
+EAGLE|Bald but still majestic|1
+CROW|It never forgets your face|3
+FLAMINGO|Pink, and always standing on one leg|1
+PEACOCK|The ultimate show-off at the zoo|2
+PENGUIN|Dressed for a wedding every single day|1
+OSTRICH|Too big to fly, fast enough not to care|2
+BEAR|Sleeps all winter and wakes up hungry|1
+PANDA|Black, white, and busy eating bamboo|1
+KOALA|Sleeps twenty hours and still looks tired|1
+KANGAROO|Has a built-in pocket for the baby|1
+LION|The king who sleeps while she hunts|1
+TIGER|Orange, striped, and not a kitty you can pet|1
+LEOPARD|It can't change its spots|2
+CHEETAH|Zero to sixty in three seconds, with spots|2
+ELEPHANT|In the room, and no one mentions it|1
+GIRAFFE|A sore throat is its worst nightmare|1
+ZEBRA|A horse in pajamas|1
+HIPPO|Looks sleepy in the river. Do not pet.|2
+RHINO|A tank with a horn|2
+CAMEL|The desert's taxi, with one or two bumps|1
+LLAMA|It spits if it doesn't like you|2
+MONKEY|Asks for the banana and steals your phone|1
+GORILLA|Beats its chest to make a point|1
+WOLF|He huffed and he puffed|1
+FOX|Sly, red, and far too interested in the henhouse|2
+DEER|Frozen in the headlights|1
+MOOSE|Canada's biggest traffic hazard|2
+SQUIRREL|Forgets where it buried the nuts|1
+RACCOON|The masked bandit of your trash|1
+SKUNK|Nobody wants to startle this one|2
+HEDGEHOG|A hug from it requires gloves|2
+BEAVER|Nature's engineer, with great teeth|2
+OTTER|Holds hands while it naps so it won't drift off|3
+BAT|Hangs upside down, or hits home runs|1
+SNAKE|All tail and no legs|1
+LIZARD|Drops its tail and runs|2
+CROCODILE|Its tears are famously fake|2
+TURTLE|Carries its house and is never in a rush|1
+FROG|Kiss it just in case he's a prince|1
+DINOSAUR|Huge, loud, and late to hear about the meteor|1
+DRAGON|Guards the gold and breathes fire|1
+UNICORN|A horse with one magical upgrade|1
+SHARK|One fin and the whole beach is empty|1
+WHALE|Biggest singer in the ocean|1
+DOLPHIN|The swimmer who's always smiling|1
+OCTOPUS|Could hug you four times at once|1
+SQUID|Squirts ink and leaves the chat|3
+JELLYFISH|No brain, no bones, still ruins your swim|1
+CRAB|Walks sideways and pinches|1
+STARFISH|Five arms and nothing to hold|2
+GOLDFISH|Won at a fair, lived in a bowl|1
+SEAL|Claps for its own performance|2
+BEE|Small, striped, and very into flowers|1
+WASP|The uninvited one at every picnic|2
+ANT|Carries fifty times its weight, no gym|1
+FLY|It landed right in your soup|1
+MOSQUITO|It waits for you to turn off the light|1
+SPIDER|Eight legs, and it's in your shower|1
+COCKROACH|It would survive the end of the world|2
+BUTTERFLY|Grew wings after one very long nap|1
+MOTH|In a bad relationship with your lamp|2
+LADYBUG|Lands on your finger and you have to make a wish|2
+SNAIL|Leaves a shiny trail and takes all day|1
+WORM|What the early bird gets|1
+FIREFLY|A summer night's tiny flashlight|2
+CATERPILLAR|All legs now, all wings later|2
+TAIL|A dog's mood indicator|2
+PAW|Good boy! Now give me the other one|2
+WHISKER|A cat's built-in measuring tape|3
+FEATHER|Lightest thing ever used to tickle|2
+NEST|Parents feel it when it's empty|2
+CAGE|No bird ever asked for one|2
+LEASH|Shake it and the dog loses its mind|2
+ZOO|Where the kids watch the monkeys, and vice versa|1
+AQUARIUM|Kids press their noses on it to see the fish|1
+FARM|Tractors, barns, and breakfast at five|1
+SUN|Don't look right at it|1
+MOON|Sometimes half, sometimes full, sometimes a no-show|1
+STAR|Point at the brightest one and it's a planet|1
+PLANET|Pluto lost this title|2
+MARS|The red one we keep sending robots to|1
+SATURN|The planet with the best jewelry|2
+EARTH|The third one from the sun, and our address|1
+COMET|Snowball with a tail, back in 76 years|3
+GALAXY|Ours is named after milk|2
+ROCKET|Three, two, one...|1
+ASTRONAUT|Works upside down and drinks from a pouch|2
+ALIEN|Green, big-eyed, and parked over a cornfield|1
+ECLIPSE|Everyone goes outside in silly glasses|2
+SKY|It's the limit|1
+CLOUD|Looks like a bunny, holds all your photos|1
+RAIN|It waits until you've washed the car|1
+RAINBOW|Gold at the end, supposedly|1
+STORM|There's a calm just before it|2
+THUNDER|The dog is under the bed because of it|2
+LIGHTNING|It never strikes twice, they say|2
+SNOW|Closes schools and opens hills|1
+SNOWMAN|He lives in the yard until it warms up|1
+WIND|It turns your umbrella inside out|1
+FOG|Pea soup, but outside|2
+HURRICANE|A storm with a name and one calm eye|2
+TORNADO|A spinning funnel that redecorates the town|2
+EARTHQUAKE|When the lamp moves and nobody touched it|2
+VOLCANO|Popular science project with baking soda|1
+MOUNTAIN|Don't make one out of a molehill|2
+VALLEY|The uncanny kind makes robots creepy|3
+RIVER|Takes the long way to the ocean|2
+LAKE|Nessie lives in one, if you squint|2
+OCEAN|Most of the planet, and we've barely looked|2
+BEACH|You'll find sand from it in March|2
+ISLAND|What three things would you take there?|1
+WAVE|Surf it, or do it to say hi|1
+SAND|It gets everywhere|1
+SHELL|Hold it to your ear and hear the sea|1
+DESERT|Mirages, dunes, and no water for miles|1
+FOREST|You can't see it for the trees|2
+JUNGLE|Tarzan commutes by vine here|1
+TREE|If it falls and no one hears it...|1
+LEAF|Turn over a new one|2
+ROOT|The start of a plant, or of all evil|3
+FLOWER|Bees visit it more often than you do|1
+ROSE|Twelve of them, and he definitely forgot something|1
+SUNFLOWER|Its head follows the light all day|2
+TULIP|Holland's spring celebrity|2
+DAISY|He loves me, he loves me not|1
+CACTUS|The plant for people who kill plants|1
+GRASS|Always greener on the other side|1
+WEED|The plant nobody planted|2
+GARDEN|Gnomes guard it|1
+SEED|Tiny package, free tree|2
+CAVE|The first place we ever hung our art|3
+ROCK|It loses to paper|1
+DIAMOND|Coal that handled the pressure well|1
+GOLD|First place wears it|1
+SILVER|So close, says this medal|1
+FIRE|Cavemen were very excited about it|1
+SMOKE|Where there's this, there's fire|1
+SHADOW|It follows you everywhere and never pays|1
+SPRING|Season of blossoms and sneezing|1
+SUMMER|Three months that feel like three weeks|1
+AUTUMN|Trees drop everything at once|2
+WINTER|Hot drinks and cold toes|1
+WEATHER|What you discuss in elevators|1
+SUNSET|Everyone at the beach takes the same photo|1
+SUNRISE|Seen by bakers, joggers, and partygoers|2
+DAWN|It's always darkest right before it|2
+PUDDLE|Toddlers jump in, adults go around|2
+MUD|Pigs consider it a spa|1
+WATERFALL|The river takes the quick way down|1
+GLACIER|A river that's in no hurry|3
+COMPASS|It always knows where north is|2
+CAMPFIRE|S'mores, songs, and ghost stories|1
+TENT|Nylon house with a zipper for a door|1
+GUITAR|Someone at the party brought one. Oh no.|1
+PIANO|Elegant, shiny, and terrible to get up the stairs|1
+DRUMS|The neighbors' least favorite instrument|1
+VIOLIN|Beautiful after ten years, painful until then|2
+TRUMPET|Three valves and very strong cheeks|2
+FLUTE|Held sideways, played by blowing past it|2
+HARP|The angels' instrument of choice|2
+UKULELE|Four strings and a Hawaiian shirt|2
+SAXOPHONE|Smoky jazz in a golden curve|2
+ACCORDION|You squeeze it and a polka comes out|2
+TAMBOURINE|For the band member who can't play anything|3
+MARACAS|Shake the pair and the rumba gets going|2
+BANJO|Porch music with a twang|3
+BASS|The fish, or the player no one noticed|3
+SINGER|Gets all the attention and arrives last|2
+BAND|Four friends, one van, zero money|1
+CHOIR|Forty people trying to breathe together|2
+ORCHESTRA|One person waves a stick, eighty obey|2
+CONCERT|Your ears are still ringing from it|1
+STAGE|All the world's one, wrote Shakespeare|2
+ENCORE|They left, we clapped, they came back|3
+MICROPHONE|Is this thing on?|1
+KARAOKE|Bad singing, excellent night|1
+LYRICS|You've been singing them wrong for years|2
+CHORUS|The only part everybody knows|1
+MELODY|The bit you can't stop humming|2
+RHYTHM|You either have it or you clap at the wrong time|2
+SONG|Three minutes that can ruin your makeup|2
+ALBUM|Your family photos live here, or ten tracks|2
+PLAYLIST|The modern mixtape|1
+VINYL|Old format that came back cooler|2
+RADIO|It played your song just as you parked|2
+HEADPHONES|The polite way to say leave me alone|1
+SPEAKER|Loud box, or person with a podium|2
+JAZZ|They're making it up, and it works|2
+REGGAE|Jamaica's gift to slow Sundays|2
+OPERA|She dies, but sings about it for ten minutes|2
+WALTZ|One, two, three, one, two, three|2
+TANGO|It takes two|1
+BALLET|Tiptoes, tutus, and serious pain|1
+DISCO|The mirror ball's natural habitat|1
+DANCE|What your feet do before your brain agrees|1
+LULLABY|A song that wants its audience asleep|1
+WHISTLE|It calls the dog, the taxi, and the end of the game|2
+APPLAUSE|The sound of a job well done|2
+MOVIE|Two hours, unless it's a superhero one|2
+CINEMA|Dark room, sticky floor, big screen|1
+TRAILER|Shows every good joke in advance|2
+SEQUEL|The second one, rarely as good|2
+ACTOR|Waits tables between auditions|2
+DIRECTOR|The one who yells cut|1
+VILLAIN|Explains the whole plan, then loses|1
+HERO|Cape optional|1
+SCRIPT|The actors pretend they wrote it|3
+COMEDY|Ends in a wedding, not a funeral|3
+HORROR|Don't go in the basement! She goes.|1
+CARTOON|A coyote falls off a cliff and he's fine|2
+SPOILER|Tell me the ending and we're not friends|1
+THEATER|Break a leg here|2
+CIRCUS|Too many people in one tiny car|1
+CLOWN|Big shoes, red nose, mixed feelings|1
+JUGGLER|Has too many balls in the air|2
+MAGICIAN|Is this your card?|1
+PUPPET|Somebody else's hand is doing the talking|2
+MIME|Trapped in an invisible box|1
+BOOK|It was better than the movie|1
+LIBRARY|Shh!|1
+NOVEL|Everyone says they're writing one|2
+POEM|Short lines, big feelings|1
+COMIC|Boom! Pow! To be continued...|2
+DIARY|Keep out! This means you, little brother|1
+AUTHOR|Name on the spine|2
+CHAPTER|Just one more, you said at midnight|2
+PAGE|You've read the same one four times|3
+BOOKMARK|A receipt usually does this job|2
+FAIRYTALE|Once upon a time...|1
+PAINTING|It's been crooked since you hung it|2
+STATUE|The best player of freeze tag|2
+MUSEUM|Where you nod at things you don't get|2
+SCULPTOR|Removes all the marble that isn't the horse|3
+CRAYON|Art supply that toddlers sometimes eat|1
+PENCIL|It comes with an eraser for a reason|1
+ERASER|It lives to fix your mistakes|1
+SCISSORS|Paper's worst nightmare|1
+GLUE|It sticks to everything but the thing|1
+GLITTER|Use it once, find it forever|1
+STICKER|Fruit wears one for no good reason|2
+CAMERA|It adds ten pounds, they say|1
+SELFIE|Long arm, chin down, click|1
+PHOTO|Say cheese, and please don't blink|1
+FILTER|Nobody's skin looks like that|2
+PHONE|You're probably holding it right now|1
+CHARGER|Borrowed once, never seen again|1
+BATTERY|1% and you're nowhere near home|1
+PASSWORD|Must include a symbol, a number, and your soul|1
+WIFI|First thing guests ask for|1
+ROUTER|Turn it off and on again|2
+SCREEN|It lights up your face at midnight|2
+CRACK|The Liberty Bell's most famous feature|2
+KEYBOARD|QWERTY lives here|1
+LAPTOP|It overheats on your knees|1
+PRINTER|It can smell your deadline|1
+ROBOT|Prove you aren't one: click the traffic lights|1
+EMOJI|A tiny yellow face that says it all|1
+MEME|A joke that's old by Friday|2
+EMAIL|I hope this finds you well|1
+SPAM|A prince wants to send you millions|1
+HASHTAG|It used to be just the pound sign|2
+PODCAST|Two friends who think they're interesting|2
+UPDATE|Remind me tomorrow. And tomorrow.|2
+GLITCH|The game's hero is now stuck inside a wall|3
+HACKER|Movie guy who types fast and says I'm in|2
+VIDEO|You rented one and forgot to rewind it|2
+ALARM|Worst sound in the world, at 6 a.m.|1
+SNOOZE|Five more minutes|1
+REMOTE|It's under the cushion. It always is.|1
+TELEVISION|The sofa faces it in every home|2
+GAME|It's all fun until someone gets hurt|2
+PUZZLE|One thousand pieces, 999 in the box|1
+CHESS|The horse moves in an L|1
+CHECKMATE|Your king has no more plans|2
+DOMINO|Push one and they all go|1
+DICE|Roll them and pray for a six|1
+CARDS|Shuffle, deal, accuse your aunt of cheating|2
+POKER|Your face gives you away|1
+BINGO|Grandma yells it and wins a ham|1
+BLUFF|All in with nothing in your hand|3
+JOKER|The wild one in the deck|2
+TRIVIA|Useless facts that win you a pub quiz|2
+KITE|Go fly one|2
+BALLOON|It ends with a bang or a slow, rude noise|1
+YOYO|It has its ups and downs|1
+TEDDY|The bear who knows all your secrets|2
+DOLL|Why is it looking at me?|2
+SWING|Push me higher!|1
+SLIDE|The ladder is the price of this fun|2
+SEESAW|Never let your friend hop off first|2
+TRAMPOLINE|Backyard bouncing with a net around it|2
+SANDBOX|Castles start in this corner of the park|2
+HOPSCOTCH|Chalk, numbers, and one leg|3
+MARBLES|When you go crazy, you lose them|3
+CRANE|Fold a thousand paper ones and get a wish|2
+MAZE|You've passed this hedge already|2
+CAROUSEL|Painted horses that go around and never arrive|2
+BALL|It always ends up over the neighbor's fence|1
+FOOTBALL|Two sports share this name and both argue|1
+BASKETBALL|It helps to be seven feet tall|1
+BASEBALL|Nine innings and a lot of sunflower seeds|1
+TENNIS|You look left, right, left, right for hours|1
+GOLF|A long walk with tiny holes|1
+BOWLING|Rented shoes and a split|1
+SWIMMING|Exercise where you can't tell you're sweating|2
+SURFING|Ninety percent paddling, ten percent glory|2
+SKIING|An expensive way to fall down a hill|2
+SKATEBOARD|Four wheels and two scraped knees|1
+BICYCLE|Once you learn, you never forget|1
+BOXING|Twelve rounds of ducking|2
+KARATE|White belt, black belt, and a lot of bowing|1
+YOGA|Mostly breathing and looking like a dog|1
+MARATHON|26 miles and a banana at the end|2
+GOAL|The word announcers can hold for a minute|1
+REFEREE|The most insulted person in the stadium|1
+COACH|Draws arrows on a whiteboard and yells|2
+TROPHY|The cup nobody drinks from|1
+MEDAL|Athletes bite it for the photo|1
+TEAM|Everyone high-fives and one person did the work|1
+STADIUM|The wave starts and ends here|2
+LOSER|He buys the next round|2
+WINNER|Holds the cup and thanks Mom|1
+REMATCH|Best of three? OK, best of five?|2
+GYM|Your membership misses you|1
+MUSCLE|Flex it in the mirror when no one's around|2
+SWEAT|The gym's free souvenir|2
+SQUAT|Hard on the thighs, harder on the stairs later|3
+RACE|The tortoise won it|1
+HELMET|Bad for your hair, good for your head|1
+POOL|No running!|1
+GOGGLES|They leave circles around your eyes|2
+DIVING|Ten points for making almost no splash|2
+FISHING|Sitting quietly and lying about the size|1
+HIKING|Walking, but with expensive socks|2
+CAMPING|Paying to sleep on the ground|1
+FLASHLIGHT|Hold it under your chin for the ghost story|1
+HAMMOCK|Easy to get in, comedy to get out|1
+BACKPACK|Every student carries their whole life in one|1
+PARTY|It moved to the kitchen, as always|1
+BIRTHDAY|Yours comes once a year and keeps adding up|1
+CANDLE|Blow it out and don't tell the wish|1
+WISH|Make one when a star falls|1
+GIFT|You shouldn't have! (You should.)|1
+RIBBON|Curl it with the scissors for extra points|3
+SURPRISE|Everyone hides behind the couch|1
+CONFETTI|You'll be sweeping it up until June|2
+PINATA|Hit it until it rains candy|1
+COSTUME|Last-minute bedsheet, two holes|2
+MASK|Half a face, and nobody recognizes the hero|2
+HALLOWEEN|The night the dentist makes his money|1
+CHRISTMAS|Lights on the roof and pine needles in your socks|1
+SANTA|Works one night a year and gets paid in cookies|1
+REINDEER|Works one night in December, then it's all moss|1
+SLEIGH|A vehicle with bells and no wheels|2
+STOCKING|Big sock by the fireplace, stuffed with tiny things|2
+ELF|Short, pointy ears, toy experience|1
+MISTLETOE|Stand under it and pucker up|2
+EASTER|A rabbit hides eggs. Don't ask.|1
+FIREWORKS|Oooh! Aaah! And all the dogs hide|1
+WEDDING|Speeches, cake, and an uncle dancing|1
+BRIDE|She's never late, everyone else is early|1
+GROOM|He's sweating at the altar|2
+BOUQUET|Single friends fight for it in midair|2
+VEIL|You lift it just before the kiss|2
+HONEYMOON|The trip after I do|1
+TUXEDO|Rented by humans, owned by penguins|2
+INVITATION|RSVP by Friday|2
+CARNIVAL|Rio's loudest week|2
+PARADE|Marching bands and candy thrown from trucks|2
+TOMBSTONE|Where RIP is carved, above your dates|2
+HANGOVER|I'm never drinking again|1
+HOME|Where the heart is|1
+HOUSE|At the casino, it always wins|2
+DOOR|Knock knock|1
+DOORBELL|The dog thinks it's always for him|1
+KEY|It's in the other pocket|1
+LOCK|You went back to check it. Twice.|2
+WINDOW|The best seat on the plane|1
+CURTAIN|It falls when the play is over|2
+ROOF|It only needs fixing when it rains|2
+CHIMNEY|Santa's front entrance|1
+STAIRS|The elevator is broken, so take these|1
+ELEVATOR|Pressing the button more doesn't help|1
+BASEMENT|The creakiest stairs in the house go down to it|2
+ATTIC|Ghosts and Christmas boxes share it|2
+GARAGE|Full of everything except the car|1
+KITCHEN|If you can't stand the heat, leave it|1
+BEDROOM|Clean it or you're grounded|2
+BATHROOM|Should have gone before we left the house|1
+SHOWER|The world's best concert hall|1
+BATHTUB|Archimedes yelled Eureka! in one|3
+TOILET|The royal seat of the smallest room|1
+TOWEL|Throw it in when you give up|2
+SOAP|It gets smaller every time you use it|1
+SHAMPOO|Lather, rinse, repeat|1
+TOOTHBRUSH|It sees you first thing every morning|2
+TOOTHPASTE|Someone squeezed it from the middle|1
+MIRROR|Everyone checks their teeth in it|1
+COMB|Useless present for a bald man|2
+RAZOR|Occam had a famous one|3
+DEODORANT|The bus would like you to wear some|1
+PERFUME|Your aunt arrives two minutes after hers|2
+MAKEUP|Cat eyes that don't match, then start over|2
+LIPSTICK|It stays behind on the coffee cup|2
+BED|It's never comfier than on Monday morning|1
+PILLOW|Flip it to the cool side|1
+BLANKET|Someone always steals it at 3 a.m.|1
+MATTRESS|Cash hides under it in old movies|2
+PAJAMAS|The dress code for working from home|1
+DREAM|You were there, but it wasn't really you|1
+NIGHTMARE|You're at school and you forgot your pants|2
+SNORE|I don't do that! Yes, you do. I recorded it.|1
+NAP|Twenty minutes, they said. It's dark now.|1
+INSOMNIA|3 a.m. and you remember 2009|2
+COUCH|Sleep here if you two are fighting|1
+CUSHION|Coins and crumbs hide beneath it|2
+CHAIR|Where the not-quite-dirty clothes live|1
+TABLE|Get your elbows off it|1
+LAMP|Rub it and get three wishes|1
+RUG|Sweep the problem under it|2
+SHELF|Books live on it, and so does dust|1
+CLOSET|Monsters live here after bedtime|1
+HANGER|Closet resident with a hook for a head|2
+DRAWER|Every kitchen has one full of junk|2
+VACUUM|The cat's sworn enemy|1
+BROOM|A witch's economy seat|1
+MOP|Stick body, long wet hair|1
+BUCKET|Kick it and that's the end of you|2
+TRASH|One man's is another man's treasure|1
+LAUNDRY|The pile that never ends|1
+SOCK|The dryer eats exactly one|1
+IRON|Press the shirt, or pump it|2
+HAMMER|To it, everything looks like a nail|1
+NAIL|Hit it on the head|2
+SCREW|Three left over after building the bed|2
+LADDER|Walking under it brings bad luck|1
+DRILL|The neighbor's Sunday at 8 a.m.|2
+PAINT|Watching it dry is the world's dullest hobby|2
+TAPE|You've lost the end of it again|2
+ROPE|Both teams pull it at the picnic|2
+NEEDLE|Good luck finding it in a haystack|1
+BUTTON|The one on your jeans gives up after lunch|1
+ZIPPER|Check yours, a kind stranger whispers|2
+POCKET|Women's jeans pretend to have one|1
+SHIRT|He'd give you the one off his back|2
+PANTS|You put them on one leg at a time|1
+JEANS|Blue, and best when falling apart|1
+SKIRT|A breeze is its natural enemy|2
+DRESS|Yes! And it has pockets!|1
+SWEATER|Itchy gift knitted with love|1
+JACKET|Take one, it gets chilly later|1
+SCARF|Knitted hug for your neck|1
+GLOVE|It always loses its twin by February|2
+MITTEN|The thumb gets its own room in it|3
+HAT|The rabbit comes out of it|1
+CAP|Worn backwards by people on skateboards|2
+CROWN|Very heavy hat, comes with a country|1
+BELT|One more hole after the holidays|1
+TIE|The gift Dad gets every June|1
+BOOT|Cowboy footwear with a spur on it|1
+SANDAL|Please, not with socks|1
+SLIPPER|Only one foot in the kingdom fit it|2
+HEEL|Achilles had a weak one|2
+SNEAKERS|So white nobody can step near you|2
+SHOELACE|Bunny ears, through the loop, pull|1
+BIKINI|The smallest thing in the suitcase|2
+UNDERWEAR|Mom says it must be clean, in case of an accident|1
+SUNGLASSES|Cool indoors only if you're famous|1
+GLASSES|You've looked everywhere. They're on your head.|1
+UMBRELLA|You bring it, so it doesn't rain|1
+WALLET|It gets thin right after payday|1
+PURSE|Somewhere at the bottom is a pen|2
+RING|He hid it in the dessert. Please don't swallow!|1
+NECKLACE|Impossible to untangle and worth it|2
+EARRING|Losing one makes the other useless|2
+WATCH|It tells you you're late, from your wrist|1
+CLOCK|It ticks loudest when you can't sleep|1
+TATTOO|You were nineteen, and it's misspelled|1
+WIG|Hold onto it when the wind blows|2
+BEARD|Kids tug Santa's to check|1
+MUSTACHE|A handlebar you don't steer with|2
+HAIRCUT|Just a trim, you said. Oh.|1
+CURLS|Humidity decides what they do today|2
+BALD|Saves a fortune on shampoo|1
+DANDRUFF|Snow that falls on dark shirts|3
+WRINKLE|A souvenir from years of laughing|2
+FRECKLE|A tiny dot the sun put on your nose|2
+DIMPLE|A dent in the cheek that wins hearts|3
+PIMPLE|Shows up the day before the photo|1
+SUNBURN|You look like a lobster, and you can't lie down|1
+EYE|Beauty is in the beholder's|1
+NOSE|Glasses sit on it and colds live in it|1
+MOUTH|Don't talk with it full|1
+EAR|Advice goes in one and out the other|1
+TOOTH|Put it under the pillow for cash|1
+TONGUE|Nobody can lick their elbow with it|2
+CHIN|Keep it up!|2
+ELBOW|Bump it and your whole arm buzzes|2
+KNEE|Get down on one and ask|1
+SHOULDER|Lean on a friend's|2
+FINGER|Don't point it at people|1
+THUMB|It hitchhikes, and it likes your post|1
+TOE|It finds the furniture in the dark|1
+FOOT|You put it in your mouth when you misspeak|1
+HAND|Ask for hers in marriage|2
+BELLY|Laughs shake it, tacos grow it|3
+STOMACH|It growls during the quiet part|1
+HEART|Wear it on your sleeve|1
+BRAIN|It only remembers the lyrics, not the exam|1
+BONE|The dog buried it somewhere|1
+SKELETON|Everyone has one in the closet|1
+SKULL|The pirate flag's smiling face|1
+BLOOD|Thicker than water|1
+SKIN|Beauty only goes this deep|2
+TEAR|It rolls down your cheek at weddings|2
+SNEEZE|Bless you!|1
+HICCUPS|Hold your breath, or let me scare you|1
+BURP|A compliment to the chef in some homes|1
+YAWN|Reading this clue might make you do it|1
+COUGH|It attacks in the silent part of the concert|2
+ITCH|Just out of reach in the middle of your back|2
+TICKLE|Torture that makes you laugh|1
+SHIVER|What your body does instead of a jacket|3
+GOOSEBUMPS|Your arms liked that song|2
+FEVER|Mom detects it with the back of her hand|2
+HEADACHE|The neighbor's drum lessons give you one|2
+VITAMIN|The sun gives you D|2
+PILL|The dog eats the cheese and spits this out|2
+BANDAGE|Peel it fast. Ready? One, two...|2
+CAST|Friends sign it while your arm heals|2
+DOCTOR|Say aaah|1
+DENTIST|Asks questions with both hands in your mouth|1
+NURSE|This won't hurt a bit, she says|1
+HOSPITAL|Fruit gelatin and gowns open at the back|2
+AMBULANCE|Everyone moves over for it|1
+CRUTCH|You get very fast on these by week two|3
+VACCINE|A sore arm now, no drama later|2
+VIRUS|Infects you or your computer|1
+MOM|Ask her first. Dad says ask her.|1
+DAD|Fell asleep watching the game. He's just resting his eyes|1
+GRANDMA|You look thin, she says, serving seconds|1
+GRANDPA|He walked to school uphill, both ways|1
+BROTHER|He read your diary and has no regrets|1
+SISTER|She borrowed it without asking|1
+TWIN|They blame the other one, and it works|1
+COUSIN|Your first friend, by family arrangement|2
+UNCLE|Pulls a coin from behind your ear|1
+AUNT|She pinches your cheek and says you've grown|1
+NEPHEW|Your sibling's little boy, and your excuse to play|2
+BABY|Eats, sleeps, screams, and everyone adores it|1
+DIAPER|The smell says it's your turn|1
+STROLLER|Push it until the crying stops|2
+CRADLE|Baby's first bed, and it rocks|2
+TEENAGER|Lives with you, communicates in grunts|2
+ORPHAN|The start of almost every superhero|3
+STEPMOTHER|Cinderella had a terrible one|2
+FAMILY|You don't get to choose them|1
+FRIEND|Helps you move and accepts pizza as payment|1
+ENEMY|The villain in your story, and you're in theirs|1
+NEIGHBOR|He mows at seven on Sundays|1
+ROOMMATE|Who ate my yogurt? It was him.|1
+STRANGER|Mom said never talk to one|1
+GUEST|Like fish, this one starts to smell in three days|2
+LOVE|Makes smart people send very long messages|1
+KISS|It woke Sleeping Beauty|1
+HUG|Arms around, squeeze, hold for three seconds|1
+CRUSH|Your voice goes weird when they walk in|1
+DATE|Dinner, a movie, and spinach in your teeth|2
+ROMANCE|Candles, violins, and nobody checking a phone|2
+BOYFRIEND|His hoodie is now your hoodie|2
+HUSBAND|He can't find it. It's right in front of him.|1
+WIFE|Happy her, happy life|1
+DIVORCE|Who gets the dog?|2
+BREAKUP|It's not you, it's me|1
+JEALOUS|And who is she?|2
+CUPID|A baby with wings and bad aim|1
+VALENTINE|Will you be mine?|2
+HAPPY|How the dog feels about the word walk|1
+SAD|How you feel when the series ends|2
+ANGRY|Counting to ten isn't helping|1
+TIRED|A walk to the fridge is too far|2
+BORED|Are we there yet? I spy...|2
+SCARED|Checking behind the shower curtain|2
+SHY|Hides behind Mom's leg|1
+BRAVE|Afraid, but doing it anyway|1
+LAZY|The remote is far, so this channel is fine|1
+NERVOUS|Sweaty palms and bad jokes|2
+PROUD|Mom with your drawing on the fridge|2
+LONELY|One ticket, one popcorn, two empty seats|2
+CLUMSY|Always apologizing to the furniture|2
+GRUMPY|How you are before breakfast, don't deny it|1
+SLEEPY|Why your eyes close in the Monday meeting|2
+STUBBORN|No, I'm not. No, I'm NOT.|2
+CURIOUS|The cat was this, and look what happened|2
+GREEDY|He took the last slice, and the one before|2
+PATIENCE|It's a virtue. Hurry up and get some.|1
+PANIC|You pat your pockets: no phone|1
+STRESS|Squeeze the little foam ball|2
+SHAME|Fool me twice, and it's on me|3
+GUILT|The dog's face next to the torn pillow|2
+HOPE|Last thing left in Pandora's box|2
+FAITH|It can move mountains|2
+LUCK|Beginners have plenty of it|1
+KARMA|It comes back around|1
+REGRET|You, looking at that 2 a.m. text|2
+SECRET|I told only one person, I swear|1
+LIE|I have read and agree to the terms|2
+TRUTH|Or dare?|1
+PROMISE|Seal it with a pinky|1
+GOSSIP|It starts with promise you won't tell|1
+RUMOR|A whisper that grew legs|2
+EXCUSE|Traffic was crazy|2
+APOLOGY|I'm sorry you feel that way isn't one|2
+ADVICE|Free, and worth every penny|2
+JOKE|If you have to explain it, it's dead|1
+PUN|The lowest form of wit, and Dad's favorite|2
+PRANK|A bucket balanced over the door|1
+SARCASM|Oh, great. Another meeting.|2
+LAUGH|The best medicine|1
+SMILE|Free, contagious, and looks good on you|1
+WINK|Half a blink, twice the meaning|2
+FROWN|Turn it upside down|2
+WHISPER|You lean in to hear it|2
+SCREAM|What you do on the big drop|2
+SILENCE|It's golden, and suspicious with kids around|1
+ECHO|The canyon always gets the last word|1
+NICKNAME|Your friends picked it and now it's forever|1
+MEMORY|Elephants are famous for theirs|1
+NOSTALGIA|Everything was better when you were ten|3
+WISDOM|The teeth that show up late are named for it|2
+GENIUS|One percent inspiration, the rest is sweat|2
+SCHOOL|Where you learned the mitochondria thing|1
+TEACHER|The bell doesn't dismiss you, I do|1
+STUDENT|Gets a discount and no sleep|1
+HOMEWORK|The dog ate it|1
+EXAM|You studied everything except what's on it|1
+CHALK|It squeaks on the board and gives you chills|2
+DESK|Names are carved on it, gum is under it|2
+RECESS|Best subject in elementary school|2
+BULLY|The playground tough guy who's scared of his mom|1
+DETENTION|Staying after class, and not by choice|3
+GRADUATION|Everyone throws their hat in the air|1
+DIPLOMA|Rolled-up proof of four years|2
+MATH|Half the class is asking when they'll ever use it|1
+ALGEBRA|X is missing again, please find it|2
+HISTORY|It repeats itself, and so does the teacher|1
+SCIENCE|Lab coats, hypotheses, and small explosions|2
+GRAVITY|The reason your toast hits the floor|2
+ALPHABET|Kids sing it to the tune of Twinkle Twinkle|1
+COMMA|A tiny pause with a tail|2
+QUESTION|There are no stupid ones, supposedly|2
+ANSWER|It's at the back of the math book|3
+MISTAKE|Undo, undo, undo|2
+WORK|It gets in the way of the weekend|1
+JOB|You need experience to get one, and vice versa|1
+BOSS|Got a minute? It's never good.|1
+OFFICE|Free coffee and somebody's loud keyboard|1
+MEETING|It could have been an email|1
+DEADLINE|It was yesterday|1
+SALARY|It looked bigger before taxes|2
+RAISE|You practiced asking for it in the shower|2
+INTERVIEW|My biggest weakness? I work too hard.|1
+RESUME|Fluent in Spanish, it claims|2
+STAPLER|It jams right as you turn in the report|2
+MONDAY|The week's least popular resident|1
+FRIDAY|Even the boss smiles today|1
+WEEKEND|Two days that feel like two hours|1
+HOLIDAY|Nobody works, everybody cooks|2
+VACATION|You need another one to recover from it|1
+RETIREMENT|Every day becomes Saturday|2
+BIRTH|Day one for everybody|2
+TODAY|It was tomorrow when you promised to do it|2
+TOMORROW|The busiest day of the year|1
+YESTERDAY|The homework was due then|2
+MIDNIGHT|The carriage turns back into a pumpkin|1
+MINUTE|I'll be ready in one (I won't)|2
+CALENDAR|It hangs on the wall with its days numbered|2
+MONEY|It can't buy happiness, but try me|1
+COIN|Heads or tails?|1
+PENNY|One for your thoughts|1
+DOLLAR|George Washington's on it|1
+BANK|They tie the pen to the desk|2
+LOTTERY|If I win it, you'll never see me here again|1
+DEBT|It grows when you don't look at it|2
+TAXES|Every April, the country hunts for receipts|1
+BARGAIN|You didn't need it, but look at the price!|2
+RECEIPT|As long as your arm, for one pack of gum|2
+MARKET|Tomatoes by the pound and a man shouting prices|2
+CASHIER|Asks if you found everything OK|1
+COUPON|It expired yesterday, naturally|1
+BUTCHER|Knows your steak and your Sunday plans|3
+BAKER|Gets up at four so you have warm rolls|2
+FARMER|Up before the rooster|2
+PLUMBER|Comes sometime between 8 and 6|2
+CARPENTER|Measures twice, cuts once|2
+MECHANIC|Sucks air through his teeth: this'll cost you|2
+PILOT|This is your captain speaking|1
+SAILOR|Swabs the deck and ties a mean knot|2
+SOLDIER|Left, right, left|2
+POLICE|Do you know how fast you were going?|1
+DETECTIVE|It was the butler. It's always the butler.|1
+THIEF|It takes one to catch one|2
+JUDGE|Order in the court!|1
+LAWYER|My client has no comment|1
+PRISON|Bars, stripes, and a lot of free time|3
+FIREFIGHTER|Rescues cats and slides down a pole|1
+SPY|Trench coat, newspaper with two eye holes|2
+BARBER|He knows all the gossip and your neckline|2
+LIFEGUARD|Red swimsuit, tall chair, whistle|1
+BABYSITTER|The kids were angels, she lies|2
+MODEL|Walks for a living and doesn't smile|2
+SCIENTIST|Wild hair and bubbling test tubes, in movies|2
+INVENTOR|Someone with a garage and a crazy idea|2
+PRESIDENT|Lives in the White House, temporarily|1
+KING|Wears a crown and moves one square at a time|1
+QUEEN|Chess's most powerful woman|1
+PRINCE|He found one shoe and searched the kingdom|1
+PRINCESS|A pea ruined her night|1
+KNIGHT|Shining armor and terrible itching|1
+CASTLE|Needs a moat, a dragon, or some sand|1
+SWORD|The pen is mightier|1
+PIRATE|Arrr!|1
+TREASURE|X marks the spot|1
+MAP|Impossible to fold back|1
+VAMPIRE|Needs an invitation and hates mirrors|1
+ZOMBIE|Braaaains...|1
+GHOST|Boo!|1
+WITCH|Her house is made of candy|1
+WIZARD|Pointy hat, long beard, and a wand|2
+MERMAID|Half girl, half fish, all hair|1
+GIANT|Ducks under every door in town|1
+MONSTER|It lives under the bed|1
+WEREWOLF|Very hairy once a month|1
+MUMMY|Egypt's best-wrapped resident|1
+FAIRY|She collects teeth and pays cash|1
+GENIE|Your wish is my command|1
+ANGEL|The one on your good shoulder|1
+DEVIL|He wears horns and is in the details|1
+CAR|The kids fight over its front seat|1
+TAXI|Everywhere until it starts raining|1
+BUS|None for an hour, then three at once|1
+TRAIN|It leaves the second you reach the platform|1
+SUBWAY|Nobody makes eye contact down here|2
+PLANE|The crying baby on it always sits behind you|1
+AIRPORT|Beer at 7 a.m. is normal here|1
+HELICOPTER|It hovers, and so do some parents|2
+SHIP|It has sailed|2
+BOAT|Don't rock it|1
+SUBMARINE|A boat that sinks on purpose|1
+CANOE|Two paddlers, one argument, going in circles|2
+ANCHOR|It holds the ship, or reads the news|2
+LIGHTHOUSE|Tall, lonely, and winks at sailors|2
+HARBOR|Parking lot for boats|2
+BRIDGE|Cross it when you come to it|1
+TUNNEL|There's light at the end of it|1
+ROAD|All of them lead to Rome|1
+HIGHWAY|My way or this|2
+STREET|Look both ways before you cross it|1
+CORNER|Meet me there, by the traffic light|2
+TRAFFIC|The reason you're late, allegedly|1
+PARKING|Three laps around the block to find some|2
+WHEEL|The shopping cart always has a bad one|1
+TIRE|It goes flat in the rain, at night|2
+ENGINE|It makes a funny noise until the mechanic listens|2
+BRAKE|The passenger keeps stepping on an imaginary one|2
+SEATBELT|Click it before you start|2
+GASOLINE|It goes up on the news and never comes down|2
+TRUCK|Kids pump their fist so it'll honk|2
+TRACTOR|Slowest thing on a country road|2
+MOTORCYCLE|Midlife crisis on two wheels|1
+SCOOTER|The sidewalk's electric menace|2
+TICKET|You were only parked there for two minutes|1
+PASSPORT|Your worst photo, seen by officers worldwide|1
+SUITCASE|Sit on it to close it|1
+LUGGAGE|You're in Paris, and it's in Denver|1
+HOTEL|They fold the end of the toilet paper|2
+PILLOWCASE|It does the trick for trick-or-treating|3
+LOBBY|Meet me downstairs, by the fake plants|3
+TOURIST|Socks, sandals, and a map upside down|1
+SOUVENIR|A magnet nobody asked for|1
+POSTCARD|It gets home a week after you do|1
+STAMP|It sticks in a corner and travels the world|2
+LETTER|The mail carrier brings one, if you're lucky|2
+ENVELOPE|Lick it and seal it|2
+TURBULENCE|The pilot calls it a few little bumps|3
+PARACHUTE|If it doesn't open, you can't complain|1
+PARIS|City of love, lights, and expensive coffee|1
+ROME|It wasn't built in a day|1
+LONDON|Red buses, gray skies, and a very famous clock|1
+VENICE|The streets are flooded, on purpose|2
+TOKYO|Packed trains, neon nights, and sushi for breakfast|2
+EGYPT|Cats and triangles were a big deal here|2
+MEXICO|Home of mole, mariachi, and the taco|1
+BRAZIL|Samba, beaches, and a giant statue over Rio|1
+SPAIN|Dinner at ten, party at two|2
+ITALY|A country shaped like a boot|1
+JAPAN|The trains apologize for being a minute late|2
+CHINA|It has a very long wall|1
+INDIA|It gave us the Taj Mahal, chess, and chai|1
+CANADA|Sorry, eh?|1
+ICELAND|It's green, and Greenland's the cold one|3
+AUSTRALIA|Everything here wants to bite you|1
+HAWAII|They hang flowers on you when you land|2
+PYRAMID|A very large tomb with a point|1
+SPHINX|Lion body, human head, lost nose|3
+PALACE|Buckingham is one, with 775 rooms|2
+CITY|The country mouse didn't care for it|3
+VILLAGE|It takes one to raise a child|2
+PARK|Ducks, benches, joggers|2
+BENCH|Park seat where old men feed the pigeons|1
+FOUNTAIN|Make a wish and toss in a coin|1
+CHURCH|Bells on top, quiet inside|1
+TOWER|Rapunzel let down her hair from it|1
+SKYSCRAPER|So tall your ears pop in the elevator|2
+WALL|It holds up the roof and your posters|1
+FENCE|Undecided people sit on it|2
+FLAG|They planted one on the moon|2
+BORDER|Anything to declare?|3
+WAR|Nobody really wins one|2
+PEACE|Two fingers in a V|1
+FREEDOM|The Statue of Liberty's whole message|2
+ALONE|How you sing your very best|1
+BANDIT|He covers his nose, then robs the stagecoach|3
+COWBOY|He rides off into the sunset|1
+SHERIFF|Tin star, big hat, small town|1
+NINJA|You didn't see him. That's the point.|1
+SAMURAI|Japanese warrior with a code and a topknot|2
+GLADIATOR|He fought lions while the crowd had snacks|2
+CAVEMAN|He hunts mammoths and speaks in grunts|2
+VIKING|Norse sailor with a longship and no manners|2
+ROYALTY|They wave with just the wrist|3
+BUTLER|He did it|2
+GARDENER|He gives the hedges a haircut|2
+TAILOR|The brave little one got seven with one blow|3
+MILLIONAIRE|Seven figures, and still splits the bill|2
+CELEBRITY|They're shorter in person|2
+FAN|It blows air, or asks for an autograph|2
+PAPARAZZI|They hide in bushes with long lenses|2
+AUTOGRAPH|An illegible scribble you frame|2
+RED|Stop!|1
+BLUE|The color of jeans, oceans, and slow music|2
+GREEN|The color of envy and of go|1
+YELLOW|The traffic light that means speed up|2
+PURPLE|Grape candy tastes like this|2
+PINK|Flamingos turn this color from eating shrimp|1
+BLACK|Goes with everything, especially more of it|2
+WHITE|Don't wear it to her wedding|1
+BROWN|All the paints mixed together|2
+ZERO|Divide by it and the calculator panics|1
+ONE|How many cookies you said you'd have|1
+TWO|This many is company|2
+SEVEN|Dwarfs, deadly sins, and days in a week|1
+THIRTEEN|The number hotels skip|1
+HUNDRED|Candles on a very serious birthday cake|2
+MILLION|You're one in a ___|1
+DOZEN|Twelve, or thirteen if the baker likes you|1
+CIRCLE|The easiest shape to draw badly|2
+TRIANGLE|Three sides, or the easiest job in the orchestra|2
+SQUARE|Four equal sides and no sense of fun|2
+ARROW|It points, or Robin Hood shoots it|1
+MAGNET|It holds your kid's art on the fridge|1
+MAGIC|Abracadabra!|1
+POTION|Drink me, and something goes wrong|2
+CURSE|Don't open the tomb or you'll get one|2
+CLOVER|Four leaves or it doesn't count|1
+HORSESHOE|Hang it with the ends up for luck|2
+HOROSCOPE|Today you will make an important decision|1
+TAROT|She flips the Death card: don't worry!|3
+LIBRA|Zodiac's scales, still deciding|3
+LEO|The sign that assumes this is about them|2
+SCORPIO|The star sign with the sting|2
+DESTINY|Written in the stars, they say|2
+MYSTERY|Where the other sock went|3
+CLUE|You're reading one|1
+RIDDLE|Don't tell me... wait... okay, tell me|1
+ENIGMA|Mona Lisa's smile, in one fancy word|3
+MOSAIC|Broken tiles that became a picture|3
+SHORTCUT|It added forty minutes to the trip|1
+LABYRINTH|The Minotaur's home address|3
+TRAP|It's too quiet. I think this is one.|3
+BOMB|Red wire or blue wire?|1
+CANNON|In the circus, a human gets shot out of it|2
+SHIELD|Goes with a sword, if you like being alive|2
+ARMOR|Chafes, clanks, and saves your life|3
+ROBE|Hotel guests are tempted to steal it|3
+SAUNA|Sitting in a wooden box, paying to melt|2
+MASSAGE|A stranger finds a knot you didn't know about|2
+SPA|Slices of cucumber, whale sounds, a robe|2
+ALTITUDE|It makes the stairs in La Paz feel endless|3
+HEIGHT|You lie about it by an inch|2
+WEIGHT|The scale is obviously broken|3
+BALANCE|Tightrope walkers can't afford to lose it|2
+SPEED|Cops measure it from behind a billboard|2
+SLOW|How the clock moves at 4:45 on a Friday|2
+LATE|On my way! (Still in the shower)|1
+EARLY|First at the party, helping with the chairs|3
+LOST|We passed that tree already. We're this.|2
+FULL|Me before seeing the dessert cart|2
+EMPTY|Who puts the milk carton back like this?|2
+BROKEN|If it isn't, don't fix it|1
+STICKY|Movie floor, kids' hands, melted candy|2
+SLIPPERY|Like an eel in the shower|2
+NAKED|The emperor with his new clothes|2
+INVISIBLE|The best superpower for a shy person|2
+TELEPATHY|You know what I'm thinking. Yes, that.|3
+TIME|It flies when you're having fun|1
+FUTURE|Like tomorrow, but with flying cars|2
+PAST|Your ex belongs there|2
+LIFE|No manual, no practice round, worth it anyway|1
+DEATH|The Grim Reaper's whole career|2
+`;
+const read = t => t.trim().split('\n').map(l => { const [w, c, n] = l.split('|'); return [w, c, +n]; });
+const Bank = { es: read(ES), en: read(EN) };
+if (typeof module !== 'undefined' && module.exports) module.exports = Bank; else root.Bank = Bank;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>
+/* Tripalabra: playing alone. Chooses words that cross well from the bank (bank.js), gives them the colors of an
+   imaginary group and runs them as a race of one, with the same rules and the same boards as with friends.
+   No DOM and no network: its Net goes nowhere. -> window.Solo, and module.exports under Node.
+     Solo.make(game, size, {lang, recent, random}) -> {words: [{id,text,clue,author,color}], grid}
+     Solo.start(game, size, {lang, color}), Solo.resume(), Solo.saved(), Solo.best(game, size), Solo.live
+     Solo.over(Game) -> the same Game for the screens, that talks to the game being played alone while there is one */
+(function (root) {
+'use strict';
+const node = typeof module !== 'undefined' && module.exports, Game = node ? require('./game.js') : root.Game, Grid = node ? require('./grid.js') : root.Grid, Soup = node ? require('./soup.js') : root.Soup, Bank = node ? require('./bank.js') : root.Bank;
+const SIZES = [9, 15, 24], MEMORY = 30, PER = 3;      // words, games without repeating a word, words per color
+// How a set is chosen. max: longest word. pool: how many words are looked at for each one used. tries: layouts compared.
+// long: how much a word of seven letters or more is wanted. often: how much each level (1 easy, 3 hard) is wanted. wide, tall: the biggest grid that is taken without looking for another.
+const HOW = {
+  9: { max: 8, pool: 3, tries: 6, often: [6, 2, .5], long: .5, wide: 8, tall: 10 },
+  15: { max: 9, pool: 3, tries: 6, often: [4, 3, 1], long: .4, wide: 10, tall: 13 },
+  24: { max: 10, pool: 2.4, tries: 4, often: [3, 3, 2], long: .25, wide: 13, tall: 16 }
+};
+const plain = s => s.toUpperCase().normalize('NFD').replace(/Ñ/g, 'Ñ').replace(/[̀-ͯ]/g, '');
+const back = s => [...s].reverse().join('');
+const facts = new Map();
+const wordsOf = clue => { if (!facts.has(clue)) facts.set(clue, plain(clue).match(/[A-ZÑ]+/g) || []); return facts.get(clue); };
+// Two words that cannot be in the same game: one inside the other, almost the same, or one in the clue of the other.
+function clash(a, b) {
+  const x = a[0], y = b[0]; if (x.includes(y) || y.includes(x) || x.includes(back(y)) || y.includes(back(x))) return true;
+  const n = Math.min(x.length, y.length); let k = 0; while (k < n && x[k] === y[k]) k++; if (k > 3 && k >= n - 2 || k > 2 && k >= n - 1) return true;
+  const said = (w, clue) => wordsOf(clue).some(t => t === w || t.startsWith(w) && t.length - w.length < 3 || t.length > 3 && w.startsWith(t) && w.length - t.length < 3);
+  return said(x, b[1]) || said(y, a[1]);
+}
+const any = (list, rnd) => list[Math.floor(rnd() * list.length)];
+function shuffle(l, rnd) { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }
+
+// n words: each new one is the one of a few that shares most letters with those already there.
+function choose(list, n, how, rnd) {
+  const pool = [], left = list.filter(w => w[0].length <= how.max), want = Math.min(left.length, Math.round(n * how.pool) + 8);
+  const weight = w => how.often[w[2] - 1] * (w[0].length > 6 ? how.long : 1);
+  shuffle(left, rnd); for (let turn = 0; pool.length < want && left.length; turn++) { const i = turn % left.length; if (turn > 4000 || rnd() * 6 < weight(left[i])) pool.push(left.splice(i, 1)[0]); }
+  const out = [], seen = {}; let all = 0;
+  const add = w => { out.push(w); for (const c of new Set(w[0])) seen[c] = (seen[c] || 0) + 1; all++; };
+  while (out.length < n) {
+    let best = null, top = -1;
+    for (const w of pool) {
+      if (out.some(o => o === w || clash(o, w))) continue;
+      let v = rnd() * .3 - w[0].length * .02; for (const c of w[0]) v += all ? (seen[c] || 0) / all / w[0].length : 0;
+      if (v > top) { top = v; best = w; }
+    }
+    if (!best) return null;
+    add(best);
+  }
+  return out;
+}
+// How good a layout is for a phone: the size of its cells, then the paper it takes.
+const cost = g => Math.max(g.w / 4, g.h / 4.2) * 40 + g.w * g.h / 4 + (g.islands > 1 ? 1e4 : 0);
+
+// Three words per color, and as few crossings as can be between two of the same color: there the third ink is seen.
+function paint(entries, groups, rnd) {
+  const cells = new Map(), near = {}; entries.forEach(e => { near[e.id] = new Set(); });
+  if (entries[0].dir === 'a' || entries[0].dir === 'd') entries.forEach(e => [...e.text].forEach((_, i) => { const k = e.dir === 'a' ? `${e.x + i},${e.y}` : `${e.x},${e.y + i}`, o = cells.get(k); if (o) { near[o].add(e.id); near[e.id].add(o); } cells.set(k, e.id); }));
+  const ids = shuffle(entries.map(e => e.id), rnd), of = {}; ids.forEach((id, i) => { of[id] = i % groups; });
+  const bad = (id, g) => [...near[id]].filter(o => of[o] === g).length;
+  for (let round = 0; round < 6; round++) for (const a of ids) for (const b of ids) if (of[a] !== of[b]) {
+    const A = of[a], B = of[b], was = bad(a, A) + bad(b, B); if (!was) continue;
+    of[a] = B; of[b] = A; if (bad(a, B) + bad(b, A) >= was) { of[a] = A; of[b] = B; }
+  }
+  return of;
+}
+
+function make(game, size, { lang = 'es', recent = [], random = Math.random } = {}) {
+  const how = HOW[size], bank = Bank[lang] || Bank.es; let used = new Set(recent.flat()), best = null;
+  for (let i = 0, k = 0; k < how.tries && i < 40; i++) {
+    const open = bank.filter(w => !used.has(w[0])), set = choose(open, size, how, random);
+    if (!set) continue;
+    k++;
+    const words = set.map((w, j) => ({ id: 'w' + j, text: w[0] })), seed = 1 + Math.floor(random() * 2147483646); let g;
+    try { g = game === 'soup' ? Soup.build(words, seed, lang) : Grid.build(words, seed); } catch { continue; }
+    const v = cost(g); if (!best || v < best.v) best = { v, g, set };
+    if (game === 'soup' || g.islands === 1 && g.w <= how.wide && g.h <= how.tall) break;
+  }
+  if (!best) return null;
+  const groups = size / PER, colors = shuffle([0, 1, 2, 3, 4, 5, 6], random).slice(0, groups).concat(groups > 7 ? [7] : []), of = paint(best.g.entries, groups, random);
+  // The host numbers the words player by player, so they go in that order.
+  const order = best.set.map((w, i) => ({ w, was: 'w' + i, g: of['w' + i] })).sort((a, b) => a.g - b.g), to = {}; order.forEach((o, i) => { to[o.was] = 'w' + i; });
+  return { words: order.map((o, i) => ({ id: 'w' + i, text: o.w[0], clue: o.w[1], author: 'g' + o.g, color: colors[o.g] })), grid: { ...best.g, entries: best.g.entries.map(e => ({ ...e, id: to[e.id] })) } };
+}
+
+/* ---------- the game of this phone ---------- */
+const local = () => !!root.location && /[?&]net=local\b/.test(root.location.search);
+// The storage of the phone. What does not fit there, or is blocked, is remembered while the page is open; if another tab writes later, that one counts.
+const memo = new Map(), box = () => local() ? root.sessionStorage : root.localStorage, raw = k => { try { return box().getItem(k); } catch { return null; } };
+const disk = {
+  getItem(k) { const now = raw(k), m = memo.get(k); if (m && m.was === now) return m.v; memo.delete(k); return now; },
+  setItem(k, v) { try { box().setItem(k, v); memo.delete(k); } catch { memo.set(k, { v: String(v), was: raw(k) }); } },
+  removeItem(k) { memo.delete(k); try { box().removeItem(k); } catch { memo.set(k, { v: null, was: raw(k) }); } }
+};
+const store = { get(k) { try { return JSON.parse(disk.getItem('tp.solo.' + k)); } catch { return null; } }, set(k, v) { disk.setItem('tp.solo.' + k, JSON.stringify(v)); } };
+const quiet = { me: { id: 'solo', name: '' }, setName: () => '', room: () => ({ send() {}, on() {}, close() {}, status: () => 'online' }) };
+const one = Game.create({ net: quiet, storage: disk, ...(local() ? { tabs: () => null } : {}) });      // ?net=local: each tab is another person
+const key = (game, size) => game + size;
+const recall = () => { const r = store.get('recent'); return Array.isArray(r) ? r.filter(Array.isArray) : []; };
+const times = () => { const b = store.get('best'); return b && typeof b === 'object' ? b : {}; };
+const random = () => { try { return root.crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296; } catch { return Math.random(); } };
+
+const Solo = {
+  SIZES, MEMORY, HOW, make, clash, live: false, _one: one,
+  best: (game, size) => { const t = times()[key(game, size)]; return Number.isFinite(t) ? t : null; },
+  // The one left half way: {game, size, solved}
+  saved() { const s = one.saved(), o = s && s.solo; return o && o.phase === 'play' && SIZES.includes(o.size) ? o : null; },
+  start(game, size, { lang = 'es', color = 0 } = {}) {
+    const recent = recall(), m = make(game, size, { lang, recent, random }); if (!m) return false;
+    store.set('recent', recent.concat([m.words.map(w => w.text)]).slice(-MEMORY));
+    Solo.live = true; return !!one.alone({ game, size, words: m.words, grid: m.grid, color, lang });
+  },
+  resume() { const s = one.saved(); if (!s || !s.solo) return false; Solo.live = true; return !!one.resume(); },
+  over(Friends) {
+    const now = () => Solo.live ? one : Friends, ears = []; let last = {};      // the best time there was before this game
+    const dress = v => {
+      if (!v.solo) return v;
+      const k = key(v.game, v.solo.size); let b = times();
+      if (v.phase === 'end' && v.winner && !(b[k] <= v.elapsed)) { last = { code: v.code, t: Number.isFinite(b[k]) ? b[k] : null }; b = { ...b, [k]: v.elapsed }; store.set('best', b); }
+      v.solo = { ...v.solo, best: Number.isFinite(b[k]) ? b[k] : null, record: v.phase === 'end' && b[k] === v.elapsed, before: last.code === v.code ? last.t : null }; return v;
+    };
+    Friends.on(v => { if (!Solo.live) ears.forEach(f => f(v)); });
+    one.on(v => { if (Solo.live && v.phase !== 'joining') { dress(v); ears.forEach(f => f(v)); } });
+    return {
+      get T() { return Friends.T; }, host: o => Friends.host(o), join: (c, o) => Friends.join(c, o), resume: () => Friends.resume(), saved: () => Friends.saved(), checkWords: l => Friends.checkWords(l), checkWord: t => Friends.checkWord(t),
+      on: f => { ears.push(f); }, view: () => Solo.live ? dress(one.view()) : Friends.view(),
+      act(type, d) {
+        if (!Solo.live || type === 'name' || type === 'color') return Friends.act(type, d);
+        if (type !== 'leave') return now().act(type, d);
+        one.park(); Solo.live = false; const v = Friends.view(); ears.forEach(f => f(v)); return true;
+      }
+    };
+  }
+};
+if (node) module.exports = Solo; else root.Solo = Solo;
+})(typeof self !== 'undefined' ? self : this);
 </script>
 <script>
 /* Tripalabra: every text, in Mexican Spanish and English. -> window.T(key, {vars}), T.lang, T.set(lang) */
@@ -3497,12 +5999,13 @@ const SoupScreen = ui => {
   const black = (cut, text, h, f, o) => D.tag(cut, text, h, f, { ...o, cls: 'negra_' }).replace(`var(--i${cut})`, 'var(--negro)');
   return {
     html: v => `<div class="barra">${ib('exit', 'x', T('exit'))}<div class="reloj" aria-label="${T('time')}"></div><div class="fin"><button class="ib tx pide num" data-a="souphint" ${v.mode === 'potato' ? 'hidden' : ''}>${T('hint')}</button>${ib('zoom', 'in', T('zoomIn'))}${soundButton()}</div></div>${NOTICE}
-      <div class="arriba"><button class="carrera ${v.players.length > 6 ? 'ocho' : ''}" data-a="players" aria-label="${T('playersTitle')}"></button><div class="lee" aria-live="polite"></div></div>
+      <div class="arriba"><button class="carrera ${v.solo ? 'una' : v.players.length > 6 ? 'ocho' : ''}" data-a="players" aria-label="${T('playersTitle')}"></button><div class="lee" aria-live="polite"></div></div>
       <div class="mesa sopa_"></div><div class="mecha espera" hidden><b></b></div><div class="lista" role="list"></div>
       ${v.mode === 'potato' ? `<div class="mecha"><b></b></div><div class="turno"><div class="tx" role="status"></div><button class="b" data-a="souppass"></button></div>` : ''}<div class="panel cuenta_" hidden><div class="cifra"></div><div class="demo" aria-hidden="true"></div><p class="dice">${T('slide')[v.mode]}</p><p class="g">${T(v.mode + 'Note_s')}</p></div>`,
     mount(e, v) {
       const lee = $('.lee', e); let strip = '', tap = false;
-      const say = () => { lee.innerHTML = strip || (tap ? `<b>${T('tapEnd')}</b>` : ''); lee.classList.toggle('si', !!(strip || tap)); };
+      let help = v.solo && !v.solo.hints && me(v).solved < 1 ? T('slide').race : '';      // alone there is no countdown to say it in
+      const say = () => { if (strip) help = ''; lee.innerHTML = strip || (tap ? `<b>${T('tapEnd')}</b>` : help ? `<b>${help}</b>` : ''); lee.classList.toggle('si', !!(strip || tap || help)); };
       this.arm = 0; this.sec = null; this.fk = this.bk = ''; this.started = v.phase === 'play'; this.e = e;
       const b = this.b = new SoupBoard($('.mesa', e), {
         label: T('sheetName'), side: 8, cut: x => who(x).color, may: () => view().phase === 'play' && view().can.find, no: () => this.no(e),
@@ -3517,7 +6020,7 @@ const SoupScreen = ui => {
       });
       $('.lista', e).addEventListener('click', () => view().can.hint && this.ask());
       this.size(e, v); this.ro = new ResizeObserver(() => this.size(e, view())); this.ro.observe(e);
-      this.update(e, v, []); wakeLock(true); if (!this.started) this.teach($('.demo', e), me(v).color);
+      this.update(e, v, []); say(); if (v.solo && v.elapsed < 600) b.enter(); wakeLock(true); if (!this.started) this.teach($('.demo', e), me(v).color);
     },
     // While it counts down: a word, a finger over it, and its ink. Once.
     teach(box, color) {
@@ -3563,7 +6066,7 @@ const SoupScreen = ui => {
       const v = view(); if (v.phase !== 'play' || v.mode !== 'race' || !v.can.hint) return this.no(this.e);
       Sound.play('tap'); this.b.clear();
       const l = $$('.lista [data-w]', this.e).map(s => v.grid.entries.find(w => w.id === s.dataset.w)).filter(w => w.state === 'open' && !w.hint), h = l.length > 15 ? 28 : 34;
-      sheet(`<h2>${T('hintTitle')}</h2><p class="g">${T('hintNote')}</p><div class="rollo pistas">${l.map(w => `<button class="tg" data-a="soupask" data-w="${esc(w.id)}">${D.tag(w.color, w.text, h, Math.round(h * .58))}</button>`).join('')}</div><button class="b p" style="flex:none;margin-top:12px" data-x>${T('close')}</button>`);
+      sheet(`<h2>${T('hintTitle')}</h2><p class="g">${T(v.solo ? 'oneHint' : 'hintNote')}</p><div class="rollo pistas">${l.map(w => `<button class="tg" data-a="soupask" data-w="${esc(w.id)}">${D.tag(w.color, w.text, h, Math.round(h * .58))}</button>`).join('')}</div><button class="b p" style="flex:none;margin-top:12px" data-x>${T('close')}</button>`);
     },
     asked(id) { ui.closeSheet(); Game.act('hint', { entry: id }); },
     // One button for both: pass costs nothing, giving up costs a life and is asked first. A double tap is one tap.
@@ -3602,8 +6105,8 @@ const SoupScreen = ui => {
       }
 
       const ps = v.players.filter(p => p.playing);
-      part($('.carrera', e), ps.map(p => `<div class="${p.me ? 'yo' : ''}" style="--tx:var(--i${p.color});--v:0" data-p="${esc(p.id)}"><p>${dot(p, 20, { hollow: potato && play && !p.turn || !p.online, cls: p.left || !p.online ? 'ido' : '' })}<span></span></p>${potato ? '<div class="vidas"><i></i><i></i><i></i></div>' : '<i></i>'}</div>`).join(''));
-      $$('.carrera>div', e).forEach((d, i) => { const p = ps[i]; $('p>span:last-child', d).textContent = p.solved; if (!potato) requestAnimationFrame(() => d.style.setProperty('--v', p.total ? p.solved / p.total : 0)); else $$('.vidas i', d).forEach((x, j) => x.classList.toggle('no', j >= p.lives)); });
+      part($('.carrera', e), ps.map(p => `<div class="${p.me ? 'yo' : ''}" style="--tx:var(--i${p.color});--v:0" data-p="${esc(p.id)}"><p>${v.solo ? '' : dot(p, 20, { hollow: potato && play && !p.turn || !p.online, cls: p.left || !p.online ? 'ido' : '' })}<span></span></p>${potato ? '<div class="vidas"><i></i><i></i><i></i></div>' : '<i></i>'}</div>`).join(''));
+      $$('.carrera>div', e).forEach((d, i) => { const p = ps[i]; $('p>span:last-child', d).textContent = v.solo ? `${p.solved} / ${p.total}` : p.solved; if (!potato) requestAnimationFrame(() => d.style.setProperty('--v', p.total ? p.solved / p.total : 0)); else $$('.vidas i', d).forEach((x, j) => x.classList.toggle('no', j >= p.lives)); });
       this.foot(e, v);
       const p = $('.cuenta_', e), s = Math.max(1, Math.ceil((v.timeLeft || 1) / 1000)), m = $('.mesa', e); p.hidden = play;
       if (!play) { p.style.top = m.offsetTop + 'px'; p.style.height = m.offsetHeight + 'px'; part($('.cifra', p), `<b class="tres d${s}" role="status">${s}</b>`); }
@@ -3626,6 +6129,78 @@ window.SoupBoard = SoupBoard; window.SoupScreen = SoupScreen; window.SoupArt = {
 })();
 </script>
 <script>
+/* Tripalabra: what the screens show when somebody plays alone. -> window.SoloScreen(ui) = {screen, actions, end}
+   The boards are the ones of ui.js and soupboard.js; here are the choice of game and size, and the result. */
+(() => {
+'use strict';
+const D = window.Draw, T = window.T, Solo = window.Solo;
+T.more({
+  one: 'Jugar solo', oneSize: { 9: 'Corto', 15: 'Normal', 24: 'Largo' }, oneName: { cross9: 'Crucigrama corto', cross15: 'Crucigrama normal', cross24: 'Crucigrama largo', soup9: 'Sopa corta', soup15: 'Sopa normal', soup24: 'Sopa larga' }, oneWords: '{n} palabras', oneBest: 'Mejor {t}', oneBuild: 'Armando',
+  oneHalf: '{g}, {n} de {k}', oneHalfNote: 'Lo dejaste a medias', oneGo: 'Seguir', oneLose: 'Tienes una partida a medias', oneLoseNote: '{g}, {n} de {k}. Si empiezas otra, esa ya no vuelve.', oneNew_: 'Empezar otra', oneGo_: 'Seguir esa', oneLeft: 'Jugar solo, {n} de {k}', oneCost: '+15 s', oneAsk: 'Una letra suma 15 segundos a tu tiempo. Toca otra vez.', oneHint: 'Te enseña dónde empieza y suma 15 segundos a tu tiempo.', oneNo: 'No es esa. Otra vez',
+  oneRecord: 'Tu mejor tiempo', oneBefore: 'Antes {t}', oneHint0: 'Sin pistas', oneHint1: '1 pista', oneHintN: '{n} pistas', oneFail: 'No se pudo armar. Intenta otra vez.', oneShare: 'Mi crucigrama en Tripalabra', oneShare_s: 'Mi sopa de letras en Tripalabra'
+}, {
+  one: 'Play alone', oneSize: { 9: 'Short', 15: 'Normal', 24: 'Long' }, oneName: { cross9: 'Short crossword', cross15: 'Normal crossword', cross24: 'Long crossword', soup9: 'Short word search', soup15: 'Normal word search', soup24: 'Long word search' }, oneWords: '{n} words', oneBest: 'Best {t}', oneBuild: 'Building',
+  oneHalf: '{g}, {n} of {k}', oneHalfNote: 'You left this one halfway', oneGo: 'Continue', oneLose: 'You have a game halfway', oneLoseNote: '{g}, {n} of {k}. If you start another, this one is gone.', oneNew_: 'Start another', oneGo_: 'Continue it', oneLeft: 'Play alone, {n} of {k}', oneCost: '+15 s', oneAsk: 'One letter adds 15 seconds to your time. Tap again.', oneHint: 'See where it starts. It adds 15 seconds to your time.', oneNo: 'Not that one. Try again',
+  oneRecord: 'Your best time', oneBefore: 'Before {t}', oneHint0: 'No hints', oneHint1: '1 hint', oneHintN: '{n} hints', oneFail: 'That did not work. Try again.', oneShare: 'My crossword on Tripalabra', oneShare_s: 'My word search on Tripalabra'
+});
+
+// Each size is a strip of somebody's paper: as short or as long as the game.
+const PAPER = { 9: 3, 15: 1, 24: 0 };
+window.SoloScreen = ui => {
+  const { $, $$, part, ib, store, disk, Art, Sound, clock, color, toast, sheet, closeSheet, go } = ui;
+  const what = () => { const s = store(disk, 'tp.solo.last') || {}; return { game: s.game === 'soup' ? 'soup' : 'cross', size: Solo.SIZES.includes(s.size) ? s.size : 9 }; };
+  const name = (game, size) => T('oneName')[game + size];
+  const half = s => T('oneHalf', { g: name(s.game, s.size), n: s.solved, k: s.size });
+  const keepPick = (game, size) => { screen.pick = { game, size }; store(disk, 'tp.solo.last', screen.pick); };
+  let busy = false;
+  const begin = (game, size) => {
+    if (busy) return; busy = true; closeSheet();
+    const b = $('[data-a=onestart],[data-a=again]', ui.el()), was = b && b.innerHTML; if (b) { b.disabled = true; b.textContent = T('oneBuild'); }
+    // One frame first, so the button answers before the words are laid out.
+    requestAnimationFrame(() => setTimeout(() => { try { if (go(() => Solo.start(game, size, { lang: T.lang, color: color() }))) Sound.play('go'); else { toast(T('oneFail')); if (b) { b.disabled = false; b.innerHTML = was; } } } finally { busy = false; } }));
+  };
+  const screen = {
+    html: () => `<div class="barra">${ib('home', 'back', T('back'))}<h1>${T('one')}</h1></div><div class="crece" style="max-height:20px"></div>
+      <div class="juegos" role="group">${['cross', 'soup'].map(g => `<button data-a="onegame" data-g="${g}" class="modo juego">${Art.icon(g)}${T(g)}</button>`).join('')}</div>
+      <div class="tallas" role="group">${Solo.SIZES.map(n => `<button data-a="onesize" data-n="${n}"></button>`).join('')}</div><div class="crece"></div>
+      <div class="medias"></div><div class="fila"><button class="b p" data-a="onestart">${T('start')}</button></div>`,
+    mount(e) { this.pick = this.pick || what(); this.update(e); },
+    update(e) {
+      const { game, size } = this.pick, h = innerHeight < 620 ? 40 : 50, s = Solo.saved();
+      $$('.juego', e).forEach(b => b.setAttribute('aria-pressed', b.dataset.g === game));
+      $$('.tallas button', e).forEach(b => {
+        const n = +b.dataset.n, t = Solo.best(game, n); b.setAttribute('aria-pressed', n === size);
+        part(b, `${D.tag(PAPER[n], T('oneSize')[n], h, Math.round(h * .58), { hollow: n !== size })}<span class="dato"><b>${T('oneWords', { n })}</b>${t == null ? '' : `<small class="num">${T('oneBest', { t: clock(t) })}</small>`}</span>`);
+      });
+      part($('.medias', e), s ? `<div class="cerca"><p><b>${half(s)}</b>${T('oneHalfNote')}</p><button class="b q c" data-a="onego">${T('oneGo')}</button></div>` : '');
+    },
+    save(e) { keepPick(this.pick.game, this.pick.size); Sound.play('tap'); this.update(e); }
+  };
+  const actions = {
+    one: () => ui.local('alone'),
+    onegame: b => { screen.pick.game = b.dataset.g; screen.save(ui.el()); }, onesize: b => { screen.pick.size = +b.dataset.n; screen.save(ui.el()); },
+    // The black button always starts what is highlighted. If that would throw away a game with something solved, it is asked first.
+    onestart() {
+      const s = Solo.saved(); if (!s || !s.solved) return actions.onesure();
+      sheet(`<h2>${T('oneLose')}</h2><p class="g">${T('oneLoseNote', { g: name(s.game, s.size), n: s.solved, k: s.size })}</p><div class="fila"><button class="b q" data-a="onesure">${T('oneNew_')}</button><button class="b p" data-a="onego">${T('oneGo_')}</button></div>`);
+    },
+    onesure: () => begin(screen.pick.game, screen.pick.size),
+    onego: () => { closeSheet(); if (Solo.saved()) go(() => Solo.resume()); else screen.update(ui.el()); },
+    oneagain: (v, game) => { keepPick(game || v.game, v.solo.size); begin(game || v.game, v.solo.size); }
+  };
+  // The result: the time is as big as a name. The first time there is no best one to talk about.
+  const end = {
+    top: v => name(v.game, v.solo.size), by: v => v.solo.record && v.solo.before != null ? T('oneRecord') : '', name: v => clock(v.elapsed || 0),
+    facts: v => { const { hints: n, record, before, best } = v.solo, t = record ? before : best; return `<div class="hechos num"><p>${T(n > 1 ? 'oneHintN' : 'oneHint' + n, { n })}</p>${t == null ? '' : `<p>${T(record ? 'oneBefore' : 'oneBest', { t: clock(t) })}</p>`}</div>`; },
+    foot: v => `<div class="noche"><button class="va sola" data-a="leave">${T('exit')}</button><button class="va" data-a="againas" data-g="${v.game === 'soup' ? 'cross' : 'soup'}">${T('toGame')[v.game === 'soup' ? 'cross' : 'soup']}</button></div>`
+  };
+  // On the home: the way in says if there is one left half way. In a tab that let go: which game it was.
+  const way = () => { const s = Solo.saved(); return s && s.solved ? T('oneLeft', { n: s.solved, k: s.size }) : T('one'); }, label = () => { const s = Solo.saved(); return s ? half(s) : ''; };
+  return { screen, actions, end, way, label };
+};
+})();
+</script>
+<script>
 /* Tripalabra: the finished crossword as a picture, and the phone's share sheet. -> window.Share */
 (() => {
 'use strict';
@@ -3638,7 +6213,7 @@ async function picture(v, t) {
   const s = Math.floor(Math.min(72, (W - 2 * M - 30) / v.grid.w)), d = D.depth(s), gw = v.grid.w * s, gh = v.grid.h * s;
   const heavy = v.loser && star ? 260 : 900;       // who loses is set thin, as on the screen
   const k = D.painted(t.name, heavy), f = Math.min(300, (W - 2 * M) / k.width), band = Math.round(M + 44 + 34 + f * D.CAP + 54);
-  const people = v.ranking.map(r => ({ ...who(r.id), n: r.solved })).filter(p => p.name != null), rows = Math.ceil(people.length / 2);
+  const people = (v.solo ? [] : v.ranking).map(r => ({ ...who(r.id), n: r.solved })).filter(p => p.name != null), rows = Math.ceil(people.length / 2);
   const H = band + 84 + gh + 60 + rows * 76 + 30 + 74;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
@@ -3691,11 +6266,13 @@ window.Share = { picture, send };
    Each screen is {html(v), mount(el, v), update(el, v, events), leave()}; go() swaps them. */
 (() => {
 'use strict';
-const D = window.Draw, T = window.T, Game = window.Game, Net = window.Net, Sound = window.Sound, Share = window.Share, Board = window.Board, SoupBoard = window.SoupBoard, Art = window.SoupArt;
+const D = window.Draw, T = window.T, Solo = window.Solo, Game = Solo.over(window.Game), Net = window.Net, Sound = window.Sound, Share = window.Share, Board = window.Board, SoupBoard = window.SoupBoard, Art = window.SoupArt;
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)], esc = D.esc;
 const app = $('#app'), NICK = 14, CLUE = 60;
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch { /* not allowed yet */ } };
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Where the browser blocks its storage, even naming it fails: here it is only named inside the try of store().
+const safe = n => ({ getItem: k => window[n].getItem(k), setItem: (k, v) => window[n].setItem(k, v), removeItem: k => window[n].removeItem(k) }), localStorage = safe('localStorage'), sessionStorage = safe('sessionStorage');
 const store = (s, k, v) => { try { if (v === undefined) return JSON.parse(s.getItem(k)); v === null ? s.removeItem(k) : s.setItem(k, JSON.stringify(v)); } catch { return null; } };
 const PATHS = { back: 'M15 5l-7 7 7 7', x: 'M6 6l12 12M18 6L6 18', next: 'M9 5l7 7-7 7', send: 'M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v7h14v-7',
   sound: 'M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9v6M19 6.5v11', mute: 'M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5', del: 'M9 6h11v12H9l-5-6zM12.5 9.5l4.5 5M17 9.5l-4.5 5',
@@ -3764,7 +6341,7 @@ async function sendLink(text, url) {
   if (r === 'copied') toast(T('copied')); else if (r === 'show') sheet(`<h2>${esc(text)}</h2><input class="campo" style="font-size:16px" readonly value="${esc(url)}"><button class="b p" style="flex:none" data-x>${T('ok')}</button>`, v => $('input', v).select());
 }
 function notice(v) {
-  if (v.phase === 'home' || v.phase === 'closed' || v.phase === 'joining') return '';
+  if (v.solo || v.phase === 'home' || v.phase === 'closed' || v.phase === 'joining') return '';
   if (v.net !== 'online' && v.net !== 'connecting' || navigator.onLine === false) return T('offline');
   if (v.hostAway) return T('hostAway', { n: nameOf(host(v)) });
   return v.net === 'connecting' && notice.was ? T('connecting') : '';
@@ -3780,7 +6357,7 @@ const nearRow = g => `<div class="cerca">${g.name ? D.tag(inkFor(g.code, g.color
 S.home = {
   html: () => `<div class="barra"><button class="ib tg" data-a="nick" style="padding:0 10px" aria-label="${T('nickTitle')}"></button><div class="fin"><button class="ib tx" data-a="friends"></button><button class="ib tx" data-a="lang">${T('lang')}</button>${soundButton()}</div></div>
     <h1 class="heroe" aria-label="Tripalabra"></h1><p class="t24">${T('motto')}</p><div class="cercas" style="margin:16px 0"></div>
-    <div class="fila"><button class="b q" data-a="code">${T('haveCode')}</button><button class="b p" data-a="create">${T('create')}</button></div>`,
+    <div class="fila"><button class="b q" data-a="code">${T('haveCode')}</button><button class="b p" data-a="create">${T('create')}</button></div><button class="b l solo_" data-a="one"></button>`,
   mount(e) {
     S.home.update(e);
     const box = $('.heroe', e), words = T.lang === 'es' ? [['CHISME', 2, 2, 3], ['ABUELITA', 5, 4, 2], ['SOBREMESA', 8, 3, 0]] : [['GOSSIP', 2, 4, 3], ['HOLIDAY', 5, 2, 2], ['SURPRISE', 8, 2, 0]];
@@ -3804,7 +6381,7 @@ S.home = {
     if (s) rows.push(`<div class="cerca"><p style="font-weight:600;color:var(--negro);font-size:17px;line-height:22px">${T('myGame')}</p><button class="ib" data-a="forget" aria-label="${T('exit')}">${ico('x')}</button><button class="va" data-a="resume">${T('comeBack')}</button></div>`);
     const l = near.filter(g => !s || g.code !== s.code), room = s || innerHeight < 620 ? 1 : 2; l.slice(0, room).forEach(g => rows.push(nearRow(g)));
     if (l.length > room) rows.push(`<div class="cerca mas"><button class="va" data-a="nearmore">${T('nearMore', { n: l.length - room })}</button></div>`);
-    part($('.cercas', e), rows.join(''));
+    part($('.cercas', e), rows.join('')); part($('[data-a=one]', e), Alone.way());
   },
   leave() { if (this.b) this.b.destroy(); }
 };
@@ -3873,7 +6450,7 @@ S.joining = {
   leave() { S.joining.back = false; }
 };
 S.closed = {
-  html: v => message('', T(v.error || 'hostleft'), T((v.error || 'hostleft') + 'Note'), v.code ? `<div class="busca">${D.tag(color(), v.code, 76, 46, { hollow: true })}</div>` : '', `<div class="fila">${v.error === 'tab' ? `<button class="b q" data-a="leave">${T('exit')}</button><button class="b p" data-a="bring">${T('bring')}</button>` : v.error === 'version' ? `<button class="b p" data-a="reload">${T('reload')}</button>` : `<button class="b p" data-a="leave">${T('ok')}</button>`}</div>`),
+  html: v => message('', T(v.error || 'hostleft'), T((v.error || 'hostleft') + 'Note'), Solo.live ? `<p class="cual">${Alone.label()}</p>` : v.code ? `<div class="busca">${D.tag(color(), v.code, 76, 46, { hollow: true })}</div>` : '', `<div class="fila">${v.error === 'tab' ? `<button class="b q" data-a="leave">${T('exit')}</button><button class="b p" data-a="bring">${T('bring')}</button>` : v.error === 'version' ? `<button class="b p" data-a="reload">${T('reload')}</button>` : `<button class="b p" data-a="leave">${T('ok')}</button>`}</div>`),
   mount() { store(sessionStorage, 'tp.live', null); }, update() {}
 };
 
@@ -4000,9 +6577,9 @@ S.waiting = {
 /* ---------- the game ---------- */
 const ROWS = ['QWERTYUIOP', 'ASDFGHJKLÑ', 'ZXCVBNM'];
 S.board = {
-  html: v => `<div class="barra">${ib('exit', 'x', T('exit'))}<div class="reloj" aria-label="${T('time')}"></div><div class="fin">${ib('zoom', 'in', T('zoomIn'))}${soundButton()}</div></div>${NOTICE}<button class="carrera ${v.players.length > 6 ? 'ocho' : ''}" data-a="players" aria-label="${T('playersTitle')}"></button>
+  html: v => `<div class="barra">${ib('exit', 'x', T('exit'))}<div class="reloj" aria-label="${T('time')}"></div><div class="fin">${ib('zoom', 'in', T('zoomIn'))}${soundButton()}</div></div>${NOTICE}<button class="carrera ${v.solo ? 'una' : v.players.length > 6 ? 'ocho' : ''}" data-a="players" aria-label="${T('playersTitle')}"></button>
     <div class="mesa"></div><div class="pie"><div class="regla" role="status" ${v.mode === 'potato' ? '' : 'hidden'}></div><div class="mecha" hidden><b></b></div><div class="pista">${ib('prev', 'back', T('prev'))}<div class="tx" aria-live="polite"><div class="de"></div><div class="q"></div></div>${ib('next', 'next', T('next'))}</div>
-    <div class="tec">${ROWS.map((r, i) => (i > 1 ? `<button class="an" data-k="?"><span></span></button>` : '') + [...r].map(k => `<button data-k="${k}"><span>${k}</span></button>`).join('') + (i > 1 ? `<button class="an" data-k="<" aria-label="${T('erase')}"><span>${ico('del')}</span></button>` : '')).join('')}</div><div class="panel" hidden></div></div>`,
+    <div class="tec ${v.solo && v.solo.lang === 'en' ? 'sinn' : ''}">${(v.solo && v.solo.lang === 'en' ? ROWS.map(r => r.replace('Ñ', '')) : ROWS).map((r, i) => (i > 1 ? `<button class="an" data-k="?"><span></span></button>` : '') + [...r].map(k => `<button data-k="${k}"><span>${k}</span></button>`).join('') + (i > 1 ? `<button class="an" data-k="<" aria-label="${T('erase')}"><span>${ico('del')}</span></button>` : '')).join('')}</div><div class="panel" hidden></div></div>`,
   mount(e, v) {
     this.peek = false; this.arm = 0; this.last = ''; this.tk = ''; this.prev = {}; this.started = v.phase === 'play'; this.sec = null;
     const open = (x, id) => { const w = id && x.grid && x.grid.entries.find(o => o.id === id); return w && w.state !== 'solved' && w.state !== 'revealed' ? w : null; };
@@ -4065,15 +6642,15 @@ S.board = {
 
     // players: how far each one is, or how many lives they have and whose turn it is
     const ps = v.players.filter(p => p.playing);
-    part($('.carrera', e), ps.map(p => `<div class="${p.me ? 'yo' : ''}" style="--tx:var(--i${p.color});--v:0" data-p="${esc(p.id)}"><p>${dot(p, 20, { hollow: potato && play && !p.turn || !p.online, cls: p.left || !p.online ? 'ido' : '' })}<span></span></p>${potato ? '<div class="vidas"><i></i><i></i><i></i></div>' : '<i></i>'}</div>`).join(''));
-    $$('.carrera>div', e).forEach((d, i) => { const p = ps[i]; $('p>span:last-child', d).textContent = p.solved; if (!potato) requestAnimationFrame(() => d.style.setProperty('--v', p.total ? p.solved / p.total : 0)); else $$('.vidas i', d).forEach((x, j) => x.classList.toggle('no', j >= p.lives)); });
+    part($('.carrera', e), ps.map(p => `<div class="${p.me ? 'yo' : ''}" style="--tx:var(--i${p.color});--v:0" data-p="${esc(p.id)}"><p>${v.solo ? '' : dot(p, 20, { hollow: potato && play && !p.turn || !p.online, cls: p.left || !p.online ? 'ido' : '' })}<span></span></p>${potato ? '<div class="vidas"><i></i><i></i><i></i></div>' : '<i></i>'}</div>`).join(''));
+    $$('.carrera>div', e).forEach((d, i) => { const p = ps[i]; $('p>span:last-child', d).textContent = v.solo ? `${p.solved} / ${p.total}` : p.solved; if (!potato) requestAnimationFrame(() => d.style.setProperty('--v', p.total ? p.solved / p.total : 0)); else $$('.vidas i', d).forEach((x, j) => x.classList.toggle('no', j >= p.lives)); });
 
     if (this.arm && (!play || !(v.can.hint || v.can.give))) this.arm = 0;
     if (potato) { const r = $('.regla', e), n = v.missing; part(r, `<b>${n === 1 ? T('left1') : T('leftN', { n })}</b><span>${T(n === 1 ? 'lastNow' : 'lastRule')}</span>`); r.classList.toggle('ojo', play && n <= 3); }
     this.card(e, v, act, mine, potato);
     const help = $('.tec [data-k="?"]', e), left = Math.ceil((v.blocked || 0) / 1000);
     const two = (a, b) => `<b>${a}</b><small>${b}</small>`, lose = potato && (v.missing < 2 || me(v).lives < 2);
-    part(help.firstChild, potato ? v.can.pass || play && mine && v.turn.solved ? T('pass') : two(T(this.arm ? 'sure' : 'give'), T(lose ? 'giveLast' : 'giveCost')) : left ? left : two(T(this.arm ? 'sure' : 'help'), T('helpCost')));
+    part(help.firstChild, potato ? v.can.pass || play && mine && v.turn.solved ? T('pass') : two(T(this.arm ? 'sure' : 'give'), T(lose ? 'giveLast' : 'giveCost')) : left ? left : two(T(this.arm ? 'sure' : 'help'), T(v.solo ? 'oneCost' : 'helpCost')));
     help.classList.toggle('si', v.can.pass || !!this.arm); help.classList.toggle('sigue', potato ? v.can.pass || v.can.give : left > 0);
     $('.tec', e).classList.toggle('pausa', play && !v.can.type && (v.blocked > 0 || !act || (v.grid.entries.find(w => w.id === act) || {}).state !== 'checking'));
     this.panel(e, v, mine, potato, play);
@@ -4086,14 +6663,14 @@ S.board = {
     else {
       meta = `${w.num} ${T(w.dir === 'a' ? 'across' : 'down')}`; text = w.clue || T('startsWith', { c: w.first });
       if (w.mine) { meta = T(mine ? 'isYours' : 'yours'); text = w.clue || w.text; }
-      else if (w.state === 'paused') { meta = T('noIs', { n: Math.ceil(w.pauseLeft / 1000) }); cls = 'err'; }
+      else if (w.state === 'paused') { meta = v.solo ? T('oneNo') : T('noIs', { n: Math.ceil(w.pauseLeft / 1000) }); cls = 'err'; }
       else if (w.state === 'checking') meta = T('checking');
       else if (v.blocked > 12000) meta = T('blocked');
       else if (v.can.pass) { meta = T('oneMore'); cls = 'ya_'; }
     }
-    if (this.arm) { text = potato ? T(v.missing < 2 || me(v).lives < 2 ? 'giveAskLast' : 'giveAsk') : T('helpAsk'); }
+    if (this.arm) { text = potato ? T(v.missing < 2 || me(v).lives < 2 ? 'giveAskLast' : 'giveAsk') : T(v.solo ? 'oneAsk' : 'helpAsk'); }
     const a = w && person(v, w.author);
-    part(de, w && !this.arm ? D.tag(a.color, nameOf(a), 20, 12, { max: 110 }) + `<span class="${cls}">${esc(meta)}</span>` : '');
+    part(de, w && !this.arm ? D.tag(a.color, v.solo ? w.num : nameOf(a), 20, 12, { max: 110 }) + `<span class="${cls}">${esc(v.solo && !cls ? T(w.dir === 'a' ? 'across' : 'down') : meta)}</span>` : '');
     if (part(q, esc(text))) { q.classList.remove('larga'); q.classList.toggle('larga', q.scrollHeight > 42); }
     $$('.pista .ib', e).forEach(b => { b.style.visibility = v.phase === 'play' ? '' : 'hidden'; });
   },
@@ -4129,28 +6706,32 @@ function wakeLock(on) { if (!on) { if (lock) lock.release().catch(() => {}); loc
 const soupBoard = window.SoupScreen({ $, $$, part, ib, ico, dot, esc, person, nameOf, me, toast, sheet, buzz, Sound, Game, NOTICE, soundButton, clock, wakeLock, shout: S.board.shout, view: () => view, closeSheet: () => closeSheet(), hold: ms => { holdTo = performance.now() + ms; } }), crossBoard = S.board;
 const pickBoard = v => { S.board = v.game === 'soup' ? soupBoard : crossBoard; };
 
+const Alone = window.SoloScreen({ $, $$, part, ib, store, disk: localStorage, Art, Sound, clock, color, toast, sheet, closeSheet: () => closeSheet(), local: p => local(p), el: () => el, go: f => { store(sessionStorage, 'tp.live', 'solo'); return f(); } });
+S.alone = Alone.screen;
+
 S.end = {
   html(v) {
     const id = v.winner || v.loser, p = id && person(v, id), i = p && p.me, race = v.mode === 'race', n = v.ranking.find(r => r.id === id);
     this.top = !p ? T('ended') : race ? i ? T('youWon') : T('won') : i ? T('youLost') : T('lost');
     this.by = !p ? clock(v.elapsed || 0) : v.endWhy === 'left' && race ? T('othersLeft') : race ? T('wordsIn', { n: n ? n.solved : 0, t: clock(v.elapsed || 0) }) : TG(v, i ? 'youLostBy' : 'lostBy')[v.endWhy] || '';
     this.name = p ? nameOf(p).toUpperCase() : T('over').toUpperCase();
+    if (v.solo) { this.top = Alone.end.top(v); this.by = Alone.end.by(v); this.name = Alone.end.name(v); }
     const host_ = host(v), rows = Math.ceil(v.ranking.length / 2), can = v.can.again, sum = v.score.filter(s => race ? s.wins : s.losses).sort((a, b) => race ? b.wins - a.wins : b.losses - a.losses).slice(0, 3).map(s => T(race ? 'wonN' : 'lostN', { n: nameOf(person(v, s.id)), k: race ? s.wins : s.losses }));
     const sharing = `<button class="b ${can ? 'q' : 'p'}" data-a="share">${ico('send')}${T('share')}</button>`;
-    return `<div class="banda ${p ? '' : 'sin'} ${race || !p ? '' : 'pierde'}" style="${p ? `--tx:var(--i${p.color})` : ''}"><div class="que"><span>${this.top}</span><span class="num">${this.by}</span></div><h1><span class="L">${esc(this.name)}</span></h1><div style="height:${p ? 14 : 18}px"></div></div><div class="canto"></div>${NOTICE}
-      <div class="cuadro"></div><div class="tabla ${v.ranking.length > 5 ? 'muchos' : ''}" style="grid-template-rows:repeat(${rows},auto)">${v.ranking.map(r => { const o = person(v, r.id); return `<button data-a="solo" data-p="${esc(r.id)}" class="${r.place === 1 && (r.winner || !race) ? 'uno' : ''} ${o.me ? 'yo' : ''}" aria-label="${esc(T('see', { n: nameOf(o) }))}">${dot(o, 24, { cls: o.left ? 'ido' : '' })}<span class="nm">${esc(nameOf(o))}${o.me ? `<small>, ${T('you')}</small>` : ''}</span><span class="k num">${esc(r.solved)}</span></button>`; }).join('')}</div>
+    return `<div class="banda ${p ? '' : 'sin'} ${race || !p ? '' : 'pierde'}" style="${p ? `--tx:var(--i${p.color})` : ''}"><div class="que"><span>${this.top}</span><span class="num">${this.by}</span></div><h1><span class="L">${esc(this.name)}</span></h1><div style="height:${p ? 14 : 18}px"></div>${v.solo ? Alone.end.facts(v) : ''}</div><div class="canto"></div>${NOTICE}
+      <div class="cuadro"></div>${v.solo ? Alone.end.foot(v) + `<div class="acciones"><div class="fila">${sharing}<button class="b p" data-a="again">${T('again')}</button></div></div>` : `<div class="tabla ${v.ranking.length > 5 ? 'muchos' : ''}" style="grid-template-rows:repeat(${rows},auto)">${v.ranking.map(r => { const o = person(v, r.id); return `<button data-a="solo" data-p="${esc(r.id)}" class="${r.place === 1 && (r.winner || !race) ? 'uno' : ''} ${o.me ? 'yo' : ''}" aria-label="${esc(T('see', { n: nameOf(o) }))}">${dot(o, 24, { cls: o.left ? 'ido' : '' })}<span class="nm">${esc(nameOf(o))}${o.me ? `<small>, ${T('you')}</small>` : ''}</span><span class="k num">${esc(r.solved)}</span></button>`; }).join('')}</div>
       <div class="noche"><p class="t14 g">${sum.length ? esc(T('tonight', { l: sum.join(', ') })) : ''}</p>${v.players.some(o => !o.me && !Net.friends.list().some(f => f.id === o.id)) ? `<button class="va" style="font-size:15px" data-a="addfriends">${T('addFriends')}</button>` : ''}</div>
-      <div class="acciones">${can ? `<button class="va otro_" data-a="againas" data-g="${v.game === 'soup' ? 'cross' : 'soup'}">${T('toGame')[v.game === 'soup' ? 'cross' : 'soup']}</button>` : `<p class="t14 g" style="text-align:center;margin-bottom:8px">${v.isHost ? '' : esc(T('waitAgain', { n: nameOf(host_) }))}</p>`}<div class="fila">${sharing}${can ? `<button class="b p" data-a="again">${T('again')}</button>` : ''}</div></div>`;
+      <div class="acciones">${can ? `<button class="va otro_" data-a="againas" data-g="${v.game === 'soup' ? 'cross' : 'soup'}">${T('toGame')[v.game === 'soup' ? 'cross' : 'soup']}</button>` : `<p class="t14 g" style="text-align:center;margin-bottom:8px">${v.isHost ? '' : esc(T('waitAgain', { n: nameOf(host_) }))}</p>`}<div class="fila">${sharing}${can ? `<button class="b p" data-a="again">${T('again')}</button>` : ''}</div></div>`}`;
   },
   mount(e, v) {
-    const W = e.clientWidth, id = v.winner || v.loser, c = id && person(v, id).color, L = $('.banda .L', e), cu = $('.cuadro', e);
-    D.fill(L, W - 32, innerHeight < 700 ? 88 : 112); this.at = performance.now(); this.calm = false;
+    const W = e.clientWidth, room = W - (v.solo ? 136 : 32), id = v.winner || v.loser, c = id && person(v, id).color, L = $('.banda .L', e), cu = $('.cuadro', e);
+    D.fill(L, room, innerHeight < 700 ? 88 : 112); this.at = performance.now(); this.calm = false;
     if (id) $('.canto', e).innerHTML = `<svg width="${W}" height="14" viewBox="0 0 ${W} 14" aria-hidden="true"><path d="${D.edge(c, W, 14)}" fill="var(--i${c})"/></svg>`;
     if (v.grid) {
       const rest = () => e.clientHeight - 22 - [...e.children].filter(x => x !== cu).reduce((n, x) => n + x.offsetHeight, 0), s = Math.min(42, (W - 24) / v.grid.w), full = v.grid.h * s + 16;
       // Everything in one view. Where there is no room, the name gets smaller and the ranking is one line, as on the board.
-      if (rest() < Math.min(full, v.grid.h * 21 + 16)) { e.classList.add('corta'); D.fill(L, W - 32, innerHeight < 620 ? 56 : 64); }
-      if (rest() < v.grid.h * 14 + 16) { e.classList.add('minima'); D.fill(L, W - 32, 46); }
+      if (rest() < Math.min(full, v.grid.h * 21 + 16)) { e.classList.add('corta'); D.fill(L, room, innerHeight < 620 ? 56 : 64); }
+      if (rest() < v.grid.h * 14 + 16) { e.classList.add('minima'); D.fill(L, room, 46); }
       cu.style.minHeight = Math.round(Math.min(full, Math.max(rest(), v.grid.h * 12 + 16))) + 'px';
       this.b = new (v.grid.soup ? SoupBoard : Board)(cu, { held: true, label: T(v.game), side: 8 });
       this.b.update(v); this.b.reveal(v.ranking.map(r => r.id));
@@ -4163,6 +6744,7 @@ S.end = {
   sign: v => [v.can.again, v.players.map(p => p.id + p.left + p.name).join(), Net.friends.list().length].join('|'),
   // Somebody left, came back or became a friend: only the lists change, the crossword stays.
   update(e, v) {
+    if (v.solo) return;
     const sig = S.end.sign(v); if (sig === S.end.sig) return; S.end.sig = sig;
     const t = document.createElement('div'); t.innerHTML = this.html(v);
     for (const q of ['.tabla', '.noche', '.acciones']) $(q, e).replaceWith($(q, t));
@@ -4183,8 +6765,10 @@ function go(name, again) {
   const same = cur === name; cur = name; closeSheet(); if (/home|closed|end/.test(name)) hush();
   el = document.createElement('section'); el.className = 's' + (name === 'board' ? ' tablero' : name === 'end' ? ' fin_' : '') + (again || same ? '' : ' entra'); el.dataset.s = name;
   el.innerHTML = S[name].html(view); app.replaceChildren(el);
-  S[name].mount(el, view); nearWatch(); showNotice(view); paintBar();
-  if (kept && name !== 'board') { const k = kept; kept = null; if (Date.now() - k.at < 3e5) setTimeout(invitation, 1500, k); }
+  if (Net.rest) Net.rest(name === 'alone' || Solo.live);             // alone, nothing connects
+  const up = $('.invita'); if (up && (name === 'alone' || name === 'board' && Solo.live)) { kept = up._k; up.remove(); }      // alone, an invitation waits for the result or the home
+  S[name].mount(el, view); nearWatch(); if (name === 'home' && !begun && Net.me.name && document.body.classList.contains('ready')) begin(); showNotice(view); paintBar();
+  if (kept && name !== 'board' && name !== 'alone') { const k = kept; kept = null; if (Date.now() - k.at < 3e5) setTimeout(invitation, 1500, k); }
 }
 const refresh = () => S[cur].update(el, view, []);
 function paintBar() { const id = cur === 'end' && (view.winner || view.loser); $('meta[name=theme-color]').content = id ? D.ink[person(view, id).color] : D.paper.mesa; }
@@ -4219,6 +6803,7 @@ const inviteFriend = async (id, b) => {
   toast(ok ? `${f.name || ''}: ${T('invited').toLowerCase()}` : T('notHere'));
 };
 const A = {
+  ...Alone.actions,
   home: () => local('home'), code: () => named(() => local('code')), friends: () => { begin(); named(() => local('friends')); }, create: () => named(createGame),
   nick: () => local('nick'),
   nickback: () => { after = null; local('home'); },
@@ -4232,11 +6817,12 @@ const A = {
   sound: b => { Sound.set(!Sound.on); b.outerHTML = soundButton(); },
   near: b => { closeSheet(); named(() => joinGame(b.dataset.c, b.dataset.h)); },
   nearmore: () => sheet(`<h2 style="margin-bottom:8px">${T('nearTitle')}</h2><div class="rollo">${near.map(nearRow).join('')}</div><button class="b p" style="flex:none;margin-top:8px" data-x>${T('close')}</button>`),
-  instead: () => { Game.act('leave'); named(createGame); }, recode: () => { S.code.fill = view.code; place = 'code'; Game.act('leave'); }, bring: () => { S.joining.back = true; joinGame(view.code); }, skip: () => Game.act('skip'), resume: () => { S.joining.back = true; fromGame(() => Game.resume()); },
+  instead: () => { Game.act('leave'); named(createGame); }, recode: () => { S.code.fill = view.code; place = 'code'; Game.act('leave'); }, bring: () => { if (Solo.live) return A.onego(); S.joining.back = true; joinGame(view.code); }, skip: () => Game.act('skip'), resume: () => { S.joining.back = true; fromGame(() => Game.resume()); },
   forget: () => { Game.resume(); Game.act('leave'); },
-  leave() { closeSheet(); store(sessionStorage, 'tp.live', null); place = 'home'; Game.act('leave'); },
+  leave() { closeSheet(); store(sessionStorage, 'tp.live', null); place = Solo.live ? 'alone' : 'home'; Game.act('leave'); },
   reload: () => location.reload(),
   exit() {
+    if (view.solo) return A.leave();                       // it stays as it is, and the way back is one tap
     const play = view.phase === 'play' || view.phase === 'countdown', alone = view.isHost && here(view).length < 2;
     if (alone) return A.leave();
     sheet(`<h2>${T('leaveTitle')}</h2><p class="g">${T(view.isHost ? 'leaveHost' : 'leaveNote')}</p>${view.can.finish && play ? `<button class="b q" style="flex:none" data-a="finish">${T('finish')}</button>` : ''}<div class="fila"><button class="b q" data-a="leave">${T('exit')}</button><button class="b p" data-x>${T('stay')}</button></div>`);
@@ -4267,15 +6853,16 @@ const A = {
   prev: () => { S.board.peek = true; Game.act('move', { d: -1 }); Sound.play('tap'); }, next: () => { S.board.peek = true; Game.act('move', { d: 1 }); Sound.play('tap'); },
   zoom: () => S.board.b.zoom(!S.board.b.in),
   solo(b) { const on = b.classList.toggle('este'), t = $('.tabla', el); $$('button', t).forEach(x => x !== b && x.classList.remove('este')); t.classList.toggle('solo', on); S.end.b && S.end.b.solo(on ? b.dataset.p : null); Sound.play('tap'); },
-  again: () => Game.act('again'), againas: b => { Game.act('again'); Game.act('game', { game: b.dataset.g }); store(localStorage, 'tp.juego', b.dataset.g); },
+  again: () => view.solo ? A.oneagain(view) : Game.act('again'), againas: b => { if (view.solo) return A.oneagain(view, b.dataset.g); Game.act('again'); Game.act('game', { game: b.dataset.g }); store(localStorage, 'tp.juego', b.dataset.g); },
   async share() {
     const t = S.end, blob = t.blob || await Share.picture(view, { top: t.top, name: t.name, by: t.by }).catch(() => null); if (!blob) return;
-    if (await Share.send({ text: TG(view, 'shareText'), blob }) === 'show') { const u = URL.createObjectURL(blob); sheet(`<img src="${u}" alt="" style="max-height:60vh;max-width:100%;object-fit:contain;margin:0 auto;-webkit-touch-callout:default"><p class="t14 g" style="text-align:center;margin:4px 0 8px">${T('saveHint')}</p><div class="fila"><a class="b q" style="color:inherit;text-decoration:none" href="${u}" download="tripalabra.png">${T('save')}</a><button class="b p" data-x>${T('close')}</button></div>`); }
+    if (await Share.send({ text: TG(view, view.solo ? 'oneShare' : 'shareText'), blob }) === 'show') { const u = URL.createObjectURL(blob); sheet(`<img src="${u}" alt="" style="max-height:60vh;max-width:100%;object-fit:contain;margin:0 auto;-webkit-touch-callout:default"><p class="t14 g" style="text-align:center;margin:4px 0 8px">${T('saveHint')}</p><div class="fila"><a class="b q" style="color:inherit;text-decoration:none" href="${u}" download="tripalabra.png">${T('save')}</a><button class="b p" data-x>${T('close')}</button></div>`); }
   },
   accept: b => { const { c, h } = b.dataset; $('.invita').remove(); moveTo(c, h); }, swap: b => { closeSheet(); moveTo(b.dataset.c, b.dataset.h, true); }, block: b => { Net.friends.block(b.dataset.f); $('.invita').remove(); toast(T('muted')); }, decline: () => $('.invita').remove()
 };
 // From one game to another. If mine has people in it, it closes for them: that is asked first.
 function moveTo(code, pin, sure) {
+  if (Solo.live) A.leave();                                // it stays kept, and nobody else is in it
   const open = !/home|closed|joining/.test(view.phase);
   if (open && view.code === code) return;
   if (open && !sure && view.isHost && here(view).length > 1) return sheet(`<h2>${T('swapTitle')}</h2><p class="g">${T('leaveHost')}</p><div class="fila"><button class="b q" data-a="swap" data-c="${esc(code)}" data-h="${esc(pin || '')}">${T('enter')}</button><button class="b p" data-x>${T('stay')}</button></div>`);
@@ -4293,11 +6880,12 @@ document.addEventListener('click', e => {
 });
 
 let kept = null;
-function invitation({ from, name, code, color: color_, host: host_, known }) {
+function invitation({ from, name, code, color: color_, host: host_, known, at = Date.now() }) {
   if (view.code === code) return;
-  if (view.phase === 'play' || view.phase === 'countdown') { kept = { from, name, code, color: color_, host: host_, known, at: Date.now() }; return; }      // shown when this round ends
+  const k = { from, name, code, color: color_, host: host_, known, at };
+  if (cur === 'alone' || view.phase === 'play' || view.phase === 'countdown') { kept = k; return; }      // shown when this round ends
   const old = $('.invita'); if (old) old.remove();
-  const d = document.createElement('div'); d.className = 'invita'; d.setAttribute('role', 'alertdialog');
+  const d = document.createElement('div'); d.className = 'invita'; d._k = k; d.setAttribute('role', 'alertdialog');
   d.innerHTML = `<p>${T('inviteFrom', { n: D.tag(inkFor(from, color_), name || T('someone'), 30, 17, { max: 160 }) })}</p><div class="fila"><button class="b q l c" style="flex:1" data-a="decline">${T('notNow')}</button><button class="b p c" style="flex:1" data-a="accept" data-c="${esc(code)}" data-h="${esc(host_ || '')}">${T('enter')}</button></div>${known ? '' : `<button class="va" style="font-size:14px;padding:0;margin-bottom:-12px" data-a="block" data-f="${esc(from)}">${T('block')}</button>`}`;
   document.body.append(d); if (known) { Sound.play('turn'); buzz([20, 60, 20]); }           // who is not a friend makes no noise
 }
@@ -4306,6 +6894,7 @@ function invitation({ from, name, code, color: color_, host: host_, known }) {
 function link() {
   const h = location.hash, j = /^#j=([A-Za-z0-9]{5})(?:\.([\w-]{3,40}))?/.exec(h), f = /^#f=([\w-]{3,40})\.?(.*)$/.exec(h);
   if (!j && !f) return false;
+  if (Solo.live) A.leave();
   history.replaceState(null, '', location.pathname + location.search);
   if (j) { moveTo(j[1].toUpperCase(), j[2]); return true; }
   let n = ''; try { n = decodeURIComponent(f[2]).slice(0, NICK); } catch { /* broken link */ }
@@ -4328,7 +6917,7 @@ const vv = window.visualViewport;
 if (vv) { const fit = () => { const up = innerHeight - vv.height > 120; document.body.classList.toggle('kb', up || innerHeight < 420); app.style.height = up ? vv.height + 'px' : ''; app.style.transform = up && vv.offsetTop ? `translateY(${vv.offsetTop}px)` : ''; }; vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && cur === 'board') wakeLock(true); });
 document.addEventListener('gesturestart', e => e.preventDefault());
-addEventListener('pointerdown', () => { if (!begun && cur === 'home') setTimeout(begin); }, { passive: true });
+addEventListener('pointerdown', e => { if (!begun && cur === 'home' && !(e.target.closest && e.target.closest('[data-a=one]'))) setTimeout(begin); }, { passive: true });
 let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; if (!/words|nick|code|board/.test(cur)) go(cur, true); } });
 for (const e of ['online', 'offline']) addEventListener(e, () => showNotice(view));
 
@@ -4340,9 +6929,10 @@ dark.addEventListener('change', () => { D.theme(dark.matches); if (cur === 'boar
 Promise.all([Net.ready, Promise.race([Promise.all([document.fonts.load('900 20px Letra'), document.fonts.load('300 20px Letra'), document.fonts.load('600 17px Texto')]), new Promise(r => setTimeout(r, 2500))])]).then(() => {
   Game.on(onView);
   if (window.Fake && Fake.place) place = Fake.place;
-  go(route(view));
-  if (!link() && view.phase === 'home' && store(sessionStorage, 'tp.live') && Game.saved()) { S.joining.back = true; Game.resume(); }
-  if (Net.me.name) begin();
+  const alone = !/^#[jf]=/.test(location.hash) && store(sessionStorage, 'tp.live') === 'solo' && Solo.resume();      // reloaded in the middle: straight back
+  if (!alone) go(route(view));
+  if (!alone && !link() && view.phase === 'home' && /^1$/.test(store(sessionStorage, 'tp.live')) && Game.saved()) { S.joining.back = true; Game.resume(); }
+  if (Net.me.name && !alone) begin();
   document.body.classList.add('ready');
   if (window.Fake && Fake.then) Fake.then({ A, toast, invitation, get el() { return el; } });
 });
