@@ -305,25 +305,6 @@
         "Save puts it in Photos"
       ],
       "next": "Give it a name and something of its own. The App Store is full of QR makers, and Apple turns away copies."
-    },
-    {
-      "id": "lombardi",
-      "name": "Lombardi Networks",
-      "short": "Lombardi",
-      "what": "Maps of who is connected to whom, drawn by hand-like curves.",
-      "stage": "bench",
-      "kind": "Tool",
-      "group": "corner",
-      "page": "lombardi-networks.html",
-      "paths": [
-        "lombardi-networks.html"
-      ],
-      "test": [
-        "You can move and zoom with your fingers",
-        "The labels are readable on the phone",
-        "Find a node takes you to it"
-      ],
-      "next": "For the store it should let people draw their own maps. The samples make claims about real people, so they can't ship."
     }
   ]
 }
