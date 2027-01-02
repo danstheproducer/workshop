@@ -215,6 +215,63 @@
       "version": "1.1"
     },
     {
+      "id": "hondo",
+      "name": "Hondo",
+      "what": "A possum with his tail on fire falls down a pothole to the center of the Earth, and past it. It never ends and it is different every time. The faster you fall, the brighter he burns.",
+      "stage": "beta",
+      "kind": "Game",
+      "group": "games",
+      "price": "Free",
+      "page": "hondo.html",
+      "paths": [
+        "hondo.html"
+      ],
+      "store": {
+        "name": [
+          "wip",
+          "Hondo is a working title. The App Store already has a word game with that name"
+        ],
+        "texts": [
+          "no",
+          ""
+        ],
+        "privacy": [
+          "no",
+          "Needs its page"
+        ],
+        "pictures": [
+          "wip",
+          "Taken on simulated phones"
+        ],
+        "ios": [
+          "no",
+          ""
+        ],
+        "android": [
+          "no",
+          ""
+        ],
+        "iphone": [
+          "no",
+          ""
+        ],
+        "phone": [
+          "no",
+          ""
+        ]
+      },
+      "test": [
+        "You understand it without being told",
+        "Hanging, turning and letting go feels good",
+        "It runs smoothly and the phone doesn't get hot",
+        "The music changes with each layer",
+        "When you lose, you know why",
+        "Going again takes one tap"
+      ],
+      "next": "Play it on a real iPhone with sound: the thumb, the music and the heat. Choose its name.",
+      "version": "1.0"
+    },
+    {
       "id": "marea",
       "name": "Marea",
       "what": "Datamosh your videos: the movement drags the pixels like wet paint. Nine styles, on the beat or by touch.",
