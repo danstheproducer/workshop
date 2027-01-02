@@ -147,6 +147,39 @@
       "next": "Go through the phrase well and take out any line that comes from a real song."
     },
     {
+      "id": "timbiriche",
+      "name": "Timbiriche",
+      "what": "The notebook game of dots and lines. Close a square and it is yours, two to six players, each on their own phone.",
+      "stage": "beta",
+      "kind": "Game",
+      "group": "games",
+      "price": "Free",
+      "page": "timbiriche.html",
+      "paths": [
+        "timbiriche.html"
+      ],
+      "store": {
+        "name": ["wip", "The traditional name of the game. Not checked in the stores yet"],
+        "texts": ["no", ""],
+        "privacy": ["no", "Needs its page"],
+        "pictures": ["wip", "Taken on simulated phones"],
+        "ios": ["no", ""],
+        "android": ["no", ""],
+        "iphone": ["no", ""],
+        "phone": ["no", ""]
+      },
+      "test": [
+        "The camera opens the code and you are in the game",
+        "The line goes where you wanted, also on the big board",
+        "You always know whose turn it is",
+        "Closing a square lets you draw again",
+        "Somebody leaves and comes back to their place",
+        "Going again takes one tap"
+      ],
+      "next": "Play a whole game on real phones, with sound. For the store it needs its own server to connect the players.",
+      "version": "1.0"
+    },
+    {
       "id": "marea",
       "name": "Marea",
       "what": "Datamosh your videos: the movement drags the pixels like wet paint. Nine styles, on the beat or by touch.",
