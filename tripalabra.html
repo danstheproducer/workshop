@@ -4,10 +4,10 @@
 <!-- Tripalabra. Made by tools/build.py: change the files in Source, not this one.
 Font: Commissioner, (c) 2019 The Commissioner Project Authors, SIL Open Font License 1.1. QR: qrcode-generator 1.4.4, (c) Kazuhiko Arase, MIT. -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vUGsQoDIcEB2KpIdSf4vOCyBZ+GJpZtHvfWzWMcgcjM=' 'sha256-RdYTSdidTzK3djfn7heuvY3Klvj9h02Oplr63Zxfrq8=' 'sha256-3O+5C6WqLl/G3EVhkMaZf1xgFbSn88nXh9lXx+2JVKc=' 'sha256-oyuSN5G5GdOwX0Q1Yc+uDI53zxihgXvmV5W1BOAvVTE=' 'sha256-Is+3FJZVQErH7Vx9gNc4K6rdzfUj1Rnk8T3oQ76JI8E=' 'sha256-PnmuGNFYfmsPdqAIn+HhsdPRJsferGI/SbyJfvqCgoc=' 'sha256-MqdxGrwFRPLStmNvktFiFOx6AGCaOAxRgz4LLAVxHRE=' 'sha256-qUzrZpO8ZdCNtC9MNhZq8ei/Xy5ZB+d9aTaEwhsE2gU=' 'sha256-3NNNYmWY2nS2nugeEJYGyiJ6b54eYR8Ujfv114iq9HQ=' 'sha256-yuX68+zV3JtlWYMc6vLfrkp2JvFp2eKgmKDUMDINAZc=' 'sha256-l4yUgi/E+qWqgAjsgHUG0i39vJ7o9emc55e/RDZreHg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://api.ipify.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vUGsQoDIcEB2KpIdSf4vOCyBZ+GJpZtHvfWzWMcgcjM=' 'sha256-RdYTSdidTzK3djfn7heuvY3Klvj9h02Oplr63Zxfrq8=' 'sha256-3O+5C6WqLl/G3EVhkMaZf1xgFbSn88nXh9lXx+2JVKc=' 'sha256-oyuSN5G5GdOwX0Q1Yc+uDI53zxihgXvmV5W1BOAvVTE=' 'sha256-WuhnCiQz5HgrAD1hgxnusJoQTQWDwrtzgX0Hbpu9tdA=' 'sha256-bhAAn/l9CORiPX2URuEtyWi119KmTHEgGWopbKMJy/k=' 'sha256-D9c6ovu/V/DjdAg8DZ1FCi0I3OXrwPrJYCeFHPddup0=' 'sha256-MqdxGrwFRPLStmNvktFiFOx6AGCaOAxRgz4LLAVxHRE=' 'sha256-qUzrZpO8ZdCNtC9MNhZq8ei/Xy5ZB+d9aTaEwhsE2gU=' 'sha256-0ocFmyZBAEZ/fF9L92dG6TzAGdmdmFPOZoqh1WbxL4c=' 'sha256-y8KuWHQXbYHQnsLHRCsOTGwu5dG++s2ZyeqolIOPZ7I=' 'sha256-geCRm92iTaF9n5Bhx7oYjSsUSWL5kBZxtg4gboVSB6k=' 'sha256-+nbrUft4W2EEGDz8VlpczlacRRuQ0TieGAlatW9fccg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://api.ipify.org; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Tripalabra</title>
-<meta name="description" content="Tres palabras cada quien y sale un crucigrama.">
+<meta name="description" content="Tres palabras cada quien y sale un crucigrama o una sopa de letras.">
 <meta name="theme-color" content="#d9e4ea">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -241,6 +241,52 @@ button.tg:active{opacity:.6}
 @media (max-height:700px){.cuantos{margin:14px 0 8px}.rollo .renglon{min-height:48px}:root{--tecla:42px;--boton:52px}.pista{height:76px}.panel.bajo{top:112px}.palabras{gap:8px}.tres{font-size:112px}.b.c{height:44px}}
 @media (max-height:600px){:root{--tecla:40px;--boton:50px}.t24{font-size:22px;line-height:26px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important;transition-delay:0ms!important}.toast p{animation:none!important}.toca{animation:none!important}.busca .tag+.tag{animation:none!important;clip-path:none}}
+</style>
+<style>
+.red text.sopa{font-weight:440}
+.red text.lejos{fill:var(--raya)}
+.red text.bajo{font-weight:900;fill:var(--mesa)}
+.red .negra{fill:var(--negro)}
+.red .dentro{stroke:var(--papel);stroke-width:2.5;paint-order:stroke}
+.sopa_ .red text{transition:fill .12s linear}.sopa_ .red text.bajo{transition:none}
+.sopa_{margin:6px -8px 8px;cursor:crosshair}
+.sopa_.tapada text{visibility:hidden}
+.sopa_.quieta text.sopa{fill:var(--suave);opacity:.6}
+.arriba{position:relative;flex:none}
+.lee{position:absolute;inset:-4px -8px -2px;display:grid;place-items:center;background:var(--mesa);visibility:hidden;pointer-events:none}
+.lee.si{visibility:visible}.lee>b{font:700 17px/22px Texto}
+.tag.negra_{color:var(--mesa)}
+.ib.pide{font-weight:700;min-width:58px}.pide.no{opacity:.4}
+.lista{flex:none;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;padding-bottom:4px}
+.lista>span{display:block;line-height:0}
+.lista .tag>svg{transition:opacity .24s linear .1s}.lista .tag>b{transition:color .24s linear .1s}
+.lista .ya .tag>svg{opacity:0}
+.lista .ya .tag>b{color:var(--suave);font-weight:420;text-decoration:line-through;text-decoration-thickness:1.5px}
+.lista.tira{overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:10px;scrollbar-width:none}.tira::-webkit-scrollbar{display:none}
+.tira>.ya{order:1}
+.mecha.espera{position:relative;flex:none;height:4px;margin:-6px -3px 2px}
+.tablero .mecha:not(.espera){flex:none;margin-top:4px}
+.turno{display:flex;align-items:center;gap:10px;flex:none;height:58px;margin:0 -3px;padding:0 6px 0 12px;background:var(--papel)}
+.turno .tx{flex:1;min-width:0;font:500 14px/19px Texto}
+.turno .tx p>b{font:700 17px/23px Texto}.turno p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.turno .dos{white-space:normal;text-wrap:balance}.turno .dos b{font-size:15px;line-height:19px}
+.turno .ojo{color:var(--negro);font-weight:600}
+.turno .de_{display:flex;align-items:center;gap:4px;height:28px;color:var(--suave)}.turno .de_ .tag{color:var(--tinta)}
+.turno .b{flex:none;height:46px;min-width:92px;font-size:15px}.turno .b.q{background:var(--raya)}
+.turno .b b{display:block;font:700 15px/18px Texto}.turno .b small{display:block;font:500 12px/14px Texto;opacity:.75}
+.panel.cuenta_{inset:auto 8px auto;gap:0;background:none}
+.cuenta_ .demo{position:relative;width:232px;height:50px;margin:30px 0 10px;pointer-events:none;flex:none}.demo>svg{position:absolute;left:0;top:0}.demo .c{fill:none}
+.cuenta_ .dice{font:700 17px/23px Texto}.yema{fill:var(--negro);opacity:.16}
+.pistas{display:flex;flex-wrap:wrap;gap:0 4px}
+.juegos{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+.juego{flex-direction:row;align-items:center;gap:10px;height:52px;padding:0 12px}
+.dib{flex:none}
+.juegos.dos{gap:0}.juegos.dos .juego{height:46px;justify-content:center;gap:8px;padding:0 6px}
+.pegada .juegos:empty{display:none}.pegada:has(.juegos.dos) {gap:8px}.pegada:has(.juegos.dos) .regla_:not(:empty){margin:-2px 0 0}
+.otro_{display:block;margin:-24px auto -2px;padding:0 12px;font-size:15px}.minima .otro_{display:none}
+.sinpista .pi{display:none}
+.sinpista.palabras{gap:20px}
+@media (max-height:700px){.sinpista.palabras{gap:12px}}
 </style>
 <style>/* the way back to the Workshop (nav.js), only on the website: only on the home */
 html.has-nav{--sat:calc(env(safe-area-inset-top,0px) + 8px);--nav-y:8px;--nav-x:16px}
@@ -1214,7 +1260,194 @@ window.Net = {
 })(typeof self !== 'undefined' ? self : this);
 </script>
 <script>
+// Word search generator. Pure and deterministic: the same words, seed and language give the same grid on any
+// engine. -> window.Soup, and module.exports under Node.
+//   Soup.build([{id,text}], seed, 'es'|'en') -> {w, h, rows: ['ABC…', …], entries: [{id,text,x,y,dir}]}
+//     x,y = first letter; dir 0..7 = right, down-right, down, down-left, left, up-left, up, up-right.
+//   Soup.line(grid, x, y, x2, y2) -> {x, y, dir, len, text} or null when it is not a straight line inside.
+//   Soup.match(grid, words, x, y, x2, y2, isFound) -> {id, at: [x,y,dir], found} or null. `at` starts at the
+//     first letter of the word even when the finger went from the last to the first.
+//   Soup.cells(x, y, dir, len) -> [[x,y], …]
+// A word that is inside another one of the list (SOL in GIRASOL, AMOR in ROMA) is not hidden again: its place is
+// inside the long one. So each word is in the grid once, except when a long word has it twice (ANA in BANANA).
+(function (root) {
+  'use strict';
+
+  const MAX_WORDS = 24, WIDE = 14, WIDEST = 16, TALL = 22, SMALL = 8, FULL = 0.7;   // FULL: letters of words / cells, to begin with
+  const DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1];
+  const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÑ';
+  // How often each letter is used, per thousand, in the order of ABC.
+  const OFTEN = {
+    es: [125, 14, 47, 58, 137, 7, 10, 7, 62, 4, 1, 50, 31, 67, 87, 25, 9, 69, 80, 46, 39, 9, 1, 2, 9, 5, 6],
+    en: [82, 15, 28, 43, 127, 22, 20, 61, 70, 2, 8, 40, 24, 67, 75, 19, 1, 60, 63, 91, 28, 10, 24, 2, 20, 1, 0]
+  };
+  // What the filling must never say, in either language and any direction. Beginnings are enough.
+  const RUDE = ('PUTA PUTO PUTI PUTE CULO CULE CULER MIERD PENDEJ CHING VERGA PITO PENE PIJA POLLA COÑO JODE JODA JODI JODO CABRON MARIC JOTO ' +
+    'ZORRA PERRA CACA CAGA CAGO CAGU PEDO TETA CHICHI COGE COGI COJO COJE MAMAD MAMON MAMAR MAMES PUÑET IDIOT IMBECIL TARAD ESTUPID ANO ANAL SEX SEMEN ' +
+    'VAGIN PANOCH PUCHA CHUPA NAZI PORN ORTO GARCH CONCHA BOLUD PAJA PAJER GILIPOL HOSTIA FOLLA NEGR SUDACA TORTILLER TRAVEL HUEVON ' +
+    'GUEVON WEVON WEON OJETE NALG MEAR MEON RAMERA FURCIA GOLFA BASTARD SIDOS MONGOL RETRAS VIOLAR MATAR CULIAO CULIAD CONCHUD CARAJO PINCHE ' +
+    'FUCK FUK SHIT CUNT COCK DICK TIT TWAT ASS ARSE ANUS BITCH SLUT WHORE HOE NIG FAG DYKE CUM JIZZ SPUNK PISS PRICK PUSS PENIS BOOB ' +
+    'COON SPIC CHINK KIKE GOOK WANK TURD CRAP DAMN RAPE RAPIS DILDO CLIT HOMO RETARD TRANNY BONER MILF NUDE HORNY POOP KKK HEIL HITLER ' +
+    'STUPID MORON KYS WTF BUTT SUCK BLOWJOB ERECT ORGAS ORGY PAKI DAGO WOP KILL').split(' ');
+
+  // Seeded random integers (mulberry32), as in grid.js.
+  function random(seed) {
+    let a = 2166136261;
+    for (const c of String(seed)) a = Math.imul(a ^ c.codePointAt(0), 16777619);
+    return n => {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) % n;
+    };
+  }
+  const shuffle = (l, rnd) => { for (let i = l.length - 1; i > 0; i--) { const j = rnd(i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  const back = t => [...t].reverse().join('');
+  const code = t => Array.from(t, c => ABC.indexOf(c) + 1);              // 0 is an empty cell
+
+  function tree(list) {
+    const top = [];
+    for (const t of list) { let n = top; for (const c of code(t)) n = n[c] = n[c] || []; n.end = true; }
+    return top;
+  }
+
+  function build(words, seed, lang) {
+    if (words.length > MAX_WORDS) throw new RangeError('Soup: ' + words.length + ' words, the maximum is ' + MAX_WORDS);
+    words.forEach(w => { if (!/^[A-ZÑ]{2,}$/.test(w.text)) throw new TypeError('Soup: invalid word "' + w.text + '"'); });
+    if (!words.length) return { w: 0, h: 0, rows: [], entries: [] };
+    const rnd = random(seed), text = words.map(w => w.text), banned = tree(text.concat(RUDE));
+    const has = (a, b) => a.includes(b) || a.includes(back(b));
+    const inside = text.map((t, i) => text.some((o, j) => j !== i && has(o, t) && (o.length > t.length || j < i)));
+    const tops = text.map((_, i) => i).filter(i => !inside[i]), total = tops.reduce((s, i) => s + text[i].length, 0);
+    const longest = Math.max(...text.map(t => t.length)), reach = Math.max(longest, ...RUDE.map(t => t.length));
+
+    // Letters of the filling: as in the language, plus those of the words, so a rare letter does not give a word away.
+    const often = (OFTEN[lang] || OFTEN.es).slice();
+    for (const i of tops) for (const c of code(text[i])) often[c - 1] += Math.ceil(400 / total);
+    const sum = often.reduce((a, b) => a + b, 0);
+    const letter = () => { let r = rnd(sum), i = 0; while ((r -= often[i]) >= 0) i++; return i + 1; };
+
+    let W, H, cell, own;
+    // Does a letter just written in x,y finish a word that should not be there? One that lies whole inside a
+    // hidden word is part of it and cannot be avoided.
+    function spoils(x, y) {
+      for (let d = 0; d < 8; d++) for (let b = 0; b < reach; b++) {
+        const sx = x - b * DX[d], sy = y - b * DY[d];
+        if (sx < 0 || sy < 0 || sx >= W || sy >= H || !cell[sy * W + sx]) break;
+        const o = own[d % 4];
+        let n = banned, k = 0, cx = sx, cy = sy, whole = o[sy * W + sx];
+        while (cx >= 0 && cy >= 0 && cx < W && cy < H && (n = n[cell[cy * W + cx]])) {
+          if (o[cy * W + cx] !== whole) whole = 0;
+          if (n.end && k >= b && !whole) return true;
+          k++; cx += DX[d]; cy += DY[d];
+        }
+      }
+      return false;
+    }
+    // Every word in a place that fits, better where it crosses others and in directions little used. null if one does not fit.
+    // tight: only when the words hardly fit; they go side by side, across or down, as in a full box.
+    function layout(tight) {
+      cell = new Uint8Array(W * H); own = [0, 1, 2, 3].map(() => new Uint8Array(W * H));
+      const used = new Array(8).fill(0), at = [];
+      const order = tops.map(i => [text[i].length * 4 + rnd(7), i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+      for (const [, i] of order) {
+        const t = code(text[i]), l = t.length, fits = [];
+        for (let d = 0; d < 8; d++) {
+          const o = own[d % 4], s = DY[d] * W + DX[d], ex = DX[d] * (l - 1), ey = DY[d] * (l - 1);
+          for (let y = Math.max(0, -ey); y < Math.min(H, H - ey); y++) for (let x = Math.max(0, -ex); x < Math.min(W, W - ex); x++) {
+            let k = 0, c = y * W + x, j = 0;
+            for (; j < l; j++, c += s) { if (o[c]) break; if (cell[c]) { if (cell[c] !== t[j]) break; k++; } }
+            if (j < l) continue;
+            let v = Math.min(k, 4) * 14 + rnd(24) - 7 * used[d];
+            if (tight) {
+              const px = d % 4 ? 1 : 0, py = d % 4 ? 0 : 1, full = (a, b) => a < 0 || b < 0 || a >= W || b >= H || cell[b * W + a] > 0;
+              v = rnd(8) - (d % 2) * 500;
+              for (let q = 0; q < l; q++) { const a = x + q * DX[d], b = y + q * DY[d]; v += 9 * (full(a - px, b - py) + full(a + px, b + py)); }
+              v += 30 * (full(x - DX[d], y - DY[d]) + full(x + l * DX[d], y + l * DY[d]));
+            }
+            fits.push([v, x, y, d]);
+          }
+        }
+        fits.sort((a, b) => b[0] - a[0] || a[3] - b[3] || a[2] - b[2] || a[1] - b[1]);
+        let done = false;
+        for (let f = 0; f < fits.length && f < 60 && !done; f++) {
+          const [, x, y, d] = fits[f], o = own[d % 4], fresh = [];
+          for (let j = 0; j < l; j++) { const c = (y + j * DY[d]) * W + x + j * DX[d]; if (!cell[c]) fresh.push(j); cell[c] = t[j]; o[c] = i + 1; }
+          done = !fresh.some(j => spoils(x + j * DX[d], y + j * DY[d]));
+          if (done) { used[d]++; at[i] = [x, y, d]; } else {
+            for (let j = 0; j < l; j++) o[(y + j * DY[d]) * W + x + j * DX[d]] = 0;
+            for (const j of fresh) cell[(y + j * DY[d]) * W + x + j * DX[d]] = 0;
+          }
+        }
+        if (!done) return null;
+      }
+      return at;
+    }
+    function fill() {
+      const free = []; cell.forEach((v, c) => { if (!v) free.push(c); });
+      return shuffle(free, rnd).every(c => {
+        const ok = v => { cell[c] = v; return !spoils(c % W, (c / W) | 0); };
+        for (let i = 0; i < 12; i++) if (ok(letter())) return true;
+        return shuffle(often.map((v, i) => v ? i + 1 : 0).filter(Boolean), rnd).some(ok);
+      });
+    }
+
+    W = Math.max(SMALL, longest, Math.min(WIDE, Math.floor(Math.sqrt(total / FULL / 1.1))));
+    H = Math.max(W, Math.min(18, Math.ceil(total / FULL / W)));
+    for (;;) {
+      const last = W >= WIDEST && H >= TALL;
+      for (let i = 0; i < (last ? 40 : 5); i++) {
+        const at = layout(i > 4);
+        if (!at || !fill()) continue;
+        const entries = words.map((w, i) => {
+          if (at[i]) return { id: w.id, text: w.text, x: at[i][0], y: at[i][1], dir: at[i][2] };
+          const t = w.text, places = [];
+          for (const p of tops) for (const dir of [0, 4]) {
+            const o = text[p], find = dir ? back(t) : t, [x, y, d] = at[p];
+            for (let k = o.indexOf(find); k >= 0; k = o.indexOf(find, k + 1)) { const j = dir ? k + t.length - 1 : k; places.push({ id: w.id, text: t, x: x + j * DX[d], y: y + j * DY[d], dir: (d + dir) % 8 }); }
+          }
+          return places[rnd(places.length)];
+        });
+        return { w: W, h: H, rows: Array.from({ length: H }, (_, y) => Array.from(cell.subarray(y * W, y * W + W), c => ABC[c - 1]).join('')), entries };
+      }
+      // Does not fit: a little taller, and wider only when it is already tall. From 14x20 on it goes straight to 16
+      // wide, the shape that leaves the biggest letters on a phone.
+      if (H < (W < WIDE ? W + 3 : W < WIDEST ? 20 : TALL)) H++; else { W = Math.max(W + 1, W >= WIDE ? WIDEST : 0); H = Math.max(W, H - 1); }
+    }
+  }
+
+  const cells = (x, y, dir, len) => Array.from({ length: len }, (_, i) => [x + i * DX[dir], y + i * DY[dir]]);
+  function line(g, x, y, x2, y2) {
+    if (![x, y, x2, y2].every(Number.isInteger) || Math.min(x, y, x2, y2) < 0 || Math.max(x, x2) >= g.w || Math.max(y, y2) >= g.h) return null;
+    const dx = x2 - x, dy = y2 - y;
+    if ((!dx && !dy) || (dx && dy && Math.abs(dx) !== Math.abs(dy))) return null;
+    const dir = DX.findIndex((v, d) => v === Math.sign(dx) && DY[d] === Math.sign(dy)), len = Math.max(Math.abs(dx), Math.abs(dy)) + 1;
+    return { x, y, dir, len, text: cells(x, y, dir, len).map(c => g.rows[c[1]][c[0]]).join('') };
+  }
+  function match(g, words, x, y, x2, y2, isFound) {
+    const l = line(g, x, y, x2, y2);
+    if (!l) return null;
+    const rev = back(l.text), hits = [];
+    for (const w of words) {
+      const found = !!(isFound && isFound(w.id));
+      if (w.text === l.text) hits.push({ id: w.id, at: [x, y, l.dir], found, v: found * 2 });
+      else if (w.text === rev) hits.push({ id: w.id, at: [x2, y2, (l.dir + 4) % 8], found, v: found * 2 + 1 });
+    }
+    const h = hits.sort((a, b) => a.v - b.v)[0];
+    return h ? { id: h.id, at: h.at, found: h.found } : null;
+  }
+
+  const Soup = { build, line, match, cells, DX, DY, RUDE };
+  if (typeof module !== 'undefined' && module.exports) module.exports = Soup;
+  else root.Soup = Soup;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>
 /* Tripalabra: rules and state. No DOM.
+ *
+ * Two games share everything but the board: 'cross' (crossword) and 'soup' (word search, soup.js). In the soup
+ * the words are public and what is secret is where they are: a place is only told to who found it, or to all at
+ * the end. (The letters are public, so a program could still solve it.)
  *
  * The host's phone runs a Host (authority, the only one that knows the answers) and a Client; every other
  * phone runs only a Client. The host's own Client talks to its Host by direct call with the same messages,
@@ -1232,12 +1465,13 @@ window.Net = {
   'use strict';
 
   const T = {
-    COUNTDOWN: 3000, TURN: 40000, LAST: 10000, GRACE: 700, PAUSE: 3000, BLOCK: 15000,
+    COUNTDOWN: 3000, TURN: 40000, SOUP: 20000, LAST: 10000, GRACE: 700, PAUSE: 3000, BLOCK: 15000,
     TICK: 250, BEAT: 4000, GONE: 11000, RETRY: 1500, KNOCK: 2000, NOBODY: 9000, SLEEP: 3000, ABSENT: 60000, KEEP: 12 * 3600e3
   };
   const MAX = 8, MIN = 2, WORDS = 3, MINLEN = 3, MAXLEN = 12, CLUE = 60, NAME = 24, LIVES = 3, PER_TURN = 2;
-  const ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', VERSION = 1;
-  const HOST_ONLY = ['mode', 'start', 'kick', 'again', 'finish', 'skip'];
+  const ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', VERSION = 2;
+  const GAMES = ['cross', 'soup'], MODES = ['race', 'potato'];
+  const HOST_ONLY = ['game', 'mode', 'start', 'kick', 'again', 'finish', 'skip'];
 
   const LETTER = /^[A-ZÑ]$/;
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -1283,32 +1517,39 @@ window.Net = {
     const map = (v, max, key, f) => { const o = {}, l = v && typeof v === 'object' ? Object.keys(v) : bad(); if (l.length > max) bad(); for (const k of l) o[str(k, key)] = f(v[k]); return o; };
     const id = v => str(v, ID), wid = v => str(v, WID), word = v => str(v, WORD), letter = v => str(v, LETTER), n = v => int(v, 0, 1e9), few = v => int(v, 0, 999);
     const clock = v => Array.isArray(v) ? [n(v[0]), n(v[1])] : bad();
+    const spot = v => Array.isArray(v) ? [int(v[0], 0, 99), int(v[1], 0, 99), int(v[2], 0, 7)] : bad();       // first letter and direction
     const unique = (l, k) => new Set(l.map(o => o[k])).size === l.length ? l : bad();
     const shapes = {
       s(m) {
-        const o = { r: n(m.r), ph: one(m.ph, ['lobby', 'words', 'countdown', 'play', 'end']), mode: one(m.mode, ['race', 'potato']), rd: int(m.rd, 1, 1e6), g: maybe(m.g, v => str(v, TAG)),
+        const o = { r: n(m.r), ph: one(m.ph, ['lobby', 'words', 'countdown', 'play', 'end']), mode: one(m.mode, MODES), gm: one(m.gm, GAMES), rd: int(m.rd, 1, 1e6), g: maybe(m.g, v => str(v, TAG)),
           pl: unique(arr(m.pl, 2 * MAX, p => ({ id: id(p.id), name: clean(p.name, NAME), c: int(p.c, 0, MAX - 1), on: !!p.on, left: !!p.left, ready: !!p.ready, in: !!p.in, n: few(p.n), tot: maybe(p.tot, few), li: int(p.li, 0, LIVES), v: n(p.v) })), 'id'),
           sc: map(m.sc, 200, ID, s => ({ wins: n(s.wins), losses: n(s.losses), played: n(s.played) })), wait: !!m.wait };
         if (m.tm) o.tm = [...clock(m.tm), n(m.tm[2])];
         if (m.up) o.up = clock(m.up);
         if (m.tu) o.tu = { id: id(m.tu.id), n: n(m.tu.n), solved: few(m.tu.solved), skipped: arr(m.tu.skipped, 2 * MAX, id) };
         if (m.so) o.so = map(m.so, MAX * WORDS, WID, v => Array.isArray(v) ? [word(v[0]), id(v[1])] : bad());
+        if (m.at) o.at = map(m.at, MAX * WORDS, WID, spot);
         if (m.an) o.an = map(m.an, MAX * WORDS, WID, word);
         if (m.en) o.en = { why: one(m.en.why, ['solved', 'lives', 'left', 'last', 'stopped']), winner: maybe(m.en.winner, id), loser: maybe(m.en.loser, id), ms: n(m.en.ms),
           rank: arr(m.en.rank, 2 * MAX, r => ({ id: id(r.id), place: int(r.place, 1, 2 * MAX), solved: few(r.solved), total: maybe(r.total, few), lives: maybe(r.lives, v => int(v, 0, LIVES)) })) };
         if (m.er === 'grid') o.er = 'grid';
+        if (o.gm === 'soup' && !o.at && (o.ph === 'end' || (o.ph === 'play' && o.mode === 'potato'))) bad();
         if ((o.ph === 'end') !== !!o.en || (o.ph === 'play' && o.mode === 'potato' && !(o.tu && o.so)) || (/countdown|play|end/.test(o.ph) && !o.g)) bad();
         return o;
       },
-      g: m => ({ g: str(m.g, TAG), w: int(m.w, 1, 300), h: int(m.h, 1, 300), i: n(m.i), e: unique(arr(m.e, MAX * WORDS, e => ({ id: wid(e.id), x: int(e.x, 0, 300), y: int(e.y, 0, 300), d: one(e.d, ['a', 'd']), n: int(e.n, 1, 99), l: int(e.l, MINLEN, MAXLEN), a: id(e.a),
+      g: m => m.rows ? shapes.soup(m) : ({ g: str(m.g, TAG), w: int(m.w, 1, 300), h: int(m.h, 1, 300), i: n(m.i), e: unique(arr(m.e, MAX * WORDS, e => ({ id: wid(e.id), x: int(e.x, 0, 300), y: int(e.y, 0, 300), d: one(e.d, ['a', 'd']), n: int(e.n, 1, 99), l: int(e.l, MINLEN, MAXLEN), a: id(e.a),
         c: clean(e.c, CLUE), f: maybe(e.f, letter) })), 'id') }),
+      soup(m) {
+        const o = { g: str(m.g, TAG), w: int(m.w, 1, 60), h: int(m.h, 1, 60), i: 1, rows: arr(m.rows, 60, r => str(r, /^[A-ZÑ]{1,60}$/)), e: unique(arr(m.e, MAX * WORDS, e => ({ id: wid(e.id), a: id(e.a), w: word(e.w) })), 'id') };
+        return o.rows.length === o.h && o.rows.every(r => r.length === o.w) ? o : bad();
+      },
       p: m => ({ g: maybe(m.g, v => str(v, TAG)), v: n(m.v), n: clean(m.n, 24), q: n(m.q), res: maybe(m.res, v => str(v, /^[a-z]{1,12}$/)), words: arr(m.words, WORDS, w => w && { text: word(w.text), clue: clean(w.clue, CLUE) }),
-        bad: arr(m.bad, WORDS, b => maybe(b, v => str(v, /^[a-z]{1,12}$/))), done: map(m.done, MAX * WORDS, WID, word), own: map(m.own, MAX * WORDS, WID, word), let: map(m.let, 300, XY, letter), pause: map(m.pause, MAX * WORDS, WID, clock), block: maybe(m.block, clock) }),
-      d: m => ({ u: n(m.u), e: maybe(m.e, wid), c: map(m.c, 300, XY, letter) }),
+        bad: arr(m.bad, WORDS, b => maybe(b, v => str(v, /^[a-z]{1,12}$/))), done: map(m.done, MAX * WORDS, WID, word), own: map(m.own, MAX * WORDS, WID, word), let: map(m.let, 300, XY, letter), at: map(m.at || {}, MAX * WORDS, WID, spot), tip: map(m.tip || {}, MAX * WORDS, WID, v => spot([v[0], v[1], 0]).slice(0, 2)), pause: map(m.pause, MAX * WORDS, WID, clock), block: maybe(m.block, clock) }),
+      d: m => ({ u: n(m.u), e: maybe(m.e, wid), c: map(m.c, 300, XY, letter), l: maybe(m.l, v => arr(v, 4, k => int(k, 0, 99)).length === 4 ? v.slice(0, 4) : bad()) }),
       no: m => ({ why: one(m.why, ['started', 'full', 'kicked', 'version']) }),
       x: () => ({})
     };
-    return m => { try { return m && has(shapes, m.t) ? { t: m.t, ...shapes[m.t](m) } : null; } catch (e) { return null; } };
+    return m => { try { return m && m.t !== 'soup' && has(shapes, m.t) ? { t: m.t, ...shapes[m.t](m) } : null; } catch (e) { return null; } };
   })();
 
   /* ---------------------------------------------------------------- Host */
@@ -1325,6 +1566,7 @@ window.Net = {
     const active = () => S.players.filter(p => p.playing && !p.left);
     const setClock = ms => { S.clock = { id: ++S.tid, at: now() + ms, tot: ms }; };
     const E = id => S.grid && S.grid.entries.find(e => e.id === id);
+    const soup = () => S.game === 'soup';
 
     // Moves every running time: the host slept, was reloaded, or the game is waiting for someone.
     function shift(ms, withPeople) {
@@ -1405,7 +1647,7 @@ window.Net = {
       let g = null;
       for (let i = 0; i < 4 && !g; i++) {
         try {
-          const r = env.grid.build(list.map(w => ({ id: w.id, text: w.text })), 1 + rnd(2147483646));
+          const r = (soup() ? env.soup : env.grid).build(list.map(w => ({ id: w.id, text: w.text })), 1 + rnd(2147483646), env.lang);
           if (r && list.every(w => r.entries.filter(e => e.id === w.id && e.text === w.text).length === 1)) g = r;
         } catch (e) { /* next seed */ }
       }
@@ -1413,13 +1655,14 @@ window.Net = {
       S.fault = null;
       S.grid = { w: g.w, h: g.h, islands: g.islands, entries: g.entries.map(e => {
         const w = list.find(o => o.id === e.id);
-        return { id: e.id, text: e.text, x: e.x, y: e.y, dir: e.dir, num: e.num, author: w.author, clue: w.clue };
+        return { id: e.id, text: e.text, x: e.x, y: e.y, dir: e.dir, num: e.num, author: w.author, clue: soup() ? '' : w.clue };
       }) };
+      if (soup()) S.grid.rows = g.rows;
       S.gid = S.round + '.' + rnd(1e9);
-      S.done = {}; S.turn = null; S.end = null; S.startAt = null; S.phase = 'countdown';
+      S.done = {}; S.at = {}; S.turn = null; S.end = null; S.startAt = null; S.phase = 'countdown';
       for (const p of S.players) {
-        Object.assign(p, { playing: !p.left, done: {}, hints: {}, pause: {}, block: null, n: 0, lives: LIVES, lastAt: 0, dirty: true });
-        if (S.mode === 'race') {
+        Object.assign(p, { playing: !p.left, done: {}, at: {}, hints: {}, pause: {}, block: null, n: 0, lives: LIVES, lastAt: 0, dirty: true });
+        if (S.mode === 'race' && !soup()) {
           for (const e of S.grid.entries) if (e.author === p.id) p.done[e.id] = 1;
           cascade(p.done, p.hints);
           count(p);
@@ -1428,11 +1671,13 @@ window.Net = {
       setClock(T.COUNTDOWN);
       newGrid = dirty = true;
     }
-    const count = p => { p.n = S.grid.entries.filter(e => e.author !== p.id && p.done[e.id]).length; };
-    const totalFor = p => S.grid.entries.filter(e => e.author !== p.id).length;
+    const counts = (e, p) => soup() || e.author !== p.id;      // in the soup one's own words are to be found too
+    const count = p => { p.n = S.grid.entries.filter(e => counts(e, p) && p.done[e.id]).length; };
+    const totalFor = p => S.grid.entries.filter(e => counts(e, p)).length;
     // Words whose letters are all visible through the words that cross them are solved too.
     function cascade(done, hints, who) {
       const added = [];
+      if (soup()) return added;
       for (let again = true; again;) {
         again = false;
         const seen = new Set(Object.keys(hints || {}));
@@ -1450,7 +1695,7 @@ window.Net = {
         if (w) end('solved', w);
       } else { S.order = shuffle(active().map(p => p.id)); nextTurn(true); }
     }
-    const canSolve = p => S.grid.entries.some(e => !S.done[e.id] && e.author !== p.id);
+    const canSolve = p => S.grid.entries.some(e => !S.done[e.id] && counts(e, p));
     // With two or more people in the game somebody can always solve something: a word has only one author.
     function nextTurn(first) {
       const n = S.order.length, at = first ? -1 : S.order.indexOf(S.turn.id), skipped = [];
@@ -1464,7 +1709,7 @@ window.Net = {
       if (!next) return end('stopped');
       S.turn = { id: next.id, n: (S.turn ? S.turn.n : 0) + 1, solved: 0, skipped };
       S.waiting = false;
-      setClock(missing() > 1 ? T.TURN : T.LAST); dirty = true;
+      setClock(missing() < 2 ? T.LAST : soup() ? T.SOUP : T.TURN); dirty = true;
     }
     const missing = () => S.grid.entries.filter(e => !S.done[e.id]).length;
     // A turn that ends without solving anything: one life less. With a single word left, writing it loses and
@@ -1517,7 +1762,18 @@ window.Net = {
         ready();
       },
       edit(p) { if (S.phase !== 'words') return 'phase'; p.ready = false; dirty = true; },
+      find(p, d) {
+        if (!soup()) return 'game';
+        const why = refuse(p, d, {});
+        if (why) return why;
+        const done = S.mode === 'race' ? p.done : S.done, m = env.soup.match(S.grid, S.grid.entries, d.x, d.y, d.x2, d.y2, id => done[id]);
+        if (!m) return 'wrong';
+        if (m.found) return;
+        (S.mode === 'race' ? p.at : S.at)[m.id] = m.at;
+        solve(p, E(m.id));
+      },
       guess(p, d) {
+        if (soup()) return 'game';
         const e = E(d.e), why = refuse(p, d, e);
         if (why) return why;
         if ((S.mode === 'race' ? p.done : S.done)[e.id]) return;
@@ -1529,6 +1785,8 @@ window.Net = {
         const e = E(d.e), why = refuse(p, d, e, true);
         if (why) return why;
         if (p.done[e.id]) return 'solved';
+        if (soup() && p.hints[e.id]) return 'hinted';
+        if (soup()) { p.hints[e.id] = 1; p.block = { id: ++S.tid, at: now() + T.BLOCK }; return; }
         const seen = new Set(Object.keys(p.hints));
         for (const o of S.grid.entries) if (p.done[o.id]) cellsOf(o, o.text.length).forEach(c => seen.add(c));
         const free = cellsOf(e, e.text.length).filter(c => !seen.has(c)), want = keyOf(d.x, d.y);
@@ -1546,6 +1804,11 @@ window.Net = {
         if (S.phase !== 'lobby' && S.phase !== 'words') return 'phase';
         if (d.mode !== 'race' && d.mode !== 'potato') return 'mode';
         S.mode = d.mode; dirty = true;
+      },
+      game(p, d) {
+        if (S.phase !== 'lobby' && S.phase !== 'words') return 'phase';
+        if (!GAMES.includes(d.game)) return 'game';
+        S.game = d.game; dirty = true;
       },
       start() {
         if (S.phase !== 'lobby') return 'phase';
@@ -1572,9 +1835,10 @@ window.Net = {
       again(p, d) {
         if (S.phase !== 'end') return 'phase';
         if (d.mode === 'race' || d.mode === 'potato') S.mode = d.mode;
+        if (GAMES.includes(d.game)) S.game = d.game;
         // Who closed the page long ago is left out, and can come back with the code.
-        S.players = here().filter(o => o.on || now() - o.seen < T.ABSENT); S.round++; S.grid = null; S.gid = null; S.end = null; S.startAt = null; S.done = {};
-        for (const o of S.players) Object.assign(o, { words: [], bad: [], ready: false, playing: false, done: {}, hints: {}, n: 0, lives: LIVES, dirty: true });
+        S.players = here().filter(o => o.on || now() - o.seen < T.ABSENT); S.round++; S.grid = null; S.gid = null; S.end = null; S.startAt = null; S.done = {}; S.at = {};
+        for (const o of S.players) Object.assign(o, { words: [], bad: [], ready: false, playing: false, done: {}, at: {}, hints: {}, n: 0, lives: LIVES, dirty: true });
         S.phase = S.players.length < MIN ? 'lobby' : 'words'; dirty = true;
       }
     };
@@ -1586,7 +1850,7 @@ window.Net = {
         if (S.turn.id !== p.id || d.u !== S.turn.n) return 'turn';
         if (S.waiting) return 'waiting';
       }
-      if (e.author === p.id) return 'own';
+      if (e.author === p.id && !soup()) return 'own';
       if (p.block && p.block.at > now()) return 'blocked';
       if (!isHint && p.pause[e.id] && p.pause[e.id].at > now()) return 'paused';
     }
@@ -1607,6 +1871,7 @@ window.Net = {
     /* messages out */
     const left = c => Math.max(0, Math.round(c.at - now()));
     function gridMsg() {
+      if (soup()) return { t: 'g', g: S.gid, w: S.grid.w, h: S.grid.h, rows: S.grid.rows, e: S.grid.entries.map(e => ({ id: e.id, a: e.author, w: e.text })) };
       return { t: 'g', g: S.gid, w: S.grid.w, h: S.grid.h, i: S.grid.islands, e: S.grid.entries.map(e => {
         const o = { id: e.id, x: e.x, y: e.y, d: e.dir, n: e.num, l: e.text.length, a: e.author };
         if (e.clue) o.c = e.clue; else o.f = e.text[0];
@@ -1614,7 +1879,7 @@ window.Net = {
       }) };
     }
     function pub() {
-      const m = { t: 's', r: S.rev, code: S.code, ph: S.phase, mode: S.mode, rd: S.round, g: S.gid,
+      const m = { t: 's', r: S.rev, code: S.code, ph: S.phase, mode: S.mode, gm: soup() ? 'soup' : 'cross', rd: S.round, g: S.gid,
         pl: S.players.map(p => ({ id: p.id, name: p.name, c: p.color, on: p.on, left: p.left, ready: p.ready, in: p.playing, n: p.n, tot: S.grid && S.mode === 'race' ? totalFor(p) : null, li: p.lives, v: p.v })),
         sc: S.score };
       if (S.clock) m.tm = [S.clock.id, left(S.clock), S.clock.tot];
@@ -1624,6 +1889,10 @@ window.Net = {
         m.so = {};
         for (const e of S.grid.entries) if (S.done[e.id]) m.so[e.id] = [e.text, S.done[e.id]];
       }
+      if (S.grid && soup() && (S.end || S.mode === 'potato')) {      // where the words are: only the found ones, until the end
+        m.at = {};
+        for (const e of S.grid.entries) if (S.at[e.id] || S.end) m.at[e.id] = S.at[e.id] || [e.x, e.y, e.dir];
+      }
       if (S.end) { m.en = S.end; m.an = {}; for (const e of S.grid.entries) m.an[e.id] = e.text; }
       if (S.fault) m.er = S.fault;
       return m;
@@ -1631,6 +1900,15 @@ window.Net = {
     function priv(p) {
       const m = { t: 'p', g: S.gid, v: p.v, n: p.nonce, q: p.q, res: p.res, words: p.words, bad: p.bad, done: {}, own: {}, let: {}, pause: {} };
       if (!S.grid || !p.playing) return m;
+      if (p.block && left(p.block)) m.block = [p.block.id, left(p.block)];
+      if (soup()) {
+        m.at = {}; m.tip = {};
+        for (const e of S.grid.entries) {
+          if (e.author === p.id) m.own[e.id] = e.text;
+          if (p.done[e.id]) { m.done[e.id] = e.text; m.at[e.id] = p.at[e.id]; } else if (p.hints[e.id]) m.tip[e.id] = [e.x, e.y];
+        }
+        return m;
+      }
       const letters = {};
       for (const e of S.grid.entries) {
         if (e.author === p.id) m.own[e.id] = e.text;
@@ -1639,7 +1917,6 @@ window.Net = {
       }
       for (const c in p.hints) m.let[c] = letters[c];
       for (const k in p.pause) { if (left(p.pause[k])) m.pause[k] = [p.pause[k].id, left(p.pause[k])]; else delete p.pause[k]; }
-      if (p.block && left(p.block)) m.block = [p.block.id, left(p.block)];
       return m;
     }
 
@@ -1668,6 +1945,8 @@ window.Net = {
         p.dirty = true; // a repeated action only gets its answer again
       } else if (m.t === 'd') {
         if (S.phase !== 'play' || S.mode !== 'potato' || S.turn.id !== from || m.u !== S.turn.n || !m.c || typeof m.c !== 'object') return;
+        // The line under the finger of who has the turn.
+        if (soup()) { const l = Array.isArray(m.l) && m.l.length === 4 && m.l.every((v, i) => Number.isInteger(v) && v >= 0 && v < (i % 2 ? S.grid.h : S.grid.w)) ? m.l : null; return send({ t: 'd', u: S.turn.n, e: null, c: {}, l }); }
         const ok = new Set(S.grid.entries.flatMap(e => cellsOf(e, e.text.length))), c = {};
         for (const k of Object.keys(m.c).slice(0, 60)) if (ok.has(k) && LETTER.test(m.c[k])) c[k] = m.c[k];
         send({ t: 'd', u: S.turn.n, e: E(m.e) ? m.e : null, c });
@@ -1723,9 +2002,9 @@ window.Net = {
       close() { send({ t: 'x' }); try { env.net.nearby && env.net.nearby.stop(); } catch (e) { /* optional */ } }
     };
   }
-  const newState = (code, hostId, mode) => ({
-    code, hostId, mode: mode === 'potato' ? 'potato' : 'race', phase: 'lobby', round: 1, rev: 0, tid: 0, clock: null, startAt: null, startId: 0,
-    players: [], order: [], turn: null, waiting: false, grid: null, gid: null, done: {}, end: null, score: {}, banned: {}, fault: null
+  const newState = (code, hostId, mode, game) => ({
+    code, hostId, game: game === 'soup' ? 'soup' : 'cross', mode: mode === 'potato' ? 'potato' : 'race', phase: 'lobby', round: 1, rev: 0, tid: 0, clock: null, startAt: null, startId: 0,
+    players: [], order: [], turn: null, waiting: false, grid: null, gid: null, done: {}, at: {}, end: null, score: {}, banned: {}, fault: null
   });
 
   /* -------------------------------------------------------------- Client */
@@ -1733,7 +2012,7 @@ window.Net = {
   function Client(env, me, code, isHost, opts, out) {
     const now = env.now, nonce = Math.floor(env.random() * 1e12).toString(36) + Math.floor(env.random() * 1e12).toString(36);
     let hostId = opts.hostId || null, s = null, g = null, p = null, error = null, closed = false;
-    let clocks = {}, draft = {}, pending = {}, live = null, sel = null, events = [];
+    let clocks = {}, draft = {}, pending = {}, drag = null, live = null, sel = null, events = [];
     let queue = [], inflight = null, seq = 0, sentAt = 0, draftDirty = false;
     let heard = now(), beatAt = 0, knockAt = 0, askAt = 0, last = now(), born = now(), stamp = '';
     let mine = { words: [], errors: [] };
@@ -1753,6 +2032,7 @@ window.Net = {
     /* grid as this player sees it */
     const entry = id => g && g.entries.find(e => e.id === id);
     const potato = () => s.mode === 'potato';
+    const soup = () => !!s && s.gm === 'soup';
     const priv = () => p && s && p.g === s.g ? p : null;
     const solvedText = id => { const q = priv(); return s.an ? s.an[id] : potato() ? s.so && s.so[id] && s.so[id][0] : q && q.done[id]; };
     const byMe = id => { const q = priv(); return potato() ? !!(s.so && s.so[id]) : !!(q && q.done[id]); };
@@ -1781,7 +2061,7 @@ window.Net = {
       return null;
     }
     function tidySel() {
-      if (!g || !s || g.id !== s.g) { sel = null; return; }
+      if (!g || !s || g.id !== s.g || soup()) { sel = null; return; }
       const e = sel && entry(sel.e);
       if (!e) return choose(step(1, null));
       if (phase() === 'play' && solvedText(e.id) && sel.auto !== false) { const n = step(1, e.id); if (n) choose(n); }
@@ -1795,7 +2075,10 @@ window.Net = {
     }
     function transmit() { sentAt = now(); send({ t: 'a', n: nonce, q: inflight.q, k: inflight.k, d: inflight.d }); }
     function answered(a, why) {
-      if (a.k === 'guess') {
+      if (a.k === 'find') {
+        // In hot potato a good one stays painted until the public state brings it.
+        if (pending[a.d.e]) { if (why || !potato()) delete pending[a.d.e]; if (why) events.push({ type: 'unfound', entry: a.d.e, why }); }
+      } else if (a.k === 'guess') {
         delete pending[a.d.e];
         const e = entry(a.d.e);
         if (why && e && why !== 'paused' && why !== 'blocked' && why !== 'waiting' && a.d.g === g.id) {
@@ -1805,13 +2088,13 @@ window.Net = {
           if (why === 'wrong') { events.push({ type: 'wrong', entry: e.id, word: a.d.w }); if (sel && sel.e === e.id) choose(e); }
         }
       } else if (a.k === 'words') mine.sending = false;
-      if (why && a.k !== 'guess' && a.k !== 'words') events.push({ type: 'refused', action: a.k, why });
+      if (why && a.k !== 'guess' && a.k !== 'find' && a.k !== 'words') events.push({ type: 'refused', action: a.k, why });
       pump();
     }
     // A full word goes to the host by itself. One that got full through the word being typed waits for it:
     // if that one is right this one comes along, and if it is wrong one mistake is not punished twice.
     function recheck() {
-      if (!mayType()) return;
+      if (!mayType() || soup()) return;
       const L = locks(), cur = sel && usable(entry(sel.e)) ? entry(sel.e) : null;
       for (const e of cur ? [cur, ...g.entries.filter(o => o !== cur)] : g.entries) {
         if (!usable(e) || pending[e.id] || left('w' + e.id)) continue;
@@ -1822,13 +2105,14 @@ window.Net = {
       }
       pump();
     }
-    function wipe() { draft = {}; pending = {}; queue = queue.filter(a => a.k !== 'guess'); draftDirty = false; }
+    function wipe() { draft = {}; pending = {}; drag = null; queue = queue.filter(a => a.k !== 'guess' && a.k !== 'find'); draftDirty = false; }
 
     /* messages in */
     function onState(m) {
       if (s && m.r < s.r) return;
       const was = s, wasIn = member(), before = phase(), prevTurn = s && s.tu;
       s = m; heard = now();
+      if (m.gm === 'soup' && m.so) for (const k in m.so) delete pending[k];
       clock('main', m.tm); clock('up', m.up && [m.up[0], -m.up[1]]);
       if (error === 'nobody') error = null;
       if (!member()) { if (wasIn) knockAt = 0; return; }
@@ -1862,11 +2146,13 @@ window.Net = {
       if (was && was.g === m.g && m.g) {
         for (const k in m.done) if (!was.done[k]) events.push({ type: 'solved', entry: k, by: me });
         for (const c in m.let) if (!was.let[c]) { const [x, y] = c.split(',').map(Number); delete draft[c]; events.push({ type: 'hint', x, y }); }
+        for (const k in m.tip) if (!was.tip[k]) events.push({ type: 'hint', entry: k, x: m.tip[k][0], y: m.tip[k][1] });
       }
       if (inflight && m.n === nonce && m.q >= inflight.q) { const a = inflight; inflight = null; answered(a, m.q === a.q ? m.res : null); }
     }
     function onGrid(m) {
       if (g && g.id === m.g) return;
+      if (m.rows) { g = { id: m.g, w: m.w, h: m.h, islands: 1, rows: m.rows, cells: [], entries: m.e.map(e => ({ id: e.id, a: e.a, text: e.w, l: e.w.length, cells: [] })) }; return; }
       const order = (a, b) => a.d === b.d ? a.n - b.n : a.d === 'a' ? -1 : 1;
       g = { id: m.g, w: m.w, h: m.h, islands: m.i, entries: m.e.slice().sort(order) };
       const cells = {};
@@ -1902,7 +2188,7 @@ window.Net = {
       if (m.t === 's') onState(m);
       else if (m.t === 'p') onPrivate(m);
       else if (m.t === 'g') onGrid(m);
-      else if (m.t === 'd') { if (!s || !s.tu || s.tu.n !== m.u || myTurn()) return; live = { e: m.e, c: m.c }; return emit(); }
+      else if (m.t === 'd') { if (!s || !s.tu || s.tu.n !== m.u || myTurn()) return; live = soup() ? m.l && { l: m.l } : { e: m.e, c: m.c }; return emit(); }
       else if (m.t === 'no') {
         if (m.why === 'started' || m.why === 'full') { error = m.why; knockAt = now() + T.BEAT; return emit(); }
         return shut(m.why);
@@ -1924,7 +2210,7 @@ window.Net = {
         if (inflight && t - sentAt >= T.RETRY) transmit();
         if (draftDirty && myTurn() && phase() === 'play') {
           draftDirty = false;
-          send({ t: 'd', u: s.tu.n, e: sel && sel.e, c: draft });
+          send(soup() ? { t: 'd', u: s.tu.n, e: null, c: {}, l: drag } : { t: 'd', u: s.tu.n, e: sel && sel.e, c: draft });
         }
         recheck();
       }
@@ -1936,9 +2222,54 @@ window.Net = {
     const away = () => !isHost && !!s && now() - heard > T.GONE;
     const upMs = () => clocks.up ? Math.max(0, now() - clocks.up.at) : 0;
 
+    /* the soup, for the person */
+    const openWords = () => g.entries.filter(e => !solvedText(e.id) && !pending[e.id]);
+    // The same limits the host has, so a line that cannot count is not even painted: two words a turn, and the
+    // word before the last one passes the turn.
+    const canFind = () => mayType() && !(potato() && Object.keys(pending).length && (s.tu.solved + Object.keys(pending).length >= PER_TURN || openWords().length < 2));
+    const canHint = e => !!(mayType() && !potato() && !asking('hint') && e && !solvedText(e.id) && !pending[e.id] && !priv().tip[e.id]);
+    function soupUser(type, d) {
+      if (!g || g.id !== s.g || !g.rows) return false;
+      if (type === 'drag') {
+        const l = [d.x, d.y, d.x2, d.y2], was = drag;
+        drag = myTurn() && env.soup.line(g, ...l) ? l : null;
+        if (String(was) !== String(drag)) draftDirty = true;
+        return !!drag;
+      }
+      if (type === 'hint') { const e = entry(d.entry); if (!canHint(e)) return false; act('hint', { g: g.id, e: e.id }); emit(); return true; }
+      if (type !== 'find' || !canFind()) return false;
+      if (drag) { drag = null; draftDirty = true; }
+      const m = env.soup.match(g, g.entries, d.x, d.y, d.x2, d.y2, id => solvedText(id) || pending[id]);
+      if (!m || m.found) { events.push({ type: 'miss', entry: m ? m.id : null, x: d.x, y: d.y, x2: d.x2, y2: d.y2 }); emit(); return false; }
+      pending[m.id] = m.at;
+      act('find', { g: g.id, u: s.tu ? s.tu.n : 0, e: m.id, x: d.x, y: d.y, x2: d.x2, y2: d.y2 });
+      emit(); return true;
+    }
+    // Where a word is, for who may know it; nothing if what the host says does not read like that word.
+    function spotOf(e) {
+      const q = priv(), a = pending[e.id] || (q && q.at[e.id]) || (s.at && s.at[e.id]);
+      if (!a) return null;
+      const [x2, y2] = env.soup.cells(a[0], a[1], a[2], e.l)[e.l - 1], l = env.soup.line(g, a[0], a[1], x2, y2);
+      return l && l.text === e.text ? { x: a[0], y: a[1], dir: a[2], x2, y2 } : null;
+    }
+    function soupView(v) {
+      const q = priv(), color = id => (s.pl.find(o => o.id === id) || {}).c;
+      v.grid = { id: g.id, soup: true, w: g.w, h: g.h, rows: g.rows, entries: g.entries.map(e => {
+        const tip = q && q.tip[e.id];
+        return { id: e.id, text: e.text, len: e.l, author: e.a, color: color(e.a), mine: e.a === me,
+          state: byMe(e.id) ? 'solved' : pending[e.id] ? 'checking' : solvedText(e.id) ? 'revealed' : 'open',
+          at: spotOf(e), by: potato() && s.so[e.id] ? s.so[e.id][1] : null, hint: tip ? { x: tip[0], y: tip[1] } : null };
+      }) };
+      v.live = live && live.l && !myTurn() ? { x: live.l[0], y: live.l[1], x2: live.l[2], y2: live.l[3] } : null;
+      v.can.find = canFind();
+      v.can.hint = openWords().some(canHint);
+      return v;
+    }
+
     /* what the person does */
     function user(type, d) {
       d = d || {};
+      if (soup() && ['select', 'move', 'key', 'back', 'hint', 'find', 'drag'].includes(type)) return soupUser(type, d);
       if (type === 'select') {
         if (!g || !s || g.id !== s.g) return false;
         if (d.entry != null) { const e = entry(d.entry); if (!e) return false; choose(e); sel.auto = false; }
@@ -2004,7 +2335,7 @@ window.Net = {
 
     /* view */
     function view() {
-      const ph = phase(), v = { phase: ph, error: error || (s && s.er) || null, code, isHost, me, net: out.status(), hostAway: away(), mode: s ? s.mode : null, round: s ? s.rd : 0,
+      const ph = phase(), v = { phase: ph, error: error || (s && s.er) || null, code, isHost, me, net: out.status(), hostAway: away(), mode: s ? s.mode : null, game: s ? s.gm : null, round: s ? s.rd : 0,
         players: [], score: [], my: { words: mine.words, errors: mine.errors, ready: false, sending: !!mine.sending },
         grid: null, cells: [], sel: null, turn: null, timeLeft: null, timeTotal: null, elapsed: null, waiting: false, blocked: 0,
         progress: [], ranking: [], winner: null, loser: null, endWhy: null, missing: null, gone: [], events: [], can: {} };
@@ -2016,7 +2347,7 @@ window.Net = {
       const my = v.players.find(o => o.me), here = v.players.filter(o => !o.left).length;
       v.my.ready = my.ready;
       v.can = { start: isHost && ph === 'lobby' && here >= MIN, again: isHost && ph === 'end', finish: isHost && (ph === 'play' || ph === 'countdown'), kick: isHost,
-        mode: isHost && (ph === 'lobby' || ph === 'words'), type: false, hint: false, pass: canPass(), give: canGive(), skip: false };
+        mode: isHost && (ph === 'lobby' || ph === 'words'), game: isHost && (ph === 'lobby' || ph === 'words'), type: false, find: false, hint: false, pass: canPass(), give: canGive(), skip: false };
       // Everybody here is ready and somebody lost the connection: whom we are waiting for.
       const out_ = ph === 'words' ? v.players.filter(o => !o.left && !o.online && !o.ready) : [];
       v.gone = out_.length && v.players.every(o => o.left || !o.online || o.ready) ? out_.map(o => o.id) : [];
@@ -2032,7 +2363,8 @@ window.Net = {
         v.winner = s.en.winner; v.loser = s.en.loser; v.endWhy = s.en.why;
         v.ranking = s.en.rank.map(r => ({ ...r, winner: r.id === s.en.winner, loser: r.id === s.en.loser }));
       }
-      if (!g || g.id !== s.g) return v;
+      if (!g || g.id !== s.g || soup() !== !!g.rows) return v;
+      if (soup()) return soupView(v);
       const L = locks(), q = priv(), color = id => (s.pl.find(o => o.id === id) || {}).c, own = {};
       if (q) for (const e of g.entries) if (q.own[e.id]) e.cells.forEach((c, i) => { own[c] = q.own[e.id][i]; });
       const typeable = mayType();
@@ -2072,7 +2404,8 @@ window.Net = {
   function create(over) {
     const g = typeof globalThis !== 'undefined' ? globalThis : root;
     const env = Object.assign({
-      get net() { return g.Net; }, get grid() { return g.Grid; },
+      get net() { return g.Net; }, get grid() { return g.Grid; }, get soup() { return g.Soup; },
+      get lang() { try { return /^en/i.test(g.document.documentElement.lang) ? 'en' : 'es'; } catch (e) { return 'es'; } },      // of the letters that fill the soup
       // With ?net=local (tests) each tab or frame is another player, as in net.js.
       get storage() { try { return /[?&]net=local\b/.test(g.location.search) ? g.sessionStorage : g.localStorage; } catch (e) { return null; } },
       now: () => g.performance.now(), date: () => Date.now(),
@@ -2090,7 +2423,7 @@ window.Net = {
     let ses = null;
 
     const emit = v => listeners.slice().forEach(f => { try { f(v); } catch (e) { g.console && g.console.error(e); } });
-    const home = error => ({ phase: 'home', error: error || null, code: null, isHost: false, me: env.net && env.net.me ? env.net.me.id : null, net: 'off', hostAway: false, mode: null, round: 0,
+    const home = error => ({ phase: 'home', error: error || null, code: null, isHost: false, me: env.net && env.net.me ? env.net.me.id : null, net: 'off', hostAway: false, mode: null, game: null, round: 0,
       players: [], score: [], my: { words: [], errors: [], ready: false, sending: false }, grid: null, cells: [], sel: null, turn: null, timeLeft: null, timeTotal: null, elapsed: null,
       waiting: false, blocked: 0, progress: [], ranking: [], winner: null, loser: null, endWhy: null, missing: null, gone: [], events: [], can: {} });
     function saved() {
@@ -2156,7 +2489,7 @@ window.Net = {
         opts = opts || {};
         if (opts.name != null) env.net.setName(clean(opts.name, NAME));
         const code = newCode();
-        return open(code, newState(code, env.net.me.id, opts.mode), null, opts.color);
+        return open(code, newState(code, env.net.me.id, opts.mode, opts.game), null, opts.color);
       },
       join(code, opts) {
         opts = opts || {};
@@ -2195,7 +2528,7 @@ window.Net = {
 'use strict';
 const ES = {
   lang: 'English', langTo: 'en',
-  motto: 'Tres palabras cada quien y sale un crucigrama.', create: 'Crear partida', haveCode: 'Tengo código', friends: 'Amigos', soundOn: 'Quitar sonido', soundOff: 'Poner sonido',
+  motto: 'Tres palabras cada quien y sale un crucigrama o una sopa de letras.', create: 'Crear partida', haveCode: 'Tengo código', friends: 'Amigos', soundOn: 'Quitar sonido', soundOff: 'Poner sonido',
   nickPut: 'Tu apodo', nearby: 'abrió una partida aquí cerca', nearbyN: 'Partida aquí cerca, ya son {n}', enter: 'Entrar', myGame: 'Tu partida sigue abierta', comeBack: 'Volver', back: 'Regresar', exit: 'Salir', close: 'Cerrar', nearMore: 'Ver {n} más', nearTitle: 'Cerca de ti',
   nickTitle: '¿Cómo te dicen?', nickNote: 'Así te van a ver los demás.', nickHold: 'Tu apodo', colorTitle: 'Tu papel', done: 'Listo', save: 'Guardar', color: 'Papel {n}',
   codeTitle: 'Escribe el código', codeNote: 'Son 5 letras y números. Los ve quien abrió la partida.', codeBad: 'Ese código no existe. Revísalo.',
@@ -2221,7 +2554,7 @@ const ES = {
 };
 const EN = {
   lang: 'Español', langTo: 'es',
-  motto: 'Three words each, one crossword for everyone.', create: 'New game', haveCode: 'I have a code', friends: 'Friends', soundOn: 'Mute', soundOff: 'Sound on',
+  motto: 'Three words each make a crossword or a word search.', create: 'New game', haveCode: 'I have a code', friends: 'Friends', soundOn: 'Mute', soundOff: 'Sound on',
   nickPut: 'Nickname', nearby: 'opened a game near you', nearbyN: 'Game near you, {n} already in', enter: 'Join', myGame: 'Your game is still open', comeBack: 'Go back', back: 'Back', exit: 'Leave', close: 'Close', nearMore: 'Show {n} more', nearTitle: 'Near you',
   nickTitle: 'What should we call you?', nickNote: 'This is how the others will see you.', nickHold: 'Nickname', colorTitle: 'Your paper', done: 'Done', save: 'Save', color: 'Paper {n}',
   codeTitle: 'Enter the code', codeNote: '5 letters and numbers. Ask whoever started the game for it.', codeBad: 'No game has that code. Check it.',
@@ -2253,6 +2586,7 @@ const T = window.T = (k, vars) => {
   const s = (lang === 'es' ? ES : EN)[k];
   return typeof s !== 'string' ? s : vars ? s.replace(/\{(\w+)\}/g, (m, n) => vars[n] == null ? '' : vars[n]) : s;
 };
+T.more = (es, en) => { Object.assign(ES, es); Object.assign(EN, en); };      // soupboard.js adds its own
 T.set = l => { lang = l; document.documentElement.lang = l === 'es' ? 'es-MX' : 'en'; try { localStorage.setItem(KEY, l); } catch { /* private mode */ } };
 Object.defineProperty(T, 'lang', { get: () => lang });
 document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en';
@@ -2780,6 +3114,7 @@ const SCALE = [392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1
 const SOUNDS = {
   key: () => tick(),
   back: () => tick(0, .13, 1100),
+  slide: (n = 1) => tick(0, .09, 1100 + 130 * n),
   tap: () => tick(0, .1, 1500),
   word(n = 5) { for (let i = 0; i < n; i++) note(SCALE[i % 12], i * .026, .15, .2); note(SCALE[Math.min(11, n)], n * .026 + .03, .24, .5); },
   wrong() { note(174.6, 0, .3, .16, 'triangle'); note(164.8, .09, .3, .22, 'triangle'); },
@@ -2801,6 +3136,493 @@ window.Sound = {
   // Before the first touch there is no sound: phones do not allow it.
   play(name, arg) { if (on && ctx && ctx.state === 'running' || on && wake() && ctx.state === 'running') try { SOUNDS[name](arg); } catch { /* a sound never stops the game */ } }
 };
+})();
+</script>
+<script>
+/* Tripalabra: the word search on screen. -> window.SoupBoard (the sheet), window.SoupScreen (the whole screen), window.SoupArt
+   The sheet borrows size, zoom and camera from Board and changes what is drawn and what a finger does: one finger
+   always slides a strip, two fingers move and zoom. The strip under the finger is black, because it is nobody's yet;
+   when it is a word, its author's ink is pulled over it. */
+(() => {
+'use strict';
+const D = window.Draw, T = window.T, Board = window.Board, Soup = window.Soup, NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); set(e, attrs); if (parent) parent.append(e); return e; };
+const set = (e, attrs) => { for (const k in attrs) e.setAttribute(k, attrs[k]); };
+const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait = ms => new Promise(ok => setTimeout(ok, calm() ? 0 : ms));
+const ease = x => 1 - (1 - x) ** 2;
+const EASE = 'cubic-bezier(.2,.7,.2,1)';
+let uid = 0;
+
+T.more({
+  cross: 'Crucigrama', soup: 'Sopa de letras', cross_: 'Crucigrama', soup_: 'Sopa', whatGame: 'A qué jugamos',
+  raceNote_s: 'Gana quien encuentre todas primero', potatoNote_s: 'Por turnos. Quien halle la última, pierde',
+  wordsNote_s: 'De 3 a 12 letras. Todos las van a buscar en la sopa.', egrid_s: 'No se pudo armar la sopa. Cambien alguna palabra.', waitAll_s: 'Armando la sopa de letras',
+  hint: 'Pista', hintTitle: '¿Cuál no aparece?', hintNote: 'Te enseña dónde empieza. Son 15 segundos sin jugar.', canIn: 'Sigues en {n} s', sheetName: 'Sopa de letras', listName: 'Palabras que faltan: {l}',
+  toGame: { cross: 'Cambiar a crucigrama', soup: 'Cambiar a sopa de letras' }, demo: 'LSOPAE', slide: { race: 'Desliza el dedo sobre cada palabra', potato: 'Desliza el dedo sobre la palabra' }, tapEnd: 'Toca la última letra',
+  mustOne_s: 'Encuentra una palabra', oneMore_s: 'Encuentra otra o pasa', leftRule: 'Quedan {n}. Quien halle la última, pierde', leftMine: 'Quedan {n}. Con la última pierdes', leftLast: 'Queda 1. Quien la tenga, pierde',
+  solvedN_s: '{n} encontradas', shareText_s: 'Nuestra sopa de letras en Tripalabra',
+  lostBy_s: { solved: 'Encontró la última palabra', lives: 'Se quedó sin vidas', left: 'Se fue de la partida', last: 'Se quedó con la última' }, youLostBy_s: { solved: 'Encontraste la última palabra', lives: 'Te quedaste sin vidas', left: 'Te saliste de la partida', last: 'Te quedaste con la última' }
+}, {
+  cross: 'Crossword', soup: 'Word search', cross_: 'Crossword', soup_: 'Word search', whatGame: 'What to play',
+  raceNote_s: 'First to find them all wins', potatoNote_s: 'Take turns. Whoever finds the last, loses',
+  wordsNote_s: '3 to 12 letters. Everyone will hunt for them.', egrid_s: 'These words do not fit together. Change one.', waitAll_s: 'Building the word search',
+  hint: 'Hint', hintTitle: 'Which one is hiding?', hintNote: 'See where it starts. It costs 15 seconds.', canIn: 'Back in {n} s', sheetName: 'Word search', listName: 'Words to find: {l}',
+  toGame: { cross: 'Switch to crossword', soup: 'Switch to word search' }, demo: 'EFINDO', slide: { race: 'Slide your finger over each word', potato: 'Slide your finger over the word' }, tapEnd: 'Now tap its last letter',
+  mustOne_s: 'Find a word', oneMore_s: 'Find one more or pass', leftRule: '{n} left. Whoever finds the last, loses', leftMine: '{n} left. Find the last and you lose', leftLast: '1 left. Whoever holds it, loses',
+  solvedN_s: '{n} found', shareText_s: 'Our word search on Tripalabra',
+  lostBy_s: { solved: 'Found the last word', lives: 'Ran out of lives', left: 'Left the game', last: 'Got stuck with the last one' }, youLostBy_s: { solved: 'You found the last word', lives: 'You ran out of lives', left: 'You left the game', last: 'You got stuck with the last one' }
+});
+
+/* ---------- geometry, the same on the screen and in the shared picture ---------- */
+// At .7 of a cell a diagonal strip holds its own letters, and neither its neighbours nor the next diagonal touch it.
+const THICK = .7, INNER = .5, LETTER = .6, REACH = .7;
+const step = dir => dir % 2 ? Math.SQRT2 : 1;
+// A strip from the cell (x, y), len cells long (fractions too) towards dir (fractions too, while it turns).
+function shape(cut, x, y, dir, len, s, thick = THICK, pace = step(dir)) {
+  const h = s * thick, d = h * .2, flat = cut === 7 ? d * .7 : 0, a = h * .47 + flat, l = (len - 1) * pace * s + 2 * a;
+  return { t: `translate(${D.r2(x * s + (s - 1) / 2)} ${D.r2(y * s + (s - 1) / 2)}) rotate(${D.r2(dir * 45)}) translate(${D.r2(-a)} ${D.r2(-h / 2)})`, p: D.strip(cut, l, h, d), l, h, d, a };
+}
+const glyph = (ch, heavy, s) => { const f = Math.round(s * LETTER * (ch === 'Ñ' ? .9 : 1) * 2) / 2; return { f, x: (s - 1) / 2 + D.nudge(ch, heavy) * f, y: (s - 1) / 2 + f * D.CAP / 2 + (ch === 'Ñ' ? s * .065 : 0) }; };
+const cross = (a, b) => Soup.DX[a.dir] * Soup.DY[b.dir] - Soup.DY[a.dir] * Soup.DX[b.dir];
+const inLine = (a, b) => !cross(a, b) && Soup.DX[a.dir] * (b.y - a.y) === Soup.DY[a.dir] * (b.x - a.x);
+// How two strips meet: 'line' when one lies along the other, 'over' when their inks overprint.
+function meet(a, n, b, m) {
+  if (inLine(a, b)) { const own = new Set(Soup.cells(a.x, a.y, a.dir, n).map(String)); return Soup.cells(b.x, b.y, b.dir, m).some(c => own.has(String(c))) ? 'line' : ''; }
+  if (!cross(a, b)) return '';
+  for (let i = 0; i <= n - 1; i += .5) for (let j = 0; j <= m - 1; j += .5)
+    if (Math.hypot(a.x + i * Soup.DX[a.dir] - b.x - j * Soup.DX[b.dir], a.y + i * Soup.DY[a.dir] - b.y - j * Soup.DY[b.dir]) < .99) return 'over';
+  return '';
+}
+const order = list => list.slice().sort((a, b) => b.e.len - a.e.len);      // long ones below
+
+/* ---------- the sheet ---------- */
+class SoupBoard extends Board {
+  // o: {find(x,y,x2,y2): bool, slide(line|null), may(): bool, no(), zoom(isIn), cut: whose end the black strip has, held, side, max, label}
+  constructor(box, o = {}) {
+    super(box, o);
+    this.black = el('g', {}); this.svg.insertBefore(this.black, this.text);
+    this.bar = el('path', { class: 'negra', visibility: 'hidden' }, this.black);
+    this.line = null; this.first = null; this.over_ = ''; this.only = null;
+  }
+  load(v) {
+    const g = v.grid; this.sign = ''; this.id = g.id; this.w = g.w; this.h = g.h; this.c = 0; this.cells.clear(); this.words.clear(); this.busy.clear(); this.meets = new Map();
+    for (const k of ['base', 'strips', 'over', 'text', 'defs']) this[k].replaceChildren();
+    this.sheet = el('rect', { class: 'c', 'shape-rendering': 'crispEdges' }, this.base);
+    g.rows.forEach((r, y) => [...r].forEach((ch, x) => { const c = { x, y, ch, t: el('text', { class: 'sopa' }, this.text) }; c.t.textContent = ch; this.cells.set(x + ',' + y, c); }));
+    for (const e of g.entries) this.words.set(e.id, { e, n: 0 });
+  }
+  // Draws a view. Returns the words that got their ink just now.
+  update(v) {
+    if (!v.grid || !v.grid.soup) return [];
+    const first = this.id !== v.grid.id, fresh = [];
+    if (first) this.load(v);
+    this.v = v;
+    if (!this.c) this.resize();
+    for (const e of v.grid.entries) {
+      const w = this.words.get(e.id), on = e.at && (e.state !== 'revealed' || this.o.held);
+      if (w.g && (!on || String([w.at.x, w.at.y, w.at.dir]) !== String([e.at.x, e.at.y, e.at.dir]))) { this.drop(w); }
+      w.e = e;
+      if (on && !w.g) { this.raise(w); if (first || this.o.held) w.n = e.len; else { fresh.push(e); this.ink(e.id); } }
+      if (e.hint && !on) { if (!w.tip) { w.tip = el('path', { class: 'papel' }); this.strips.prepend(w.tip); this.tip(w); } } else if (w.tip) { w.tip.remove(); w.tip = null; }
+    }
+    if (this.finger && this.o.may && !this.o.may()) this.clear();
+    this.far(v.live);
+    this.layers(); this.letters();
+    return fresh;
+  }
+  raise(w) {
+    w.at = w.e.at; w.key = 'w' + (++uid);
+    w.g = el('g', {}, this.strips); w.p = el('path', { class: 'papel' }, w.g);
+    w.def = el('path', {}, el('clipPath', { id: w.key }, this.defs));
+    this.words.forEach(o => { if (o !== w && o.g) { const k = meet(w.at, w.e.len, o.at, o.e.len); this.meets.set(w.key + o.key, k); this.meets.set(o.key + w.key, k); } });
+    this.trim(w);
+  }
+  drop(w) { w.g.remove(); w.def.parentNode.remove(); w.g = w.p = w.def = w.at = null; w.n = 0; this.busy.delete(w.e.id); }
+  // The path of a strip at the present size. One that lies along a longer one is thinner, with an edge of paper.
+  trim(w) {
+    if (!this.c) return;
+    const q = w.q = shape(w.e.color, w.at.x, w.at.y, w.at.dir, w.e.len, this.c, w.in ? INNER : THICK);
+    for (const p of [w.p, w.def]) set(p, { d: q.p, transform: q.t });
+    w.p.setAttribute('fill', `var(--i${w.e.color})`); w.p.classList.toggle('dentro', !!w.in);
+  }
+  tip(w) { const q = shape(w.e.color, w.e.hint.x, w.e.hint.y, 0, 1, this.c, .8); set(w.tip, { d: q.p, transform: q.t, fill: `var(--i${w.e.color})` }); }
+  how(a, b) { return this.meets.get(a.key + b.key); }
+  // Strips in their order and the third ink where two of them cross.
+  layers() {
+    const all = order([...this.words.values()].filter(w => w.g));
+    all.forEach((w, i) => { const inner = all.slice(0, i).some(o => o.n && this.how(o, w) === 'line'); if (inner !== !!w.in) { w.in = inner; this.trim(w); } });
+    const sign = all.map(w => w.key + w.in + !!w.off + (w.wipe || '') + w.e.color).join() + this.c + D.paper.mesa;
+    if (sign === this.sign) return; this.sign = sign;
+    all.forEach(w => this.strips.append(w.g)); this.over.replaceChildren();
+    all.forEach((b, i) => all.slice(0, i).forEach(a => {
+      if (a.off || b.off || this.how(a, b) !== 'over') return;      // off: its strip has not begun yet (the end)
+      const g = el('g', { 'clip-path': `url(#${a.key})` }, this.over), p = el('path', { d: b.q.p, transform: b.q.t, fill: D.over(a.e.color, b.e.color) }, g);
+      if (b.wipe) p.setAttribute('clip-path', `url(#${b.wipe})`); g.dataset.a = a.e.author; g.dataset.b = b.e.author;
+    }));
+    if (this.only != null) this.solo(this.only);
+  }
+  letters() {
+    const on = new Map(), put = (k, w) => on.has(k) ? on.get(k).push(w) : on.set(k, [w]);
+    this.words.forEach(w => { if (w.g && w.n) Soup.cells(w.at.x, w.at.y, w.at.dir, w.e.len).slice(0, w.n).forEach(c => put(String(c), w)); });
+    const dark = new Set(); this.words.forEach(w => { if (w.black) Soup.cells(w.at.x, w.at.y, w.at.dir, w.e.len).slice(w.n).forEach(c => dark.add(String(c))); });
+    if (this.line) Soup.cells(this.line.x, this.line.y, this.line.dir, this.line.len).forEach(c => dark.add(String(c)));
+    const tips = new Set(); this.words.forEach(w => w.tip && tips.add(w.e.hint.x + ',' + w.e.hint.y));
+    this.cells.forEach((c, k) => {
+      const l = on.get(k), two = l && l.length > 1 && l.some(a => l.some(b => a !== b && this.how(a, b) === 'over'));
+      const cls = dark.has(k) ? 'bajo' : two ? 'on sobre' : l || tips.has(k) ? 'on' : this.o.held ? 'sopa lejos' : 'sopa', heavy = !/^sopa/.test(cls), q = heavy + '|' + this.c;
+      if (c.cls !== cls) c.t.setAttribute('class', c.cls = cls);
+      if (c.q !== q) { c.q = q; const L = glyph(c.ch, heavy, this.c); set(c.t, { x: D.r2(c.x * this.c + L.x), y: D.r2(c.y * this.c + L.y), 'font-size': L.f }); }
+    });
+  }
+  layout(size) {
+    const s = this.c = size, d = this.d = Math.max(3, Math.round(s * .15)), W = this.w * s - 1 + 2 * d, H = this.h * s - 1 + 2 * d;
+    set(this.svg, { width: W, height: H, viewBox: `${-d} ${-d} ${W} ${H}` }); set(this.sheet, { x: -d, y: -d, width: W, height: H });
+    this.words.forEach(w => { if (w.g) this.trim(w); if (w.tip) this.tip(w); });
+    this.layers(); this.letters(); this.cursor(); if (this.line) this.draw();
+  }
+  fitSize() {
+    const W = this.box.clientWidth - 2 * (this.o.side || 0), H = this.box.clientHeight;
+    return Math.max(8, this.snap(Math.min((W + 1) / (this.w + .36), (H + 1) / (this.h + .36), this.o.max || 44)));
+  }
+  sel() { return null; }
+  follow() {}
+  cursor() {
+    const f = this.first, s = this.c; if (!f) return this.cur.setAttribute('visibility', 'hidden');
+    set(this.cur, { visibility: 'visible', x: f.x * s + 1.25, y: f.y * s + 1.25, width: s - 3.5, height: s - 3.5 });
+  }
+
+  /* ---------- motion ---------- */
+  ink(id, ms) {
+    const w = this.words.get(id); if (!w || !w.g || this.busy.has(id)) return Promise.resolve();
+    const n = w.e.len;
+    if (calm()) { w.n = n; this.layers(); this.letters(); return Promise.resolve(); }
+    w.wipe = 'k' + (++uid); const clip = el('rect', {}, el('clipPath', { id: w.wipe }, this.defs)), t0 = performance.now(), g = w.g;
+    for (const p of [w.p, w.def]) p.setAttribute('clip-path', `url(#${w.wipe})`);
+    set(clip, { x: 0, y: 0, width: 0, height: 0 }); this.busy.set(id, 1); w.n = 0;
+    w.black = !this.o.held && el('path', { class: 'negra' }); if (w.black) { g.prepend(w.black); set(w.black, { d: w.q.p, transform: w.q.t }); }
+    ms = ms || 140 + n * 24;
+    return new Promise(ok => {
+      const frame = t => {
+        if (this.dead || w.g !== g) { clip.parentNode.remove(); w.wipe = w.black = null; this.busy.delete(id); return ok(); }
+        const q = w.q, x = ease(Math.min(1, Math.max(0, (t - t0) / ms))), len = (q.l + 2 * q.d) * x, pace = (q.l - 2 * q.a) / Math.max(1, n - 1);
+        set(clip, { x: -q.d, y: -q.d, width: len, height: q.h + 2 * q.d }); if (w.black) set(w.black, { d: q.p, transform: q.t });
+        const k = x >= 1 ? n : Math.max(0, Math.min(n, Math.floor((len - q.d - q.a) / pace + 1)));
+        if (k !== w.n) { w.n = k; this.letters(); }
+        if (x < 1) return requestAnimationFrame(frame);
+        this.busy.delete(id); w.wipe = null; if (w.black) w.black.remove(); w.black = null;
+        for (const p of [w.p, w.def]) p.removeAttribute('clip-path');
+        clip.parentNode.remove(); this.layers(); this.letters(); ok();
+      };
+      requestAnimationFrame(frame);
+    });
+  }
+  press(x, y) { const c = this.cells.get(x + ',' + y), s = this.c; if (!c || calm()) return; const a = (x + .5) * s, b = (y + .5) * s, at = k => ({ transform: `translate(${a}px,${b}px) scale(${k}) translate(${-a}px,${-b}px)` }); c.t.animate([at(1.9), at(1)], { duration: 300, easing: EASE }); }
+  // The letters arrive when the race begins: a diagonal wave, once.
+  enter() { if (!calm()) this.cells.forEach(c => c.t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, delay: (c.x + c.y) * 11, fill: 'backwards', easing: 'linear' })); }
+  async reveal(ids) {
+    const all = [...this.words.values()].filter(w => w.g); all.forEach(w => { w.n = 0; w.off = true; w.g.setAttribute('visibility', 'hidden'); });      // no third ink before both are there
+    this.layers(); this.letters(); await wait(320); let last;
+    for (const a of [...new Set([...ids, ...all.map(w => w.e.author)])]) {
+      if (this.dead) return;
+      last = Promise.all(all.filter(w => w.e.author === a).map(w => { w.off = false; w.g.removeAttribute('visibility'); const p = this.ink(w.e.id, 300); this.layers(); return p; }));
+      await wait(190);
+    }
+    await last; if (this.only != null) this.solo(this.only);
+  }
+  solo(author) {
+    this.only = author; const mine = w => author == null || w.e.author === author, seen = new Set();
+    this.words.forEach(w => { if (!w.g) return; w.g.style.opacity = mine(w) ? 1 : .14; if (author != null && mine(w)) Soup.cells(w.at.x, w.at.y, w.at.dir, w.e.len).forEach(c => seen.add(String(c))); });
+    [...this.over.children].forEach(g => { g.style.opacity = author == null || g.dataset.a === author && g.dataset.b === author ? 1 : 0; });
+    const both = k => [...this.words.values()].filter(w => w.g && mine(w) && Soup.cells(w.at.x, w.at.y, w.at.dir, w.e.len).some(c => String(c) === k)).length > 1;
+    this.cells.forEach((c, k) => { c.t.style.opacity = author == null || seen.has(k) ? 1 : /^sopa/.test(c.cls) ? 1 : .22; if (c.cls === 'on sobre') c.t.classList.toggle('sobre', author == null || seen.has(k) && both(k)); });
+  }
+
+  /* ---------- the black strip ---------- */
+  // line = {x, y, dir, len}: whole cells. tip = how far the finger really is, in cells.
+  show(line, tip, cut) {
+    const was = this.line, same = was && line && was.x === line.x && was.y === line.y;
+    if (!line) { this.line = null; this.bar.setAttribute('visibility', 'hidden'); this.turn = null; return this.letters(); }
+    this.line = line; this.tip_ = tip; this.cut = cut; this.bar.style.cssText = '';
+    if (!same || !this.turn) this.turn = { a: line.dir, l: tip, k: step(line.dir) };
+    if (!was || !same || was.dir !== line.dir || was.len !== line.len) this.letters();
+    this.draw(); if (!this.raf) this.raf = requestAnimationFrame(() => this.tick());
+  }
+  // The tip goes with the finger; only the change of direction, and a strip that comes from another phone, take a few frames.
+  tick() {
+    this.raf = 0; const l = this.line, t = this.turn; if (!l || !t || this.dead) return;
+    const k = calm() ? 1 : this.finger ? .5 : .22, near = (a, b, e) => Math.abs(a - b) < e;
+    let da = l.dir - t.a; da -= 8 * Math.round(da / 8);
+    t.a = near(da, 0, .02) ? l.dir : t.a + da * k; t.k += (step(l.dir) - t.k) * k; t.l = this.finger || near(this.tip_, t.l, .02) ? this.tip_ : t.l + (this.tip_ - t.l) * k;
+    if (this.finger && this.in) this.push();
+    this.draw();
+    if (t.a !== l.dir || t.l !== this.tip_ || !near(t.k, step(l.dir), .001) || this.finger && this.in) this.raf = requestAnimationFrame(() => this.tick());
+  }
+  draw() { const l = this.line, t = this.turn, q = shape(this.cut, l.x, l.y, t.a, Math.max(1, t.l), this.c, THICK, t.k); set(this.bar, { d: q.p, transform: q.t, visibility: 'visible' }); }
+  // Near the edge of a sheet that goes on, the sheet moves under the finger.
+  push() {
+    const p = this.finger, W = this.box.clientWidth, H = this.box.clientHeight, v = (a, n) => a < 26 ? (26 - a) / 5 : a > n - 26 ? (n - 26 - a) / 5 : 0, x = this.x, y = this.y;
+    const go = Math.hypot(p.x - p.x0, p.y - p.y0) > 20; if (!go) return;
+    [this.x, this.y] = this.clamp(x + v(p.x, W), y + v(p.y, H)); if (x === this.x && y === this.y) return;
+    this.svg.style.transition = 'none'; this.svg.style.transform = `translate(${this.x}px,${this.y}px)`; this.edges(); p.again();
+  }
+  far(l) {
+    if (this.finger) return;
+    // A line that is already somebody's word is ink, not a finger: the message that takes the line away may come later.
+    const done = l && this.v.grid.entries.some(e => e.at && [[e.at.x, e.at.y, e.at.x2, e.at.y2], [e.at.x2, e.at.y2, e.at.x, e.at.y]].some(a => String(a) === String([l.x, l.y, l.x2, l.y2])));
+    const q = l && !done && this.v.phase === 'play' && Soup.line(this.v.grid, l.x, l.y, l.x2, l.y2), cut = this.o.cut ? this.o.cut(this.v) : 7;
+    if (q) { if (!this.line || String([q.x, q.y, q.dir, q.len]) !== String([this.line.x, this.line.y, this.line.dir, this.line.len])) { this.remote = true; this.show(q, q.len, cut); if (this.o.slide) this.o.slide(q, true); } }
+    else if (this.remote) { this.remote = false; this.show(null); if (this.o.slide) this.o.slide(null, true); }
+  }
+  // Not a word: one short shake and it is gone.
+  miss() {
+    const p = this.bar.cloneNode(); this.show(null); if (calm()) return;
+    const g = el('g', { class: 'mal' }, this.black); g.append(p); p.animate([{ opacity: .85 }, { opacity: .85, offset: .45 }, { opacity: 0 }], { duration: 280, fill: 'forwards' }); setTimeout(() => g.remove(), 280);
+  }
+
+  /* ---------- fingers ---------- */
+  unit(p) { return { u: (p.x - this.x - this.d) / this.c, v: (p.y - this.y - this.d) / this.c }; }
+  // The line from a cell to where the finger is: eight directions, and the one it has is kept until the finger clearly leaves it.
+  aim(a, q, was) {
+    const dx = q.u - a.x - .5, dy = q.v - a.y - .5; if (Math.max(Math.abs(dx), Math.abs(dy)) < .5) return { line: { ...a, dir: was ? was.dir : 0, len: 1 }, tip: 1 };
+    const turn = Math.atan2(dy, dx) * 4 / Math.PI; let dir = (Math.round(turn) + 8) % 8;
+    if (was && was.len > 1) { let off = turn - was.dir; off -= 8 * Math.round(off / 8); if (Math.abs(off) < .62) dir = was.dir; }
+    const X = Soup.DX[dir], Y = Soup.DY[dir], far = (dx * X + dy * Y) / (X * X + Y * Y);
+    const room = Math.min(X ? X > 0 ? this.w - 1 - a.x : a.x : 99, Y ? Y > 0 ? this.h - 1 - a.y : a.y : 99), k = Math.max(0, Math.min(room, far));
+    return { line: { ...a, dir, len: Math.round(k) + 1 }, tip: k + 1 };
+  }
+  // Which word was meant. Exactly the line, or one whose ends are near where the finger began and ended: one end in its
+  // own cell and the other at most REACH cells off, along the line or to its side. So a line beside a word is never that word,
+  // and the strip always showed the word with at most one end wrong.
+  meant(l, p, q) {
+    const g = this.v.grid, open = g.entries.filter(e => !e.at).map(e => e.text), is = t => open.includes(t) || open.includes([...t].reverse().join(''));
+    const end = { x: l.x + (l.len - 1) * Soup.DX[l.dir], y: l.y + (l.len - 1) * Soup.DY[l.dir] };
+    const own = Soup.line(g, l.x, l.y, end.x, end.y); if (own && is(own.text)) return [l.x, l.y, end.x, end.y];
+    const near = o => { const r = [], i = Math.floor(o.u), j = Math.floor(o.v); for (let y = j - 1; y <= j + 1; y++) for (let x = i - 1; x <= i + 1; x++) r.push([x, y, Math.hypot(o.u - x - .5, o.v - y - .5), x === i && y === j, o.u - x - .5, o.v - y - .5]); return r; };
+    const fair = (a, d) => { const X = Soup.DX[d], Y = Soup.DY[d], n = X * X + Y * Y; return Math.abs(a[4] * X + a[5] * Y) / n <= REACH && Math.abs(a[4] * Y - a[5] * X) / Math.sqrt(n) <= REACH; };
+    let best = null; for (const a of near(p)) for (const b of near(q)) { const t = Soup.line(g, a[0], a[1], b[0], b[1]), d = a[2] + b[2]; if ((a[3] || b[3]) && t && is(t.text) && fair(a, t.dir) && fair(b, t.dir) && (!best || d < best.d)) best = { d, l: [a[0], a[1], b[0], b[1]] }; }
+    return best ? best.l : own ? [l.x, l.y, end.x, end.y] : null;
+  }
+  fingers() {
+    const box = this.box, pts = new Map(); let g = null;
+    const at = e => { const b = box.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+    const may = () => !!this.o.find && !!this.c && (!this.o.may || this.o.may());
+    const tell = l => this.o.slide && this.o.slide(l && l.len > 1 ? l : null, false);
+    const stop = () => { this.finger = null; if (this.line && !this.remote) { this.show(null); tell(null); } };
+    const aim = (a, p) => {
+      const was = this.line, r = this.aim(a, this.unit(p), was && !this.remote ? was : null), l = r.line, now = !was || was.dir !== l.dir || was.len !== l.len;
+      this.remote = false; this.show(l, r.tip, this.o.cut ? this.o.cut(this.v) : 7); if (now) tell(l); return l;
+    };
+    const first = (c, p) => { this.first = c && { ...c, p }; this.cursor(); if (this.o.first) this.o.first(!!c); };
+    // The turn is over, or something else opens: a finger that is still down no longer counts.
+    this.clear = () => { if (g && !g.pinch) g = null; this.finger = null; if (this.line && !this.remote) { this.show(null); tell(null); } if (this.first) first(null); };
+    const send = (l, p, q) => { const m = this.meant(l, p, q); this.finger = null; if (m && this.o.find(...m)) { this.show(null); tell(null); return true; } tell(null); this.miss(); return false; };
+    box.addEventListener('pointerdown', e => {
+      if (!this.c || e.button > 0) return;
+      const p = at(e); pts.set(e.pointerId, p); try { box.setPointerCapture(e.pointerId); } catch { /* a synthetic event */ }
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()]; stop(); first(null); this.caps.forEach(c => { c.hidden = true; });
+        g = { pinch: true, d: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, x: this.x, y: this.y, k: 1 }; return;
+      }
+      if (pts.size > 1) return;
+      const q = this.unit(p), x = Math.floor(q.u), y = Math.floor(q.v), out = Math.max(-q.u, -q.v, q.u - this.w, q.v - this.h) > .6; g = null;
+      if (out) return first(null);
+      if (!may()) return this.o.no && this.o.no();
+      const c = { x: Math.min(this.w - 1, Math.max(0, x)), y: Math.min(this.h - 1, Math.max(0, y)) };
+      g = { c, q, far: 1 }; this.finger = { ...p, x0: p.x, y0: p.y, again: () => { g.far = Math.max(g.far, aim(c, this.finger).len); } }; aim(c, p);
+    });
+    box.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) {
+        // With a mouse, after the first click the strip goes to the pointer by itself.
+        if (e.pointerType === 'mouse' && this.first && may()) aim({ x: this.first.x, y: this.first.y }, at(e)); return;
+      }
+      const p = at(e); pts.set(e.pointerId, p); if (!g) return;
+      if (g.pinch) {
+        if (pts.size < 2) return; const [a, b] = [...pts.values()], lo = this.fitSize() * .9 / this.c, hi = 54 * 1.1 / this.c;
+        g.k = Math.min(hi, Math.max(lo, Math.hypot(a.x - b.x, a.y - b.y) / g.d)); g.nx = (a.x + b.x) / 2; g.ny = (a.y + b.y) / 2;
+        this.x = g.nx - (g.mx - g.x) * g.k; this.y = g.ny - (g.my - g.y) * g.k; this.svg.style.transition = 'none'; this.svg.style.transform = `translate(${this.x}px,${this.y}px) scale(${g.k})`; return;
+      }
+      if (!may()) { g = null; return stop(); }
+      if (!this.finger) return;
+      Object.assign(this.finger, p); const l = aim(g.c, p); g.far = Math.max(g.far, l.len); if (l.len > 1 && this.first) first(null);
+    });
+    const end = e => {
+      if (!pts.delete(e.pointerId) || !g) return;
+      if (g.pinch) {
+        if (pts.size) return; const fit = this.fitSize(), size = Math.min(54, Math.max(fit, this.snap(this.c * g.k))), into = size > fit * 1.06, k = g.k, x = g.nx || g.mx, y = g.ny || g.my;
+        g = null; this.in = into; if (this.o.zoom) this.o.zoom(into); return this.scale(into ? size : fit, x, y, 160, k);
+      }
+      const p = at(e), t = g; g = null;
+      if (e.type !== 'pointerup' || !may()) return stop();
+      if (!this.finger) return;
+      const l = aim(t.c, p), q = this.unit(p);
+      if (this.in) this.move(160);
+      if (l.len > 1) return send(l, t.q, q);
+      stop(); if (t.far > 1) return;                                   // back to where it began: nothing happened
+      const f = this.first; first(null);
+      if (!f) return first(t.c, t.q);
+      if (f.x === t.c.x && f.y === t.c.y) return;
+      const r = this.aim({ x: f.x, y: f.y }, { u: t.c.x + .5, v: t.c.y + .5 }, null).line, straight = Soup.line(this.v.grid, f.x, f.y, t.c.x, t.c.y), m = this.meant(r, f.p, t.q);
+      if (!straight && !(m && this.o.find(...m))) return first(t.c, t.q);      // not in line with the first one: this is the new beginning
+      if (straight) { this.show(r, r.len, this.o.cut ? this.o.cut(this.v) : 7); send(r, f.p, t.q); }
+    };
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+  }
+}
+
+/* ---------- the shared picture: the same sheet on a canvas ---------- */
+function picture(x, v, gx, gy, s) {
+  const P = D.paper, all = order(v.grid.entries.filter(e => e.at).map(e => ({ e, at: e.at }))), pad = Math.round(s * .15), on = new Map();
+  x.fillStyle = P.papel; x.fillRect(gx - pad, gy - pad, v.grid.w * s - 1 + 2 * pad, v.grid.h * s - 1 + 2 * pad);
+  const at = (q, f) => { x.save(); x.translate(gx, gy); const m = /translate\((\S+) (\S+)\) rotate\((\S+)\) translate\((\S+) (\S+)\)/.exec(q.t).slice(1).map(Number); x.translate(m[0], m[1]); x.rotate(m[2] * Math.PI / 180); x.translate(m[3], m[4]); f(new Path2D(q.p), () => { x.translate(-m[3], -m[4]); x.rotate(-m[2] * Math.PI / 180); x.translate(-m[0], -m[1]); }); x.restore(); };
+  all.forEach((w, i) => { w.in = all.slice(0, i).some(o => meet(o.at, o.e.len, w.at, w.e.len) === 'line'); w.q = shape(w.e.color, w.at.x, w.at.y, w.at.dir, w.e.len, s, w.in ? INNER : THICK); at(w.q, p => { if (w.in) { x.strokeStyle = P.papel; x.lineWidth = s * .09; x.stroke(p); } x.fillStyle = D.ink[w.e.color]; x.fill(p); }); Soup.cells(w.at.x, w.at.y, w.at.dir, w.e.len).forEach(c => { const k = String(c); on.set(k, (on.get(k) || []).concat(w)); }); });
+  all.forEach((b, i) => all.slice(0, i).forEach(a => { if (meet(a.at, a.e.len, b.at, b.e.len) === 'over') at(a.q, (p, back) => { x.clip(p); back(); x.translate(-gx, -gy); at(b.q, r => { x.fillStyle = D.over(a.e.color, b.e.color); x.fill(r); }); }); }));
+  v.grid.rows.forEach((r, j) => [...r].forEach((ch, i) => {
+    const l = on.get(i + ',' + j), two = l && l.some(a => l.some(b => a !== b && meet(a.at, a.e.len, b.at, b.e.len) === 'over')), L = glyph(ch, !!l, s);
+    x.font = `${l ? 900 : 440} ${L.f}px Letra`; x.fillStyle = two ? D.WHITE : l ? D.INKED : P.raya; x.textAlign = 'center'; x.fillText(ch, gx + i * s + L.x, gy + j * s + L.y);
+  }));
+}
+
+/* ---------- small drawings: which game is which ---------- */
+const ICON = {
+  cross: '<path d="' + [[0, 1], [1, 1], [2, 1], [3, 1], [1, 0], [1, 2], [1, 3]].map(c => `M${.5 + c[0] * 6} ${.5 + c[1] * 6}h5v5h-5z`).join('') + '" fill="currentColor"/>',
+  soup: [[2, 0], [3, 0], [3, 1], [0, 2], [0, 3], [1, 3]].map(c => `<circle cx="${3 + c[0] * 6}" cy="${3 + c[1] * 6}" r="1.7" fill="currentColor"/>`).join('') + '<path d="M2.6 2.6L21.4 21.4" stroke="currentColor" stroke-width="5.2" fill="none"/>'
+};
+const icon = g => `<svg class="dib" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${ICON[g]}</svg>`;
+
+/* ---------- the whole screen. ui = the pieces of ui.js it uses ---------- */
+const SoupScreen = ui => {
+  const { $, $$, part, ib, ico, dot, esc, person, nameOf, me, toast, sheet, buzz, Sound, Game, NOTICE, soundButton, clock, hold, wakeLock, shout } = ui, view = ui.view;
+  const who = v => v.mode === 'potato' && v.turn ? person(v, v.turn.id) : me(v);
+  const black = (cut, text, h, f, o) => D.tag(cut, text, h, f, { ...o, cls: 'negra_' }).replace(`var(--i${cut})`, 'var(--negro)');
+  return {
+    html: v => `<div class="barra">${ib('exit', 'x', T('exit'))}<div class="reloj" aria-label="${T('time')}"></div><div class="fin"><button class="ib tx pide num" data-a="souphint" ${v.mode === 'potato' ? 'hidden' : ''}>${T('hint')}</button>${ib('zoom', 'in', T('zoomIn'))}${soundButton()}</div></div>${NOTICE}
+      <div class="arriba"><button class="carrera ${v.players.length > 6 ? 'ocho' : ''}" data-a="players" aria-label="${T('playersTitle')}"></button><div class="lee" aria-live="polite"></div></div>
+      <div class="mesa sopa_"></div><div class="mecha espera" hidden><b></b></div><div class="lista" role="list"></div>
+      ${v.mode === 'potato' ? `<div class="mecha"><b></b></div><div class="turno"><div class="tx" role="status"></div><button class="b" data-a="souppass"></button></div>` : ''}<div class="panel cuenta_" hidden><div class="cifra"></div><div class="demo" aria-hidden="true"></div><p class="dice">${T('slide')[v.mode]}</p><p class="g">${T(v.mode + 'Note_s')}</p></div>`,
+    mount(e, v) {
+      const lee = $('.lee', e); let strip = '', tap = false;
+      const say = () => { lee.innerHTML = strip || (tap ? `<b>${T('tapEnd')}</b>` : ''); lee.classList.toggle('si', !!(strip || tap)); };
+      this.arm = 0; this.sec = null; this.fk = this.bk = ''; this.started = v.phase === 'play'; this.e = e;
+      const b = this.b = new SoupBoard($('.mesa', e), {
+        label: T('sheetName'), side: 8, cut: x => who(x).color, may: () => view().phase === 'play' && view().can.find, no: () => this.no(e),
+        find: (x, y, x2, y2) => Game.act('find', { x, y, x2, y2 }),
+        slide: (l, far) => {
+          const g = view().grid, n = l ? l.len : 0;
+          if (!far) { Game.act('drag', l ? { x: l.x, y: l.y, x2: l.x + (n - 1) * Soup.DX[l.dir], y2: l.y + (n - 1) * Soup.DY[l.dir] } : {}); if (l) { Sound.play('slide', n); buzz(4); } }
+          strip = l ? black(who(view()).color, Soup.cells(l.x, l.y, l.dir, n).map(c => g.rows[c[1]][c[0]]).join(''), 34, 22, { max: e.clientWidth - 24 }) : ''; say();
+        },
+        first: on => { tap = on; say(); },
+        zoom: is => { const z = $('[data-a=zoom]', e); z.innerHTML = ico(is ? 'out' : 'in'); z.setAttribute('aria-label', T(is ? 'zoomOut' : 'zoomIn')); }
+      });
+      $('.lista', e).addEventListener('click', () => view().can.hint && this.ask());
+      this.size(e, v); this.ro = new ResizeObserver(() => this.size(e, view())); this.ro.observe(e);
+      this.update(e, v, []); wakeLock(true); if (!this.started) this.teach($('.demo', e), me(v).color);
+    },
+    // While it counts down: a word, a finger over it, and its ink. Once.
+    teach(box, color) {
+      const row = T('demo'), n = row.length - 2, e = { id: 'd', text: row.slice(1, -1), len: n, author: '', color, state: 'open' }, v = { phase: 'play', grid: { id: 'demo', soup: true, w: n + 2, h: 1, rows: [row], entries: [e] } };
+      const b = this.show_ = new SoupBoard(box, { max: 36 }), at = { x: 1, y: 0, dir: 0, x2: n, y2: 0 }, t0 = performance.now(), dot = el('circle', { class: 'yema', visibility: 'hidden' });
+      b.update(v); b.base.append(dot); const ink = () => { b.finger = null; b.show(null); dot.remove(); b.update({ ...v, grid: { ...v.grid, entries: [{ ...e, state: 'solved', at }] } }); };
+      if (calm()) return ink();
+      const frame = t => {
+        if (b.dead) return; const x = Math.min(1, Math.max(0, (t - t0 - 350) / 850)), k = 1 + (n - 1) * (x * x * (3 - 2 * x)), s = b.c;
+        if (t - t0 > 1380) return ink();
+        if (t - t0 > 200) { b.finger = {}; b.show({ x: 1, y: 0, dir: 0, len: Math.round(k) }, k, color); set(dot, { cx: (k + .5) * s, cy: s / 2, r: s * .66, visibility: 'visible' }); }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    },
+    taught() { if (this.show_) { this.show_.destroy(); this.show_ = null; } },
+    // The sheet gets all the width it can use; the words take the largest size that fits in what is left.
+    size(e, v) {
+      const g = v.grid, L = $('.lista', e); if (!g || !g.soup || !e.clientWidth) return;
+      const key = [e.clientWidth, e.clientHeight, g.id, $('.aviso', e).hidden].join(); if (key === this.sized) return; this.sized = key;
+      const pl = v.players.map(p => p.id), words = g.entries.slice().sort((a, b) => pl.indexOf(a.author) - pl.indexOf(b.author)), W = e.clientWidth - 16;
+      const want = (Math.min(44, W / (g.w + .36)) * (g.h + .36)) | 0, room = () => $('.mesa', e).clientHeight;
+      for (const h of [34, 32, 30, 28, 26, 24, 22, 20, 18]) {
+        L.innerHTML = words.map(w => `<span role="listitem" data-w="${esc(w.id)}">${D.tag(w.color, w.text, h, Math.round(h * .6 * 2) / 2)}</span>`).join(''); L.style.rowGap = Math.round(h * .2) + 'px'; L.style.columnGap = Math.round(h * .1) + 'px';
+        if (room() >= want || h === 20 && room() / g.h > 20) break;
+      }
+      // Many long words on a small phone: the letters come first, and the list is a strip that moves, with the missing words at the front.
+      const cell = n => Math.min(W / (g.w + .36), n / (g.h + .36)), tight = cell(room()) < 20; L.classList.toggle('tira', tight); L.style.height = '';
+      if (tight) {
+        const all = room() + L.offsetHeight, h = 26, r = h + 5; L.innerHTML = words.map(w => `<span role="listitem" data-w="${esc(w.id)}">${D.tag(w.color, w.text, h, 15)}</span>`).join(''); L.style.rowGap = '5px'; L.style.columnGap = '3px';
+        L.style.height = Math.max(2, Math.floor((all - Math.min(22, W / (g.w + .36)) * (g.h + .36)) / r)) * r + 13 + 'px';      // half a row is seen: there is more
+      }
+      this.b.resize(); this.mark(e, v);
+    },
+    // Ink that is found leaves the list: it is on the sheet now.
+    mark(e, v) { const open = []; v.grid.entries.forEach(w => { const s = $(`.lista [data-w="${w.id}"]`, e), ya = w.state === 'solved' || w.state === 'checking'; if (s) s.classList.toggle('ya', ya); if (!ya) open.push(w.text); }); $('.lista', e).setAttribute('aria-label', T('listName', { l: open.join(', ') })); },
+    no(e) {
+      const v = view(); if (v.phase !== 'play') return;
+      const t = v.mode === 'potato' ? $('.turno .tx', e) : $('.pide', e); if (!calm()) t.animate([{}, { transform: 'translateX(-5px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(-2px)' }, {}], 260);
+      if (v.blocked > 0) toast(T('canIn', { n: Math.ceil(v.blocked / 1000) }));
+    },
+    ask() {
+      const v = view(); if (v.phase !== 'play' || v.mode !== 'race' || !v.can.hint) return this.no(this.e);
+      Sound.play('tap'); this.b.clear();
+      const l = $$('.lista [data-w]', this.e).map(s => v.grid.entries.find(w => w.id === s.dataset.w)).filter(w => w.state === 'open' && !w.hint), h = l.length > 15 ? 28 : 34;
+      sheet(`<h2>${T('hintTitle')}</h2><p class="g">${T('hintNote')}</p><div class="rollo pistas">${l.map(w => `<button class="tg" data-a="soupask" data-w="${esc(w.id)}">${D.tag(w.color, w.text, h, Math.round(h * .58))}</button>`).join('')}</div><button class="b p" style="flex:none;margin-top:12px" data-x>${T('close')}</button>`);
+    },
+    asked(id) { ui.closeSheet(); Game.act('hint', { entry: id }); },
+    // One button for both: pass costs nothing, giving up costs a life and is asked first. A double tap is one tap.
+    pass() {
+      const v = view(), t = performance.now(), was = this.arm; if (v.phase !== 'play') return;
+      if (v.can.give) { if (!was) { this.arm = t; Sound.play('tap'); setTimeout(() => { if (this.arm === t) { this.arm = 0; if (!this.b.dead) this.foot(this.e, view()); } }, 5000); return this.foot(this.e, v); } if (t - was < 350) return; }
+      this.arm = 0; if (Game.act(v.can.give ? 'give' : 'pass')) Sound.play('key'); this.foot(this.e, view());
+    },
+    update(e, v, ev) {
+      const b = this.b, potato = v.mode === 'potato', play = v.phase === 'play', mine = !!(v.turn && v.turn.mine);
+      for (const x of ev) {
+        if (x.type === 'miss') Sound.play('back');
+        else if (x.type === 'unfound') { Sound.play('wrong'); buzz(50); }
+        else if (x.type === 'hint') { setTimeout(() => b.press(x.x, x.y)); Sound.play('hint'); }
+        else if (x.type === 'turn') { this.arm = 0; b.clear(); if (x.mine) { shout(e, T('yourTurn'), me(v).color); Sound.play('turn'); buzz([20, 60, 20]); } }
+        else if (x.type === 'life') { toast(x.id === v.me ? x.lives === 1 ? T('myLife1') : T('myLife', { n: x.lives }) : T('lostLife', { n: nameOf(person(v, x.id)) })); Sound.play('life'); if (x.id === v.me) buzz(120); }
+      }
+      if (v.grid && v.grid.soup) {
+        if (!b.id) this.size(e, v);
+        const got = b.update(v); this.mark(e, v);
+        for (const w of got) { hold(140 + w.len * 24 + 420); Sound.play('word', w.len); if (!w.by || w.by === v.me) buzz([10, 40, 14]); }
+      }
+      if (v.phase === 'end') return;                     // the last word is still being inked; the end screen comes next
+      $('.mesa', e).classList.toggle('tapada', !play); $('.mesa', e).classList.toggle('quieta', play && (v.blocked > 0 || v.waiting));
+      if (play && !this.started) { this.started = true; this.taught(); Sound.play('go'); b.enter(); }
+      const z = $('[data-a=zoom]', e); z.hidden = !(b.in || b.c && b.small);
+
+      const k = $('.reloj', e), sec = Math.ceil((v.timeLeft || 0) / 1000), rush = play && potato && sec <= 5 && !v.waiting;
+      k.textContent = v.phase === 'countdown' ? '' : potato ? sec : clock(v.elapsed || 0); k.classList.toggle('prisa', rush);
+      if (sec !== this.sec) { if (v.phase === 'countdown' && sec > 0) Sound.play('count'); else if (rush && mine && sec > 0) Sound.play('hurry'); this.sec = sec; }
+      const burn = (f, x, left, still) => { const m = f.firstChild; m.getAnimations().forEach(a => a.cancel()); m.style.transform = `scaleX(${x})`; if (!still) m.animate([{ transform: `scaleX(${x})` }, { transform: 'scaleX(0)' }], { duration: left, fill: 'forwards' }); };
+      if (potato && play) { const f = $('.mecha:not(.espera)', e), fk = v.turn.n + '|' + v.waiting + '|' + Math.round((v.timeLeft || 0) / 5000); f.style.setProperty('--tx', `var(--i${person(v, v.turn.id).color})`); if (fk !== this.fk) { this.fk = fk; burn(f, v.timeLeft / v.timeTotal, v.timeLeft, v.waiting); } }
+      if (!potato) {
+        const f = $('.espera', e), on = v.blocked > 0, h = $('.pide', e); f.hidden = !on; if (on && !this.bk) burn(f, v.blocked / 15000, v.blocked); this.bk = on;
+        part(h, on ? Math.ceil(v.blocked / 1000) : T('hint')); h.classList.toggle('no', !on && !v.can.hint);
+      }
+
+      const ps = v.players.filter(p => p.playing);
+      part($('.carrera', e), ps.map(p => `<div class="${p.me ? 'yo' : ''}" style="--tx:var(--i${p.color});--v:0" data-p="${esc(p.id)}"><p>${dot(p, 20, { hollow: potato && play && !p.turn || !p.online, cls: p.left || !p.online ? 'ido' : '' })}<span></span></p>${potato ? '<div class="vidas"><i></i><i></i><i></i></div>' : '<i></i>'}</div>`).join(''));
+      $$('.carrera>div', e).forEach((d, i) => { const p = ps[i]; $('p>span:last-child', d).textContent = p.solved; if (!potato) requestAnimationFrame(() => d.style.setProperty('--v', p.total ? p.solved / p.total : 0)); else $$('.vidas i', d).forEach((x, j) => x.classList.toggle('no', j >= p.lives)); });
+      this.foot(e, v);
+      const p = $('.cuenta_', e), s = Math.max(1, Math.ceil((v.timeLeft || 1) / 1000)), m = $('.mesa', e); p.hidden = play;
+      if (!play) { p.style.top = m.offsetTop + 'px'; p.style.height = m.offsetHeight + 'px'; part($('.cifra', p), `<b class="tres d${s}" role="status">${s}</b>`); }
+    },
+    foot(e, v) {
+      if (v.mode !== 'potato') return;
+      const q = $('.turno .tx', e), b = $('.turno .b', e), t = v.turn && person(v, v.turn.id), mine = !!(v.turn && v.turn.mine), n = v.missing, rule = T(n === 1 ? 'leftLast' : mine ? 'leftMine' : 'leftRule', { n });
+      if (this.arm && !v.can.give) this.arm = 0;
+      const lose = n < 2 || me(v).lives < 2, two = (a, c) => `<span><b>${a}</b><small>${c}</small></span>`;
+      if (v.phase !== 'play') { part(q, `<p><b>${T('ready')}</b></p>`); b.hidden = true; return; }
+      part(q, v.waiting ? `<p><b>${T('paused')}</b></p><p class="g">${T('pausedNote')}</p>` : this.arm ? `<p class="dos"><b>${T(lose ? 'giveAskLast' : 'giveAsk')}</b></p>` : mine ? `<p><b>${T(v.turn.solved ? 'oneMore_s' : 'mustOne_s')}</b></p><p class="g ${n < 4 ? 'ojo' : ''}">${rule}</p>` : `<p class="de_">${T('turnOf')} ${D.tag(t.color, nameOf(t), 26, 15, { max: 150 })}</p><p class="g ${n < 4 ? 'ojo' : ''}">${rule}</p>`);
+      b.hidden = !mine || v.waiting; const can = v.can.pass || v.turn.solved > 0; b.classList.toggle('p', can || !!this.arm); b.classList.toggle('q', !can && !this.arm);
+      part(b, can ? T('pass') : two(T(this.arm ? 'sure' : 'give'), T(lose ? 'giveLast' : 'giveCost')));
+    },
+    shout, leave() { this.taught(); this.ro.disconnect(); this.b.destroy(); this.sized = ''; wakeLock(false); }
+  };
+};
+
+window.SoupBoard = SoupBoard; window.SoupScreen = SoupScreen; window.SoupArt = { picture, icon };
 })();
 </script>
 <script>
@@ -2829,7 +3651,8 @@ async function picture(v, t) {
   text(t.name, M - k.left * f, band - 54, `${heavy} ${f}px Letra, Texto`, on);
 
   const gx = Math.round((W - gw) / 2), gy = band + 84, by = {};
-  v.grid.entries.forEach(e => { by[e.id] = e; shape(D.strip(e.color, e.len * s - 1, s - 1, d, e.dir === 'd'), gx + e.x * s, gy + e.y * s, D.ink[e.color]); });
+  v.grid.entries.forEach(e => { by[e.id] = e; if (!v.grid.soup) shape(D.strip(e.color, e.len * s - 1, s - 1, d, e.dir === 'd'), gx + e.x * s, gy + e.y * s, D.ink[e.color]); });
+  if (v.grid.soup) window.SoupArt.picture(x, v, gx, gy, s);
   for (const q of v.cells) {
     const px = gx + q.x * s, py = gy + q.y * s, two = q.a && q.d, L = D.letter(q.ch, s - 1);
     if (two) { x.fillStyle = D.over(by[q.a].color, by[q.d].color); x.fillRect(px, py, s - 1, s - 1); }
@@ -2868,7 +3691,7 @@ window.Share = { picture, send };
    Each screen is {html(v), mount(el, v), update(el, v, events), leave()}; go() swaps them. */
 (() => {
 'use strict';
-const D = window.Draw, T = window.T, Game = window.Game, Net = window.Net, Sound = window.Sound, Share = window.Share, Board = window.Board;
+const D = window.Draw, T = window.T, Game = window.Game, Net = window.Net, Sound = window.Sound, Share = window.Share, Board = window.Board, SoupBoard = window.SoupBoard, Art = window.SoupArt;
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)], esc = D.esc;
 const app = $('#app'), NICK = 14, CLUE = 60;
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch { /* not allowed yet */ } };
@@ -2879,6 +3702,8 @@ const PATHS = { back: 'M15 5l-7 7 7 7', x: 'M6 6l12 12M18 6L6 18', next: 'M9 5l7
   in: 'M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6', out: 'M10 5v5H5M14 19v-5h5M10 10L4 4M14 14l6 6' };
 const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[n]}"/></svg>`;
 const ib = (act, name, label, cls = '') => `<button class="ib ${cls}" data-a="${act}" aria-label="${esc(label)}">${ico(name)}</button>`;
+// The word search says some things in its own way: key + '_s'.
+const TG = (v, k, vars) => v.game === 'soup' && T(k + '_s', vars) || T(k, vars);
 const clock = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + T('and') + a[a.length - 1];
 const hash7 = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 7; };     // slate, the quietest ink, is only for who picks it
@@ -2908,7 +3733,7 @@ function begin() {
 }
 const nearWatch = () => { if (begun) cur === 'home' ? Net.nearby.watch(l => { near = l; if (cur === 'home') refresh(); }) : Net.nearby.unwatch(); };
 const fromGame = f => { if (!Net.ok) { toast(T('needHttps')); return true; } store(sessionStorage, 'tp.live', 1); return f(); };
-const createGame = () => fromGame(() => Game.host({ mode: store(localStorage, 'tp.mode') || 'race', color: color() }));
+const createGame = () => fromGame(() => Game.host({ mode: store(localStorage, 'tp.mode') || 'race', game: store(localStorage, 'tp.juego') || 'cross', color: color() }));
 const joinGame = (code, host) => fromGame(() => Game.join(code, { color: color(), host }));
 // Runs f now, or after asking for the nickname the first time.
 let after = null;
@@ -3052,7 +3877,8 @@ S.closed = {
   mount() { store(sessionStorage, 'tp.live', null); }, update() {}
 };
 
-const modes = (v, can) => ['race', 'potato'].filter(m => can || m === v.mode).map(m => `<${can ? `button data-a="mode" data-m="${m}"` : 'div'} class="modo" aria-pressed="${m === v.mode}">${T(m)}<span>${T(m + 'Note')}</span></${can ? 'button' : 'div'}>`).join('');
+const modes = (v, can) => ['race', 'potato'].filter(m => can || m === v.mode).map(m => `<${can ? `button data-a="mode" data-m="${m}"` : 'div'} class="modo" aria-pressed="${m === v.mode}">${can ? T(m) : T(v.game) + ', ' + T(m).toLowerCase()}<span>${TG(v, m + 'Note')}</span></${can ? 'button' : 'div'}>`).join('');
+const games = (v, can) => can ? ['cross', 'soup'].map(g => `<button data-a="game" data-g="${g}" class="modo juego" aria-pressed="${g === v.game}">${Art.icon(g)}${T(g)}</button>`).join('') : '';
 // Everybody as strips of paper, as big as fits. f = who is hollow.
 function wall(v, room, f = () => false, seen, small) {
   const p = here(v), h = small ? 32 : p.length > 6 || innerHeight < 640 ? 38 : innerHeight > 760 ? 50 : 44;
@@ -3061,7 +3887,7 @@ function wall(v, room, f = () => false, seen, small) {
 S.lobby = {
   html: v => `<div class="barra">${ib('exit', 'back', T('exit'))}<h1></h1><div class="fin">${soundButton()}</div></div>${NOTICE}${innerHeight < 620 ? '' : `<div><span class="L codigo">${esc(v.code)}</span></div>`}
     <div class="entrada"><button class="qr" data-a="bigqr" aria-label="${T('bigger')}"></button><div>${innerHeight < 620 ? `<div style="flex:1"><span class="L codigo">${esc(v.code)}</span></div>` : `<p class="t14">${T('scan')}</p>`}<button class="b q c" data-a="sendlink">${T('sendLink')}</button><button class="b q c" data-a="invitesheet">${T('inviteFriends')}</button></div></div>
-    <p class="t14 g cuantos"></p><div class="muro"></div><div class="crece"></div><div class="pegada"><div class="modos ${innerHeight < 760 ? 'dos' : ''}"></div><p class="t14 g regla_"></p><div class="fila"><button class="b p" data-a="start"></button></div></div>`,
+    <p class="t14 g cuantos"></p><div class="muro"></div><div class="crece"></div><div class="pegada"><div class="juegos ${innerHeight < 760 ? 'dos' : ''}"></div><div class="modos ${innerHeight < 760 ? 'dos' : ''}"></div><p class="t14 g regla_"></p><div class="fila"><button class="b p" data-a="start"></button></div></div>`,
   mount(e, v) {
     this.seen = new Set(); this.sig = '';
     D.fill($('.codigo', e), innerHeight < 620 ? e.clientWidth - 188 : e.clientWidth - 32, innerHeight < 700 ? 76 : 120);
@@ -3073,7 +3899,7 @@ S.lobby = {
     part($('h1', e), h.name ? T('gameOf', { n: esc(h.name) }) : T('game'));
     part($('.cuantos', e), `<b style="color:var(--negro);font-weight:700">${n > 1 ? T('players', { n }) : T('player1')}</b>, ${n > 7 ? T('roomFull') : n === 7 ? T('roomFor1') : T('roomFor', { n: 8 - n })}`);
     const fresh = p.some(o => !this.seen.has(o.id));
-    $('.modos', e).classList.toggle('una', !v.can.mode); part($('.modos', e), v.mode ? modes(v, v.can.mode) : ''); part($('.regla_', e), v.mode && v.can.mode ? T(v.mode + 'Note') : '');
+    part($('.juegos', e), v.mode ? games(v, v.can.game) : ''); $('.modos', e).classList.toggle('una', !v.can.mode); part($('.modos', e), v.mode ? modes(v, v.can.mode) : ''); part($('.regla_', e), v.mode && v.can.mode ? TG(v, v.mode + 'Note') : '');
     const b = $('[data-a=start]', e); b.disabled = !v.can.start;
     part(b, v.isHost ? n < 2 ? T('alone') : T('startN', { n }) : T('waitHost', { n: esc(nameOf(h)) }));
     const sig = p.map(o => o.id + o.name + o.color + o.online).join(); if (sig === this.sig) return; this.sig = sig;
@@ -3085,8 +3911,8 @@ S.lobby = {
 
 /* three words, each with its clue. The real input is invisible on top of the cells that show what it holds. */
 S.words = {
-  html: () => `<div class="barra">${ib('exit', 'back', T('exit'))}<div class="fin"><button class="ib tx modo_" data-a="modesheet" style="margin-right:0"></button></div></div>${NOTICE}
-    <h2 class="t24 sube" style="margin:4px 0 4px">${T('wordsTitle')}</h2><p class="t14 g sube nota0">${T('wordsNote')}</p><div class="crece sube" style="max-height:24px;min-height:12px"></div>
+  html: v => `<div class="barra">${ib('exit', 'back', T('exit'))}<div class="fin"><button class="ib tx modo_" data-a="modesheet" style="margin-right:0"></button></div></div>${NOTICE}
+    <h2 class="t24 sube" style="margin:4px 0 4px">${T('wordsTitle')}</h2><p class="t14 g sube nota0">${TG(v, 'wordsNote')}</p><div class="crece sube" style="max-height:24px;min-height:12px"></div>
     <div class="palabras">${[1, 2, 3].map(n => `<div class="palabra"><div class="hoja"></div><input class="w" aria-label="${T('word', { n })}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="next"><input class="pi" maxlength="${CLUE}" placeholder="${T('clueHold')}" aria-label="${T('clue', { n })}" autocomplete="off" enterkeyhint="${n < 3 ? 'next' : 'done'}"><p class="nota" aria-live="polite"></p></div>`).join('')}</div>
     <div class="crece"></div><div class="listos sube"></div><div class="fila" style="margin-top:12px"><button class="b p" data-a="words"></button></div>`,
   mount(e, v) {
@@ -3108,7 +3934,7 @@ S.words = {
       for (const f of [o.w, o.p]) {
         f.addEventListener('focus', () => { if (f === o.w) setTimeout(() => f.setSelectionRange(99, 99)); this.draw(e); setTimeout(() => r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 320); });
         f.addEventListener('blur', () => { if (f === o.w) o.w.value = this.w[i].t; this.draw(e); });
-        f.addEventListener('keydown', k => { if (k.key !== 'Enter') return; k.preventDefault(); f === o.w ? o.p.focus() : this.rows && $$('.palabra', e)[i + 1] ? $$('.w', e)[i + 1].focus() : f.blur(); });
+        f.addEventListener('keydown', k => { if (k.key !== 'Enter') return; k.preventDefault(); f === o.w && view.game !== 'soup' ? o.p.focus() : this.rows && $$('.palabra', e)[i + 1] ? $$('.w', e)[i + 1].focus() : f.blur(); });
       }
       o.w.addEventListener('click', () => o.w.setSelectionRange(99, 99));        // the text is drawn, so the caret is always at its end
       return o;
@@ -3118,9 +3944,10 @@ S.words = {
   save() { store(sessionStorage, this.key, this.w); },
   update(e, v) {
     if (v.my.errors.some(x => x) && !v.my.sending) v.my.errors.forEach((x, i) => { if (x === 'taken' && v.my.words[i] && v.my.words[i].text === this.w[i].t) this.errs[i] = x; });
-    part($('.modo_', e), T(v.mode) + (v.can.mode ? ' ' + '<svg width="12" height="8" style="display:inline;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg>' : ''));
+    const soup = v.game === 'soup'; $('.palabras', e).classList.toggle('sinpista', soup); this.rows[2].w.enterKeyHint = soup ? 'done' : 'next';
+    part($('.modo_', e), T(v.game + '_') + ', ' + T(v.mode).toLowerCase() + (v.can.mode ? ' ' + '<svg width="12" height="8" style="display:inline;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg>' : ''));
     $('.modo_', e).style.pointerEvents = v.can.mode ? '' : 'none';
-    if (v.error === 'grid') { const n = $('.nota0', e); n.textContent = T('egrid'); n.classList.add('err'); }
+    const n0 = $('.nota0', e), bad = v.error === 'grid'; n0.textContent = TG(v, bad ? 'egrid' : 'wordsNote'); n0.classList.toggle('err', bad);
     const late = here(v).filter(p => !p.ready && !p.me);          // the hollow initials say who
     part($('.listos', e), here(v).filter(p => !p.me).map(p => dot(p, 22, { hollow: !p.ready })).join('') + `<p class="t14 g">${late.length > 1 ? T('waitN', { n: late.length }) : late.length ? T('waitOne', { a: esc(nameOf(late[0])) }) : ''}</p>`);
     this.sending = v.my.sending; this.draw(e);
@@ -3150,7 +3977,7 @@ S.words = {
       }
       const hot = err && (!on || err === 'repeat' || err === 'taken');
       o.nota.className = 'nota' + (hot || o.bad && on ? ' err' : '');
-      o.nota.textContent = o.bad && on ? T('einvalid') : on && o.long ? T('elong') : hot ? T('e' + err) : on && t.length < 3 ? T('typing') : good && !this.w[i].c.trim() && document.activeElement !== o.p ? T('noClue', { c: t[0] }) : document.activeElement === o.p && this.w[i].c.length > 40 ? this.w[i].c.length + '/' + CLUE : '';
+      o.nota.textContent = o.bad && on ? T('einvalid') : on && o.long ? T('elong') : hot ? T('e' + err) : on && t.length < 3 ? T('typing') : good && view.game !== 'soup' && !this.w[i].c.trim() && document.activeElement !== o.p ? T('noClue', { c: t[0] }) : document.activeElement === o.p && this.w[i].c.length > 40 ? this.w[i].c.length + '/' + CLUE : '';
     });
     const b = $('[data-a=words]', e); b.disabled = ok < 3 || this.sending; part(b, this.sending ? T('sending') : ok === 3 ? T('done') : T('missing' + (3 - ok)));
   }
@@ -3164,7 +3991,7 @@ S.waiting = {
     const late = here(v).filter(p => !p.ready), W = e.clientWidth - 32, L = Math.max(9, ...v.my.words.map(w => w.text.length));
     const gone = v.gone.map(id => nameOf(person(v, id))), go_ = $('[data-a=skip]', e); go_.hidden = !v.can.skip; part(go_, esc(T(gone.length > 1 ? 'skipMany' : 'skip', { a: gone[0] })));
     $('[data-a=edit]', e).hidden = v.can.skip;
-    part($('.falta', e), gone.length ? esc(T(gone.length > 1 ? 'goneMany' : 'gone', { a: list(gone) })) + (v.isHost ? '' : ' ' + esc(T('goneNote', { n: nameOf(host(v)) }))) : late.length ? esc(T(late.length > 1 ? 'waitMany' : 'waitOne', { a: list(late.map(nameOf)) })) : T('waitAll'));
+    part($('.falta', e), gone.length ? esc(T(gone.length > 1 ? 'goneMany' : 'gone', { a: list(gone) })) + (v.isHost ? '' : ' ' + esc(T('goneNote', { n: nameOf(host(v)) }))) : late.length ? esc(T(late.length > 1 ? 'waitMany' : 'waitOne', { a: list(late.map(nameOf)) })) : TG(v, 'waitAll'));
     part($('.muro', e), wall(v, W, p => !p.ready));
     part($('.mias', e), v.my.words.map(w => D.wordStrip(me(v).color, w.text, Math.min(34, Math.floor((W - 16) / L)))).join(''));
   }
@@ -3298,18 +4125,22 @@ function press(k) {
 let lock = null;
 function wakeLock(on) { if (!on) { if (lock) lock.release().catch(() => {}); lock = null; } else if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { lock = l; }).catch(() => {}); }
 
+/* Two boards, one place: S.board is the one of the game being played. */
+const soupBoard = window.SoupScreen({ $, $$, part, ib, ico, dot, esc, person, nameOf, me, toast, sheet, buzz, Sound, Game, NOTICE, soundButton, clock, wakeLock, shout: S.board.shout, view: () => view, closeSheet: () => closeSheet(), hold: ms => { holdTo = performance.now() + ms; } }), crossBoard = S.board;
+const pickBoard = v => { S.board = v.game === 'soup' ? soupBoard : crossBoard; };
+
 S.end = {
   html(v) {
     const id = v.winner || v.loser, p = id && person(v, id), i = p && p.me, race = v.mode === 'race', n = v.ranking.find(r => r.id === id);
     this.top = !p ? T('ended') : race ? i ? T('youWon') : T('won') : i ? T('youLost') : T('lost');
-    this.by = !p ? clock(v.elapsed || 0) : v.endWhy === 'left' && race ? T('othersLeft') : race ? T('wordsIn', { n: n ? n.solved : 0, t: clock(v.elapsed || 0) }) : T(i ? 'youLostBy' : 'lostBy')[v.endWhy] || '';
+    this.by = !p ? clock(v.elapsed || 0) : v.endWhy === 'left' && race ? T('othersLeft') : race ? T('wordsIn', { n: n ? n.solved : 0, t: clock(v.elapsed || 0) }) : TG(v, i ? 'youLostBy' : 'lostBy')[v.endWhy] || '';
     this.name = p ? nameOf(p).toUpperCase() : T('over').toUpperCase();
     const host_ = host(v), rows = Math.ceil(v.ranking.length / 2), can = v.can.again, sum = v.score.filter(s => race ? s.wins : s.losses).sort((a, b) => race ? b.wins - a.wins : b.losses - a.losses).slice(0, 3).map(s => T(race ? 'wonN' : 'lostN', { n: nameOf(person(v, s.id)), k: race ? s.wins : s.losses }));
     const sharing = `<button class="b ${can ? 'q' : 'p'}" data-a="share">${ico('send')}${T('share')}</button>`;
     return `<div class="banda ${p ? '' : 'sin'} ${race || !p ? '' : 'pierde'}" style="${p ? `--tx:var(--i${p.color})` : ''}"><div class="que"><span>${this.top}</span><span class="num">${this.by}</span></div><h1><span class="L">${esc(this.name)}</span></h1><div style="height:${p ? 14 : 18}px"></div></div><div class="canto"></div>${NOTICE}
       <div class="cuadro"></div><div class="tabla ${v.ranking.length > 5 ? 'muchos' : ''}" style="grid-template-rows:repeat(${rows},auto)">${v.ranking.map(r => { const o = person(v, r.id); return `<button data-a="solo" data-p="${esc(r.id)}" class="${r.place === 1 && (r.winner || !race) ? 'uno' : ''} ${o.me ? 'yo' : ''}" aria-label="${esc(T('see', { n: nameOf(o) }))}">${dot(o, 24, { cls: o.left ? 'ido' : '' })}<span class="nm">${esc(nameOf(o))}${o.me ? `<small>, ${T('you')}</small>` : ''}</span><span class="k num">${esc(r.solved)}</span></button>`; }).join('')}</div>
       <div class="noche"><p class="t14 g">${sum.length ? esc(T('tonight', { l: sum.join(', ') })) : ''}</p>${v.players.some(o => !o.me && !Net.friends.list().some(f => f.id === o.id)) ? `<button class="va" style="font-size:15px" data-a="addfriends">${T('addFriends')}</button>` : ''}</div>
-      <div class="acciones">${can ? '' : `<p class="t14 g" style="text-align:center;margin-bottom:8px">${v.isHost ? '' : esc(T('waitAgain', { n: nameOf(host_) }))}</p>`}<div class="fila">${sharing}${can ? `<button class="b p" data-a="again">${T('again')}</button>` : ''}</div></div>`;
+      <div class="acciones">${can ? `<button class="va otro_" data-a="againas" data-g="${v.game === 'soup' ? 'cross' : 'soup'}">${T('toGame')[v.game === 'soup' ? 'cross' : 'soup']}</button>` : `<p class="t14 g" style="text-align:center;margin-bottom:8px">${v.isHost ? '' : esc(T('waitAgain', { n: nameOf(host_) }))}</p>`}<div class="fila">${sharing}${can ? `<button class="b p" data-a="again">${T('again')}</button>` : ''}</div></div>`;
   },
   mount(e, v) {
     const W = e.clientWidth, id = v.winner || v.loser, c = id && person(v, id).color, L = $('.banda .L', e), cu = $('.cuadro', e);
@@ -3321,7 +4152,7 @@ S.end = {
       if (rest() < Math.min(full, v.grid.h * 21 + 16)) { e.classList.add('corta'); D.fill(L, W - 32, innerHeight < 620 ? 56 : 64); }
       if (rest() < v.grid.h * 14 + 16) { e.classList.add('minima'); D.fill(L, W - 32, 46); }
       cu.style.minHeight = Math.round(Math.min(full, Math.max(rest(), v.grid.h * 12 + 16))) + 'px';
-      this.b = new Board(cu, { held: true, label: 'Crucigrama', side: 8 });
+      this.b = new (v.grid.soup ? SoupBoard : Board)(cu, { held: true, label: T(v.game), side: 8 });
       this.b.update(v); this.b.reveal(v.ranking.map(r => r.id));
     }
     const won = v.winner === v.me || v.loser && v.loser !== v.me; Sound.play(v.winner || v.loser ? won ? 'win' : 'lose' : 'tap');
@@ -3348,7 +4179,7 @@ function route(v) {
   return v.phase === 'countdown' || v.phase === 'play' ? 'board' : v.phase;
 }
 function go(name, again) {
-  if (cur && S[cur].leave) S[cur].leave();
+  if (cur && S[cur].leave) S[cur].leave(); if (name === 'board') pickBoard(view);
   const same = cur === name; cur = name; closeSheet(); if (/home|closed|end/.test(name)) hush();
   el = document.createElement('section'); el.className = 's' + (name === 'board' ? ' tablero' : name === 'end' ? ' fin_' : '') + (again || same ? '' : ' entra'); el.dataset.s = name;
   el.innerHTML = S[name].html(view); app.replaceChildren(el);
@@ -3425,19 +4256,21 @@ const A = {
   addfriends() { const l = Net.friends.list(); sheet(`<h2 style="margin-bottom:8px">${T('addFriends')}</h2><div class="rollo">${view.players.filter(p => !p.me).map(p => `<div class="renglon">${D.tag(p.color, nameOf(p), 34, 19, { max: 180 })}${l.some(f => f.id === p.id) ? `<span class="k">${T('isFriend')}</span>` : `<span style="flex:1"></span><button class="va" data-a="addfriend" data-p="${esc(p.id)}">${T('addFriend')}</button>`}</div>`).join('')}</div><button class="b p" style="flex:none;margin-top:8px" data-x>${T('close')}</button>`); },
   player: b => playerSheet(b.dataset.p), kick: b => { closeSheet(); Game.act('kick', { id: b.dataset.p }); },
   players() {
-    sheet(`<h2 style="margin-bottom:8px">${T('playersTitle')}</h2><div class="rollo">${view.players.filter(p => p.playing).map(p => `<div class="renglon"><button class="tg" data-a="player" data-p="${esc(p.id)}">${D.tag(p.color, nameOf(p), innerHeight < 700 ? 30 : 34, innerHeight < 700 ? 17 : 19, { max: 200, hollow: !p.online, cls: p.left ? 'ido' : '' })}</button><span class="k">${p.online ? view.mode === 'potato' ? T('lives' + Math.max(1, p.lives)) : T('solvedN', { n: p.solved }) : T('noConn')}</span></div>`).join('')}</div><button class="b p" style="flex:none;margin-top:8px" data-x>${T('close')}</button>`);
+    sheet(`<h2 style="margin-bottom:8px">${T('playersTitle')}</h2><div class="rollo">${view.players.filter(p => p.playing).map(p => `<div class="renglon"><button class="tg" data-a="player" data-p="${esc(p.id)}">${D.tag(p.color, nameOf(p), innerHeight < 700 ? 30 : 34, innerHeight < 700 ? 17 : 19, { max: 200, hollow: !p.online, cls: p.left ? 'ido' : '' })}</button><span class="k">${p.online ? view.mode === 'potato' ? T('lives' + Math.max(1, p.lives)) : TG(view, 'solvedN', { n: p.solved }) : T('noConn')}</span></div>`).join('')}</div><button class="b p" style="flex:none;margin-top:8px" data-x>${T('close')}</button>`);
   },
   mode: b => { Game.act('mode', { mode: b.dataset.m }); store(localStorage, 'tp.mode', b.dataset.m); Sound.play('tap'); closeSheet(); },
-  modesheet: () => sheet(`<h2 style="margin-bottom:8px">${T('howTo')}</h2><div class="modos" style="margin-bottom:8px">${modes(view, true)}</div>`),
+  game: b => { Game.act('game', { game: b.dataset.g }); store(localStorage, 'tp.juego', b.dataset.g); Sound.play('tap'); if (b.closest('.velo')) A.modesheet(); },
+  souphint: () => soupBoard.ask(), soupask: b => soupBoard.asked(b.dataset.w), souppass: () => soupBoard.pass(),
+  modesheet: () => sheet(`<h2 style="margin-bottom:8px">${T('whatGame')}</h2><div class="juegos">${games(view, true)}</div><div class="modos" style="margin-bottom:8px">${modes(view, true)}</div><button class="b p" style="flex:none" data-x>${T('done')}</button>`),
   start: () => Game.act('start'), words: () => { document.activeElement && document.activeElement.blur(); Game.act('words', { words: S.words.w.map(w => ({ text: w.t, clue: w.c })) }); },
   edit: () => Game.act('edit'),
   prev: () => { S.board.peek = true; Game.act('move', { d: -1 }); Sound.play('tap'); }, next: () => { S.board.peek = true; Game.act('move', { d: 1 }); Sound.play('tap'); },
   zoom: () => S.board.b.zoom(!S.board.b.in),
   solo(b) { const on = b.classList.toggle('este'), t = $('.tabla', el); $$('button', t).forEach(x => x !== b && x.classList.remove('este')); t.classList.toggle('solo', on); S.end.b && S.end.b.solo(on ? b.dataset.p : null); Sound.play('tap'); },
-  again: () => Game.act('again'),
+  again: () => Game.act('again'), againas: b => { Game.act('again'); Game.act('game', { game: b.dataset.g }); store(localStorage, 'tp.juego', b.dataset.g); },
   async share() {
     const t = S.end, blob = t.blob || await Share.picture(view, { top: t.top, name: t.name, by: t.by }).catch(() => null); if (!blob) return;
-    if (await Share.send({ text: T('shareText'), blob }) === 'show') { const u = URL.createObjectURL(blob); sheet(`<img src="${u}" alt="" style="max-height:60vh;max-width:100%;object-fit:contain;margin:0 auto;-webkit-touch-callout:default"><p class="t14 g" style="text-align:center;margin:4px 0 8px">${T('saveHint')}</p><div class="fila"><a class="b q" style="color:inherit;text-decoration:none" href="${u}" download="tripalabra.png">${T('save')}</a><button class="b p" data-x>${T('close')}</button></div>`); }
+    if (await Share.send({ text: TG(view, 'shareText'), blob }) === 'show') { const u = URL.createObjectURL(blob); sheet(`<img src="${u}" alt="" style="max-height:60vh;max-width:100%;object-fit:contain;margin:0 auto;-webkit-touch-callout:default"><p class="t14 g" style="text-align:center;margin:4px 0 8px">${T('saveHint')}</p><div class="fila"><a class="b q" style="color:inherit;text-decoration:none" href="${u}" download="tripalabra.png">${T('save')}</a><button class="b p" data-x>${T('close')}</button></div>`); }
   },
   accept: b => { const { c, h } = b.dataset; $('.invita').remove(); moveTo(c, h); }, swap: b => { closeSheet(); moveTo(b.dataset.c, b.dataset.h, true); }, block: b => { Net.friends.block(b.dataset.f); $('.invita').remove(); toast(T('muted')); }, decline: () => $('.invita').remove()
 };
