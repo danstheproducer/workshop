@@ -10,9 +10,8 @@
 <title>QR</title>
 <link rel="icon" type="image/svg+xml" href="qr-icon.svg">
 <link rel="apple-touch-icon" href="qr-apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
+<script src="nav.js"></script>
 <style>
   :root {
     --bg: #f5f5f4;
@@ -84,6 +83,12 @@
     letter-spacing: 0.06em;
     line-height: 1;
     text-align: center;
+  }
+  @media (max-width: 660px) {   /* the way back (nav.js), title and moon on one line of 44 px */
+    html { --nav-x: 1.5rem; }
+    .has-nav .wrapper { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); }
+    .has-nav h1 { line-height: 44px; }
+    .has-nav .dark-toggle { top: calc(env(safe-area-inset-top, 0px) + 19px); }
   }
 
   /* — Input — */

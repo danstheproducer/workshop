@@ -10,9 +10,8 @@
 <title>motif</title>
 <link rel="icon" type="image/svg+xml" href="motif-icon.svg">
 <link rel="apple-touch-icon" href="motif-apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
+<script src="nav.js"></script>
 <style>
   :root {
     --bg: #f5f5f4;
@@ -53,7 +52,6 @@
 
   .wrapper {
     width: 100%;
-    max-width: 412px;
     background: var(--bg);
     position: relative;
     padding: max(1.4rem, env(safe-area-inset-top) + 0.9rem) 1.1rem max(1.1rem, env(safe-area-inset-bottom) + 0.8rem);
@@ -66,8 +64,10 @@
   }
 
   /* desktop: present as a centred phone-sized device */
-  @media (min-width: 440px) {
+  @media (min-width: 480px) {
+    #nav-back { box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.35); }
     .wrapper {
+      max-width: 412px;
       height: min(100dvh, 880px);
       border: 1px solid var(--line);
       border-radius: 30px;
@@ -103,6 +103,14 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--ink-faint);
+  }
+
+  @media (max-width: 560px) { .has-nav .head { padding-left: 56px; } }   /* room for the way back (nav.js) */
+  @media (max-width: 479px) {   /* button, title and moon on one line of 44 px */
+    html { --nav-x: 1.1rem; }
+    .has-nav .wrapper { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); }
+    .has-nav .head { min-height: 44px; justify-content: center; }
+    .has-nav .dark-toggle { top: calc(env(safe-area-inset-top, 0px) + 19px); }
   }
 
   /* — line tabs above the roll — */

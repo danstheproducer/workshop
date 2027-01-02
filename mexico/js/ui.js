@@ -31,6 +31,7 @@ const api={
   if(!store.get('v12',0)){const q=store.get('run',null);if(q){const i=q.k%11;q.k=Math.floor(q.k/11)*NST+i+(i>8?1:0);store.set('run',q)}store.set('v12',1)}
   words();UI.hull();
   const begin=()=>{UI.play(0,false,{main:true})};$('#go').onclick=()=>{const r=store.get('run',null);r&&r.k>0?UI.play(r.k,false,{main:true,cp:r}):begin()};$('#new').onclick=()=>{if(sure){begin();return}sure=1;$('#new').textContent=T.sure;setTimeout(()=>{if(sure){sure=0;$('#new').textContent=T.fresh}},3500)};$('#hard').onclick=()=>UI.play(0,false,{hard:true});$('#again').onclick=()=>G.hard?UI.play(0,false,{hard:true}):UI.play(G.k,false,{main:G.main,guest:G.guest,cp:G.cp});
+  $('#resume').onclick=()=>UI.pause(false);for(const b of document.querySelectorAll('.home'))b.onclick=()=>{SND.hold(false);attract()};$('#abt').onclick=()=>UI.about();$('#abc').onclick=()=>show('pause');$('#hold').onclick=()=>UI.pause(true);$('#take').onclick=()=>{G.auto=false;G.demo=false;document.body.classList.remove('auto');UI.cycle();UI.checkpoint();G.tx=G.x;G.ty=G.y;const t=$('#tip');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4200)};
   $('#mute').onclick=()=>{const v=!SND.on;SND.init();SND.mute(v);store.set('sound',v);$('#mute').classList.toggle('off',!v)};if(!store.get('sound',true)){SND.mute(false);$('#mute').classList.add('off')}
   $('#lang').onclick=()=>{L=L==='en'?'es':'en';store.set('lang',L);words();if(G.mode==='title')api.title();else api.cycle()};
   controls()}};

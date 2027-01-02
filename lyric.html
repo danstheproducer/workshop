@@ -12,9 +12,8 @@
 <title>lyric</title>
 <link rel="icon" type="image/svg+xml" href="lyric-icon.svg">
 <link rel="apple-touch-icon" href="lyric-apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
+<script src="nav.js"></script>
 <style>
   :root {
     --bg: #ebe1c8;
@@ -271,6 +270,14 @@
   }
   .search-corner-btn:hover { color: var(--ink); opacity: 1; }
   .search-corner-btn:active { transform: scale(0.92); }
+
+  /* Room for the way back (nav.js), which steps aside when something covers the sheet */
+  @media (max-width: 719px) {
+    .has-nav .archive-btn { left: calc(max(20px, env(safe-area-inset-left)) + 50px); top: calc(env(safe-area-inset-top) + 12px); }
+    .has-nav .search-corner-btn { left: calc(max(20px, env(safe-area-inset-left)) + 94px); top: calc(env(safe-area-inset-top) + 16px); }
+    .has-nav .top-right-stack { top: calc(env(safe-area-inset-top) + 16px); }
+  }
+  body.focus-mode ~ #nav-back, body.archive-open ~ #nav-back, body.search-open ~ #nav-back { display: none; }
 
   /* Hide archive icon when archive is open (becomes redundant) */
   body.archive-open .archive-btn { opacity: 0; pointer-events: none; }
@@ -4455,6 +4462,17 @@ document.addEventListener('keydown', (e) => {
     goForward();
   }
 });
+
+// — Going back (nav.js) closes what is open before it leaves the page —
+window.navSheet = () => {
+  const at = (id) => document.getElementById(id), on = (id) => at(id).classList.contains('open');
+  if (on('searchPanel')) return { el: at('searchPanel'), close: closeSearch };
+  if (on('settings')) return { el: at('settings'), close: closeSettings };
+  if (on('archive')) return { el: at('archive'), close: closeArchive };
+  if (on('pillMenu')) return { el: at('pillMenu'), close: hidePillMenu };
+  if (settings.focus) return { el: document.querySelector('.container'), close: () => at('focusExitBtn').click() };
+  return null;
+};
 
 // — Pull-to-refresh —
 // In standalone PWA mode, the browser's pull-to-refresh is gone, so we

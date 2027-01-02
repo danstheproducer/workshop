@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>Lombardi Networks</title>
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="lombardi-icon.svg">
+<link rel="apple-touch-icon" href="lombardi-apple-touch-icon.png">
+<link href="fonts/fonts.css" rel="stylesheet">
+<script src="nav.js"></script>
 <style>
   :root {
     --bg: #f7f4ed;
@@ -39,11 +39,11 @@
 
   header {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0.9rem 1.25rem; background: var(--bg); border-bottom: 1px solid var(--line-light);
+    padding: calc(env(safe-area-inset-top, 0px) + 0.9rem) 1.25rem 0.9rem; background: var(--bg); border-bottom: 1px solid var(--line-light);
     flex-shrink: 0;
   }
   .brand { display: flex; flex-direction: column; }
-  .brand a { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); text-decoration: none; }
+  .has-nav header { padding-left: 76px; min-height: calc(env(safe-area-inset-top, 0px) + 68px); } body.panel-open ~ #nav-back { display: none; }   /* room for the way back (nav.js) */
   .brand-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.55rem; font-weight: 600; }
   .header-actions { display: flex; gap: 0.5rem; }
 
@@ -197,7 +197,6 @@
 <div class="app">
   <header>
     <div class="brand">
-      <a href="index.html">workshop</a>
       <span class="brand-title">Lombardi Networks</span>
     </div>
     <div class="header-actions">
@@ -501,16 +500,19 @@ function openPanel(id) {
     container.appendChild(el);
   });
 
-  document.getElementById('panel').classList.add('open');
+  document.getElementById('panel').classList.add('open'); document.body.classList.add('panel-open');
   document.getElementById('panelCover').classList.add('open');
 }
 
 function closePanel() {
-  document.getElementById('panel').classList.remove('open');
+  document.getElementById('panel').classList.remove('open'); document.body.classList.remove('panel-open');
   document.getElementById('panelCover').classList.remove('open');
   selectedId = null;
   document.querySelectorAll('.node-group').forEach(g => g.classList.remove('selected'));
 }
+
+// going back (nav.js) closes the panel first
+window.navSheet = () => { const el = document.getElementById('panel'); return el.classList.contains('open') ? { el, close: closePanel } : null; };
 
 function linkLabel(type) {
   return type === 'spouse' ? 'married' : type === 'child' ? 'parent of' : type === 'founded' ? 'founded' : type === 'owns' ? 'owns' : type === 'controls' ? 'controls' : type === 'shareholder' ? 'shareholder' : type === 'client' ? 'client' : type === 'investor' ? 'investor' : type === 'represents' ? 'represents' : type === 'director' ? 'director' : type === 'finances' ? 'finances' : type === 'loan' ? 'loan' : type === 'front' ? 'front' : type;

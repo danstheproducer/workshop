@@ -13,9 +13,13 @@
     "text": "TestFlight and the App Store need an Apple Developer account, and Google Play needs its own. Until they are open, every app is tested from its link here."
   },
   "mac": {
-    "id": "dzcentral", "name": "DZ Central", "what": "The Mac app for the music side. It installs every Dead Zero plug-in and keeps them up to date.",
+    "id": "dzcentral",
+    "name": "DZ Central",
+    "what": "The Mac app for the music side. It installs every Dead Zero plug-in and keeps them up to date.",
     "list": "https://raw.githubusercontent.com/danstheproducer/dzs-releases/main/manifest.json",
-    "version": "1.14.0", "date": "2026-12-01", "size": 6015158,
+    "version": "1.14.0",
+    "date": "2026-12-01",
+    "size": 6015158,
     "url": "https://github.com/danstheproducer/dzs-releases/releases/download/DZCentral-v1.14.0/DZCentral-1.14.0-mac.zip",
     "first": "First time on a Mac: if it says it can’t check the app, go to System Settings, Privacy & Security, and press Open Anyway."
   },
@@ -29,6 +33,18 @@
     "iphone": "Tried on a real iPhone",
     "phone": "Tried on a real Android"
   },
+  "more": [
+    {
+      "id": "node-mesh",
+      "name": "Node-mesh",
+      "page": "node-mesh.html"
+    },
+    {
+      "id": "pulse",
+      "name": "Pulse",
+      "page": "pulse.html"
+    }
+  ],
   "apps": [
     {
       "id": "mexico",
@@ -37,6 +53,8 @@
       "stage": "beta",
       "version": "2.1",
       "kind": "Game",
+      "group": "games",
+      "wide": "dzg/icons/mexico-wide.jpg",
       "price": "Free",
       "page": "mexico/",
       "paths": [
@@ -69,11 +87,72 @@
       "next": "Play it on a real iPhone and a real Android, with sound."
     },
     {
+      "id": "motif",
+      "name": "Motif",
+      "what": "Writes a melody and a second one that answers it. Edit every note and take both out as MIDI.",
+      "stage": "beta",
+      "kind": "Music",
+      "group": "create",
+      "page": "motif.html",
+      "paths": [
+        "motif.html"
+      ],
+      "store": {
+        "name": ["no", "Check that the name is free"],
+        "texts": ["no", ""],
+        "privacy": ["no", ""],
+        "pictures": ["no", ""],
+        "ios": ["no", ""],
+        "android": ["no", ""],
+        "iphone": ["no", ""],
+        "phone": ["no", ""]
+      },
+      "test": [
+        "Generate gives you something you'd use",
+        "Play sounds right and in time",
+        "Moving a note with your finger is easy",
+        "The counter melody answers the first",
+        "The MIDI file opens in Logic or GarageBand"
+      ],
+      "next": "Save and reopen ideas, so nothing gets lost when you close it."
+    },
+    {
+      "id": "lyric",
+      "name": "Lyric",
+      "what": "A songwriting sheet with a well of phrases to start from, in Spanish and English.",
+      "stage": "beta",
+      "kind": "Music",
+      "group": "create",
+      "page": "lyric.html",
+      "paths": [
+        "lyric.html"
+      ],
+      "store": {
+        "name": ["no", "Check that the name is free"],
+        "texts": ["no", ""],
+        "privacy": ["no", ""],
+        "pictures": ["no", ""],
+        "ios": ["no", ""],
+        "android": ["no", ""],
+        "iphone": ["no", ""],
+        "phone": ["no", ""]
+      },
+      "test": [
+        "Adding a phrase to the sheet is quick",
+        "Writing a whole verse feels natural",
+        "What you wrote is still there after closing it",
+        "Spanish phrases sound like real Spanish",
+        "Copy takes the whole lyric out"
+      ],
+      "next": "Go through the phrase well and take out any line that comes from a real song."
+    },
+    {
       "id": "marea",
       "name": "Marea",
       "what": "Datamosh your videos: the movement drags the pixels like wet paint. Nine styles, on the beat or by touch.",
       "stage": "beta",
       "kind": "Video",
+      "group": "create",
       "updated": "2026-12-27",
       "page": "https://claude.ai/artifact/UUEUynDmxkeaGkVCYzdv8D",
       "private": "Opens in Claude. Only you can see it.",
@@ -104,69 +183,12 @@
       "version": "27 Dec build"
     },
     {
-      "id": "motif",
-      "name": "Motif",
-      "what": "Writes a melody and a second one that answers it. Edit every note and take both out as MIDI.",
-      "stage": "beta",
-      "kind": "Music",
-      "page": "motif.html",
-      "paths": [
-        "motif.html"
-      ],
-      "store": {
-        "name": ["no", "Check that the name is free"],
-        "texts": ["no", ""],
-        "privacy": ["no", ""],
-        "pictures": ["no", ""],
-        "ios": ["no", ""],
-        "android": ["no", ""],
-        "iphone": ["no", ""],
-        "phone": ["no", ""]
-      },
-      "test": [
-        "Generate gives you something you'd use",
-        "Play sounds right and in time",
-        "Moving a note with your finger is easy",
-        "The counter melody answers the first",
-        "The MIDI file opens in Logic or GarageBand"
-      ],
-      "next": "Save and reopen ideas, so nothing gets lost when you close it."
-    },
-    {
-      "id": "lyric",
-      "name": "Lyric",
-      "what": "A songwriting sheet with a well of phrases to start from, in Spanish and English.",
-      "stage": "beta",
-      "kind": "Music",
-      "page": "lyric.html",
-      "paths": [
-        "lyric.html"
-      ],
-      "store": {
-        "name": ["no", "Check that the name is free"],
-        "texts": ["no", ""],
-        "privacy": ["no", ""],
-        "pictures": ["no", ""],
-        "ios": ["no", ""],
-        "android": ["no", ""],
-        "iphone": ["no", ""],
-        "phone": ["no", ""]
-      },
-      "test": [
-        "Adding a phrase to the sheet is quick",
-        "Writing a whole verse feels natural",
-        "What you wrote is still there after closing it",
-        "Spanish phrases sound like real Spanish",
-        "Copy takes the whole lyric out"
-      ],
-      "next": "Go through the phrase well and take out any line that comes from a real song."
-    },
-    {
       "id": "promo",
       "name": "Promo",
       "what": "Release cards for Instagram from a song link or your own cover.",
       "stage": "beta",
       "kind": "Music",
+      "group": "utilities",
       "page": "promo.html",
       "paths": [
         "promo.html"
@@ -194,25 +216,38 @@
       "id": "qr",
       "name": "QR",
       "what": "Turns a link or a text into a code that never expires.",
-      "stage": "bench",
+      "stage": "beta",
       "kind": "Tool",
+      "group": "utilities",
       "page": "qr.html",
       "paths": [
         "qr.html"
       ],
+      "store": {
+        "name": ["no", "QR is a generic word. It needs a name of its own"],
+        "texts": ["no", ""],
+        "privacy": ["no", ""],
+        "pictures": ["no", ""],
+        "ios": ["no", ""],
+        "android": ["no", ""],
+        "iphone": ["no", ""],
+        "phone": ["no", ""]
+      },
       "test": [
         "The code scans with another phone",
         "Every color scans",
         "Save puts it in Photos"
       ],
-      "next": "Useful, but the App Store is full of these and Apple turns away copies. Keep it on the web."
+      "next": "Give it a name and something of its own. The App Store is full of QR makers, and Apple turns away copies."
     },
     {
       "id": "lombardi",
       "name": "Lombardi Networks",
+      "short": "Lombardi",
       "what": "Maps of who is connected to whom, drawn by hand-like curves.",
       "stage": "bench",
       "kind": "Tool",
+      "group": "corner",
       "page": "lombardi-networks.html",
       "paths": [
         "lombardi-networks.html"

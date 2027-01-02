@@ -7,174 +7,137 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DZG">
-<meta name="theme-color" content="#f3f2ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)">
 <title>DZG · DZ Games &amp; Apps</title>
-<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="app.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
-<style>
-  :root { --bg:#f3f2ef; --card:#fff; --sink:#eceae5; --ink:#121214; --soft:#55545a; --faint:#77757c; --line:rgba(0,0,0,.1); --go:#121214; --goink:#fff; --ok:#137a3d; --no:#c2321f; --mark:#ffe600; color-scheme:light dark; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0d0d0f; --card:#19191c; --sink:#232327; --ink:#f6f5f2; --soft:#b5b3bb; --faint:#8b8992; --line:rgba(255,255,255,.11); --go:#f6f5f2; --goink:#121214; --ok:#4cc77c; --no:#ff8571; } }
-  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
-  html { -webkit-text-size-adjust:100%; }
-  body { background:var(--bg); color:var(--ink); font:400 16px/1.42 Archivo,system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; min-height:100dvh; }
-  a { color:inherit; text-decoration:none; } button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; text-align:left; }
-  :focus-visible { outline:3px solid var(--mark); outline-offset:2px; border-radius:6px; }
-  .wrap { max-width:1060px; margin:0 auto; padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 50px); }
-  header { display:flex; align-items:center; gap:13px; margin-bottom:22px; }
-  header img { width:54px; height:54px; border-radius:13px; display:block; }
-  h1 { font-weight:900; font-stretch:88%; font-size:40px; line-height:1; letter-spacing:-.01em; }
-  header p { color:var(--soft); font-size:14.5px; margin-top:3px; }
-  h2 { font-weight:800; font-stretch:80%; font-size:25px; line-height:1.05; margin:34px 0 12px; }
-  .wait { background:var(--mark); color:#121214; border-radius:18px; padding:15px 17px; }
-  .wait b { display:block; font-weight:800; font-size:17px; } .wait p { font-size:14.5px; margin-top:3px; }
-
-  .list { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); }
-  .app { background:var(--card); border-radius:22px; padding:15px; display:flex; flex-direction:column; gap:13px; }
-  .head { display:grid; grid-template-columns:72px 1fr; gap:14px; align-items:center; width:100%; }
-  .ico { width:72px; height:72px; border-radius:17px; display:block; object-fit:cover; background:var(--sink); }
-  .nm { font-weight:800; font-size:19px; line-height:1.15; display:flex; align-items:center; gap:8px; }
-  .new { width:10px; height:10px; border-radius:50%; background:var(--mark); box-shadow:0 0 0 1.5px var(--ink); flex:none; }
-  .sub { color:var(--soft); font-size:14px; margin-top:2px; }
-  .what { font-size:15.5px; color:var(--ink); }
-  .prog { display:grid; gap:6px; width:100%; }
-  .bar { display:flex; gap:3px; } .bar i { flex:1; height:7px; border-radius:3px; background:var(--sink); } .bar i.y { background:var(--ok); } .bar i.h { background:linear-gradient(90deg,var(--ok) 50%,var(--sink) 50%); }
-  .cap { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; color:var(--soft); }
-  .acts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:auto; }
-  .btn { min-height:48px; border-radius:14px; background:var(--sink); font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center; text-align:center; padding:0 12px; }
-  .btn.go { background:var(--go); color:var(--goink); } .btn.wide { grid-column:1/-1; }
-
-  dialog { border:0; padding:0; margin:auto auto 0; width:100%; max-width:720px; max-height:94dvh; background:var(--bg); color:var(--ink); border-radius:24px 24px 0 0; overflow-y:auto; overscroll-behavior:contain; }
-  @media (min-width:760px) { dialog { margin:auto; border-radius:24px; } } dialog::backdrop { background:rgba(0,0,0,.55); }
-  .in { padding:16px 16px calc(env(safe-area-inset-bottom) + 26px); }
-  .in .top { display:grid; grid-template-columns:72px 1fr 44px; gap:14px; align-items:center; position:sticky; top:0; z-index:2; background:var(--bg); padding:4px 0 12px; }
-  .x { width:44px; height:44px; border-radius:50%; background:var(--sink); display:grid; place-items:center; align-self:start; }
-  .in h3 { font-weight:800; font-stretch:82%; font-size:21px; margin:26px 0 9px; display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .in h3 span { font-weight:500; font-stretch:100%; font-size:13.5px; color:var(--soft); }
-  .box { background:var(--card); border-radius:18px; overflow:hidden; } .box > * + * { border-top:1px solid var(--line); }
-  .row { display:grid; grid-template-columns:24px 1fr; gap:11px; padding:12px 14px; align-items:start; font-size:15.5px; line-height:1.35; }
-  .row small, .li small { display:block; color:var(--soft); font-size:13.5px; margin-top:1px; }
-  .st { width:22px; height:22px; margin-top:-1px; } .st.y { color:var(--ok); } .st.h { color:var(--soft); } .st.n { color:var(--faint); } .st.f { color:var(--no); }
-  .t { padding:11px 10px 11px 14px; display:grid; grid-template-columns:1fr 46px 46px; gap:6px; align-items:center; font-size:15.5px; line-height:1.32; }
-  .t button { width:46px; height:44px; border-radius:12px; background:var(--sink); display:grid; place-items:center; color:var(--faint); }
-  .t button[aria-pressed=true] { color:#fff; } .t button.p[aria-pressed=true] { background:#137a3d; } .t button.q[aria-pressed=true] { background:#c2321f; }
-  textarea { width:100%; min-height:92px; resize:vertical; border:0; background:var(--card); color:inherit; font:inherit; font-size:16px; border-radius:18px; padding:13px 15px; margin-top:10px; display:block; }
-  textarea::placeholder { color:var(--faint); }
-  .li { display:block; padding:12px 14px; font-size:15.5px; line-height:1.35; overflow-wrap:anywhere; }
-  .nextup { background:var(--card); border-radius:18px; padding:13px 15px; } .nextup b { font-weight:800; }
-  .shot { width:min(58%,250px); border-radius:26px; display:block; margin:14px auto 0; border:1px solid var(--line); }
-  .app .say:empty { display:none; }
-  .say { font-size:14px; color:var(--soft); margin-top:9px; min-height:20px; }
-  footer { color:var(--faint); font-size:13.5px; margin-top:34px; display:grid; gap:5px; }
-  .gap { margin-top:12px; } .err { color:var(--soft); padding:30px 0; }
-</style>
+<link rel="preload" href="../fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../workshop.css">
+<script src="../nav.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <header><img src="icon-180.png" alt=""><div><h1>DZG</h1><p id="sub">DZ Games &amp; Apps, on their way to the App Store</p></div></header>
-  <main id="app"><p class="err">Opening…</p></main>
-  <footer id="foot"></footer>
-</div>
-<dialog id="card" aria-labelledby="cn"></dialog>
+<div class="view" id="list"><div class="page"><h1 class="n">DZG</h1><div id="all"><p class="quiet why">Opening…</p></div></div></div>
+<div class="view" id="one" hidden></div>
 <script>
 (() => {
   'use strict';
-  const DATA = 'https://raw.githubusercontent.com/danstheproducer/workshop/apps-data/', $ = s => document.querySelector(s);
-  let R, L = { apps: {} };
-  const h = (t, a, ...k) => { const e = document.createElement(t); for (const n in a || {}) { const v = a[n]; if (v == null || v === false) continue; if (n === 'class') e.className = v; else if (n.startsWith('on')) e.addEventListener(n.slice(2), v); else e.setAttribute(n, v); } k.flat().forEach(c => c != null && c !== false && e.append(c)); return e; };
-  const SVG = { y: '<circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.4l3.3 3.3L17 9" stroke="var(--card)" stroke-width="2.4"/>', h: '<circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/>', n: '<circle cx="12" cy="12" r="10"/>', f: '<circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8.3 8.3l7.4 7.4M15.700 8.3l-7.4 7.4" stroke="var(--card)" stroke-width="2.4"/>', ok: '<path d="M5 12.600l4.600 4.600L19 7.500"/>', no: '<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>' };
-  const icon = (k, c) => { const t = document.createElement('template'); t.innerHTML = '<svg class="' + (c || '') + '" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SVG[k] + '</svg>'; return t.content.firstChild; };
+  const DATA = 'https://raw.githubusercontent.com/danstheproducer/workshop/apps-data/', $ = s => document.querySelector(s), list = $('#list'), one = $('#one'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let R = null, L = { apps: {} }, missed = false, cur = null, was = '', listY = 0, going = false;
+  const h = (t, a, ...k) => { const e = document.createElement(t); for (const n in a || {}) { const v = a[n]; if (v == null || v === false) continue; if (n.startsWith('on')) e.addEventListener(n.slice(2), v); else e.setAttribute(n, v); } k.flat(9).forEach(c => c != null && c !== false && c !== '' && e.append(c)); return e; };
+  const G = { down: '<path d="M6 9.5l6 6 6-6"/>', ok: '<path d="M5.5 12.5l4.3 4.3L18.500 8"/>', no: '<path d="M7 7l10 10M17 7L7 17"/>', y: '<path d="M4 12.5l5 5L20 6.5"/>', h: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.500 8.500 0 0 1 0 17z" fill="currentColor"/>', n: '<circle cx="12" cy="12" r="8.5"/>', f: '<path d="M6 6l12 12M18 6L6 18"/>' };
+  const svg = (k, z) => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24" width="${z || 20}" height="${z || 20}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${G[k]}</svg>`; return t.content.firstChild; };
   const mem = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('dzac-' + k)); localStorage.setItem('dzac-' + k, JSON.stringify(v)); } catch { return null; } };
-  const ago = i => { if (/^\d{4}-\d\d-\d\d$/.test(i)) i += 'T12:00:00'; const d = (Date.now() - Date.parse(i)) / 864e5; return d < 1 / 24 ? 'just now' : d < 1 ? Math.round(d * 24) + 'h ago' : d < 14 ? Math.round(d) + (Math.round(d) === 1 ? ' day ago' : ' days ago') : new Date(i).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
-  const live = a => L.apps[a.id] || {}, when = a => live(a).at || a.updated, href = a => /^https:/.test(a.page) ? a.page : '../' + a.page;
-  const ver = a => [a.version, live(a).build && 'build ' + live(a).build].filter(Boolean).join(', '), key = a => live(a).hash || a.updated || '0';
-  const out = { target: '_blank', rel: 'noopener' };
+  const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
+  const noon = i => /^\d{4}-\d\d-\d\d$/.test(i) ? i + 'T12:00:00' : i, days = i => (Date.now() - Date.parse(noon(i))) / 864e5;
+  const ago = i => { const d = days(i); return d < 1 / 24 ? 'just now' : d < 1 ? Math.round(d * 24) + 'h ago' : d < 14 ? Math.round(d) + (Math.round(d) === 1 ? ' day ago' : ' days ago') : new Date(noon(i)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  const live = a => L.apps[a.id] || {}, href = a => /^https:/.test(a.page) ? a.page : '../' + a.page, key = a => live(a).hash || a.updated || '0', out = { target: '_blank', rel: 'noopener' };
+  const ver = a => [a.version, live(a).build && 'build ' + live(a).build].filter(Boolean).join(', '), pic = id => h('span', { class: 'pic' }, h('img', { src: 'icons/' + id + '-s.jpg', alt: '' }));
+  const plain = (s, n, w) => n + ' ' + w + (n === 1 ? '' : s);
 
-  // store readiness: what the robot tested + what people sign off
+  const ROBOT = () => Math.max(0, ...Object.values(L.apps).map(d => (d.checks || []).length));   // how many tests the robot does
+  // store readiness: what people sign off + what the robot tested
   function ready(a) {
     if (!a.store) return null;
-    const own = Object.entries(R.checks).map(([k, t]) => { const [s, why] = a.store[k] || ['no', '']; return { t, s: s === 'done' ? 'y' : s === 'wip' ? 'h' : 'n', why }; });
-    const robot = (live(a).checks || []).map(c => ({ t: c.t, s: c.ok ? 'y' : 'f', why: c.why }));
-    const all = [...own, ...robot]; return { own, robot, all, done: all.filter(x => x.s === 'y').length };
+    const own = Object.entries(R.checks).map(([k, t]) => { const [v, why] = a.store[k] || ['no', '']; return { t, s: v === 'done' ? 'y' : v === 'wip' ? 'h' : 'n', why }; }), robot = (live(a).checks || []).map(c => ({ t: c.t, s: c.ok ? 'y' : 'f', why: c.why })), all = [...own, ...robot];
+    return { own, n: all.filter(x => x.s === 'y').length, of: own.length + Math.max(robot.length, ROBOT()) };   // the same scale for all, also for an app the robot cannot test
   }
-  const bar = r => h('div', { class: 'bar', role: 'img', 'aria-label': r.done + ' of ' + r.all.length + ' ready' }, [...r.all].sort((x, y) => 'yhnf'.indexOf(x.s) - 'yhnf'.indexOf(y.s)).map(x => h('i', { class: x.s })));
-  const openBugs = a => (live(a).bugs || []).filter(b => b.open && !b.idea);
-
-  function tile(a) {
-    const r = ready(a), b = openBugs(a).length, seen = mem('seen-' + a.id), fresh = seen && seen !== key(a);
-    return h('article', { class: 'app' },
-      h('button', { class: 'head', onclick: () => card(a), 'aria-label': a.name + ', details' }, h('img', { class: 'ico', src: 'icons/' + a.id + '-s.jpg', alt: '' }),
-        h('div', null, h('div', { class: 'nm' }, a.name, fresh ? h('span', { class: 'new', title: 'New since you last opened it' }) : null), h('div', { class: 'sub' }, [R.stages[a.stage], ver(a)].filter(Boolean).join(' · ')), h('div', { class: 'sub' }, (when(a) ? 'Changed ' + ago(when(a)) : a.kind) + (b ? ' · ' + b + (b === 1 ? ' bug' : ' bugs') : '')))),
-      h('p', { class: 'what' }, a.what),
-      r ? h('div', { class: 'prog' }, bar(r), h('div', { class: 'cap' }, h('span', null, 'Ready for the store'), h('span', null, r.done + ' of ' + r.all.length))) : null,
-      h('div', { class: 'acts' }, h('a', { class: 'btn go', href: href(a), ...(a.private ? out : {}), onclick: () => mem('seen-' + a.id, key(a)) }, 'Open'), h('button', { class: 'btn', onclick: () => card(a) }, 'Test it')));
+  // a second line only when there is news: a bug, a new build, a step on the way to the store
+  function line(a) {
+    const b = (live(a).bugs || []).filter(x => x.open && !x.idea).length, at = live(a).at || a.updated;
+    return b ? [plain('s', b, 'open bug'), 1] : at && days(at) < 2 ? ['New build ' + ago(at), 1] : !['beta', 'bench'].includes(a.stage) ? [R.stages[a.stage]] : null;
   }
 
-  const row = x => h('div', { class: 'row' }, icon(x.s, 'st ' + x.s), h('div', null, x.t, x.why ? h('small', null, x.why) : null));
+  function drawList() {
+    const near = a => { const r = ready(a); return a.stage === 'building' ? -1 : ['live', 'review', 'testing'].includes(a.stage) ? 100 : r ? r.n : 0; };
+    const main = R.apps.filter(a => a.stage !== 'bench').sort((a, b) => near(b) - near(a)), bench = R.apps.filter(a => a.stage === 'bench'), ios = /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone;
+    const go = id => e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(id); };
+    const shut = !$('.why[aria-expanded=true]'), why = R.blocker && h('button', { class: 'quiet why', 'aria-expanded': String(!shut), onclick: () => why.setAttribute('aria-expanded', String(why.getAttribute('aria-expanded') !== 'true')) }, R.blocker.title, svg('down', 16), h('span', null, R.blocker.text));
+    const late = L.updated && (missed || days(L.updated) > 8) ? (missed ? 'No connection. ' : '') + 'Last check ' + ago(L.updated) + '.' : '';   // it checks at every change and once a week: silence means all is well
+    $('#all').replaceChildren(...[
+      h('nav', { class: 'list', 'aria-label': 'Apps' }, main.map(a => { const [t, hot] = line(a) || [], r = ready(a), seen = mem('seen-' + a.id), fresh = seen && seen !== key(a); return h('a', { class: 'app', href: '#' + a.id, onclick: go(a.id) }, pic(a.id), h('span', null, h('b', null, a.name, fresh ? h('i', { class: 'new', role: 'img', 'aria-label': 'New since you last opened it' }) : null), t ? h('span', { class: 'quiet' + (hot ? ' hot' : '') }, t) : null), r && a.stage !== 'live' ? h('i', { class: 'n', role: 'img', 'aria-label': r.n + ' of ' + r.of + ' steps to the store' }, r.n + '/' + r.of) : null); })),
+      h('nav', { class: 'bench', 'aria-label': 'More' }, [...bench, R.mac].filter(Boolean).map(a => h('a', { class: 'm', href: '#' + a.id, onclick: go(a.id) }, pic(a.id), h('b', null, a.short || a.name)))),
+      why, late ? h('p', { class: 'quiet foot' }, late) : null, ios ? h('p', { class: 'quiet foot' }, 'To keep it on your phone: Share, then Add to Home Screen.') : null].filter(Boolean));
+  }
+
   function device() { const u = navigator.userAgent, m = /iPhone|iPad|Android [\d.]+|Macintosh|Windows/.exec(u) || ['']; const v = /OS (\d+[_\d]*) like/.exec(u) || /Version\/([\d.]+)/.exec(u); return m[0] + (v ? ' ' + v[1].replace(/_/g, '.') : '') + ', ' + screen.width + '×' + screen.height; }
+  const row = x => h('div', { class: 'r ' + x.s }, svg(x.s), h('div', null, x.t, x.why ? h('span', { class: 'quiet' }, x.why) : null));
 
-  function card(a) {
-    const D = $('#card'), r = ready(a), d = live(a), K = 'test-' + a.id, T = mem(K) || {}; if (T.k !== key(a)) { T.k = key(a); T.a = {}; T.n = ''; }
-    mem('seen-' + a.id, key(a));
-    const say = h('p', { class: 'say', role: 'status' }), note = h('textarea', { placeholder: 'What happened, or what you’d change', 'aria-label': 'Notes', oninput: () => { T.n = note.value; mem(K, T); } }); note.value = T.n || '';
-    const count = h('span'), tally = () => { const v = Object.values(T.a), n = v.length; count.textContent = n ? v.filter(x => x).length + ' good, ' + v.filter(x => !x).length + ' bad' : ver(a); }; tally();
-    const t = (s, i) => { const p = h('button', { class: 'p', 'aria-label': 'Good: ' + s }, icon('ok')), q = h('button', { class: 'q', 'aria-label': 'Bad: ' + s }, icon('no')), set = v => { if (T.a[i] === v) delete T.a[i]; else T.a[i] = v; mem(K, T); paint(); tally(); }, paint = () => { p.setAttribute('aria-pressed', String(T.a[i] === true)); q.setAttribute('aria-pressed', String(T.a[i] === false)); }; p.onclick = () => set(true); q.onclick = () => set(false); paint(); return h('div', { class: 't' }, s, p, q); };
-    const report = async () => {
-      const txt = ['DZG test: ' + a.name + ' ' + ver(a) + (d.hash ? ' (' + d.hash + ')' : ''), device(), ...a.test.map((s, i) => (T.a[i] === true ? '✓ ' : T.a[i] === false ? '✗ ' : '– ') + s), T.n ? 'Notes: ' + T.n : ''].filter(Boolean).join('\n');
-      try { if (navigator.share && /iPhone|iPad|Android/.test(navigator.userAgent)) { await navigator.share({ text: txt }); say.textContent = 'Sent. Claude turns it into bugs here.'; } else { await navigator.clipboard.writeText(txt); say.textContent = 'Copied. Paste it in any Claude chat.'; } }
-      catch (e) { if (e.name === 'AbortError') return; note.value = txt; note.select(); say.textContent = 'Copy the text above and paste it in a Claude chat.'; }
-    };
-    const log = (d.log || a.log || []).filter(x => !/^auto: /.test(x[1])), bugs = d.bugs || [];
-    D.replaceChildren(h('div', { class: 'in' },
-      h('div', { class: 'top' }, h('img', { class: 'ico', src: 'icons/' + a.id + '-s.jpg', alt: '' }), h('div', null, h('div', { class: 'nm', id: 'cn' }, a.name), h('div', { class: 'sub' }, [R.stages[a.stage], ver(a)].filter(Boolean).join(' · ')), h('div', { class: 'sub' }, [a.kind, a.price === 'Free' ? 'will be free' : ''].filter(Boolean).join(' · '))), h('button', { class: 'x', 'aria-label': 'Close', onclick: () => D.close() }, icon('no'))),
-      h('div', { class: 'acts' }, h('a', { class: 'btn go wide', href: href(a), ...(a.private ? out : {}) }, 'Open ' + a.name), (a.links || []).map(([n, u]) => h('a', { class: 'btn wide', href: u }, n))),
-      a.private ? h('p', { class: 'say' }, a.private) : null,
-      h('p', { class: 'nextup gap' }, h('b', null, 'Next: '), a.next),
-      h('h3', null, 'Test this build', count), h('div', { class: 'box' }, a.test.map(t)), note, h('button', { class: 'btn go gap', style: 'width:100%', onclick: report }, 'Send results to Claude'), say,
-      bugs.length ? [h('h3', null, 'Bugs and ideas', h('span', null, bugs.filter(b => b.open).length + ' open')), h('div', { class: 'box' }, [...bugs].sort((x, y) => y.open - x.open || y.n - x.n).slice(0, 20).map(b => h('a', { class: 'row', href: b.url, ...out }, icon(b.open ? (b.idea ? 'n' : 'f') : 'y', 'st ' + (b.open ? (b.idea ? 'n' : 'f') : 'y')), h('div', null, b.t, h('small', null, b.open ? (b.idea ? 'Idea, ' : 'Open, ') + ago(b.at) : 'Fixed ' + ago(b.done))))))] : null,
-      r ? [h('h3', null, 'Store checklist', h('span', null, r.done + ' of ' + r.all.length)), bar(r), h('div', { class: 'box gap' }, r.own.map(row))] : null,
-      (d.checks || []).length ? [h('h3', null, 'Automatic tests', h('span', null, d.tested ? 'ran ' + ago(d.tested) : '')), h('div', { class: 'box' }, d.checks.map(c => row({ t: c.t, s: c.ok ? 'y' : 'f', why: c.why }))), h('img', { class: 'shot', src: DATA + 'shots/' + a.id + '.jpg?' + (d.hash || ''), alt: a.name + ' on an iPhone, build ' + d.build, loading: 'lazy' })] : null,
-      log.length ? [h('h3', null, 'What changed'), h('div', { class: 'box' }, log.slice(0, 10).map(([w, s]) => h('div', { class: 'li' }, s, h('small', null, ago(w)))))] : null));
-    if (!D.open) D.showModal(); D.scrollTop = 0; history.replaceState(null, '', '#' + a.id);
+  function drawOne() {
+    const mac = R.mac && R.mac.id === cur, a = mac ? R.mac : R.apps.find(x => x.id === cur), d = live(a), on = new Set([...one.querySelectorAll('.part.on')].map(x => x.id));
+    const parts = h('div', { class: 'parts' }), say = h('p', { class: 'quiet say', role: 'status' });
+    const part = (id, name, val, ...body) => { const v = h('i', null, val), b = h('button', { 'aria-expanded': String(on.has(id)), onclick: () => b.setAttribute('aria-expanded', String(p.classList.toggle('on'))) }, name, h('span', null, v, svg('down', 16))), p = h('section', { class: 'part' + (on.has(id) ? ' on' : ''), id }, b, h('div', { class: 'fold' }, h('div', null, body))); parts.append(p); return v; };
+    let head;
+    if (mac) {   // DZ Central's download: always the newest version, read from its own release list
+      const phone = /iPhone|iPad|Android|Mobile/.test(navigator.userAgent), send = async () => { try { if (navigator.share) await navigator.share({ title: a.name, url: a.url }); else { await navigator.clipboard.writeText(a.url); say.textContent = 'Link copied. Open it on your Mac.'; } } catch {} };
+      head = [phone ? h('button', { class: 'go', onclick: send }, 'Send to my Mac') : null, phone ? null : h('a', { class: 'go', href: a.url }, 'Download for Mac'), phone ? h('a', { class: 'link quiet', href: a.url }, 'Download it here') : null, say, h('p', { class: 'next' }, a.what), h('p', { class: 'next quiet' }, a.first)];
+    } else {
+      const r = ready(a), K = 'test-' + a.id, T = mem(K) || {}; if (T.k !== key(a)) { T.k = key(a); T.a = {}; T.n = ''; } mem('seen-' + a.id, key(a));
+      head = [a.stage === 'building' ? null : h('a', { class: 'go', href: href(a), ...(a.private ? out : {}) }, 'Open'), a.private ? h('p', { class: 'quiet' }, a.private) : null, (a.links || []).map(([n, u]) => h('a', { class: 'link quiet', href: u }, n)), a.next ? h('p', { class: 'next' }, h('span', { style: 'color:var(--soft)' }, 'Next: '), a.next) : null];
+      const note = h('textarea', { placeholder: 'What happened, or what you’d change', 'aria-label': 'Notes', oninput: () => { T.n = note.value; mem(K, T); } }); note.value = T.n || '';
+      if ((a.test || []).length && a.stage !== 'building') {
+        const tally = () => { const v = Object.values(T.a), bad = v.filter(x => !x).length; count.textContent = v.length + ' of ' + a.test.length + (bad ? ', ' + bad + ' bad' : ''); };
+        const t = (s, i) => { const p = h('button', { class: 'g', 'aria-label': 'Good: ' + s }, svg('ok', 22)), q = h('button', { class: 'q', 'aria-label': 'Bad: ' + s }, svg('no', 22)), paint = () => { p.setAttribute('aria-pressed', String(T.a[i] === true)); q.setAttribute('aria-pressed', String(T.a[i] === false)); }, set = v => { if (T.a[i] === v) delete T.a[i]; else T.a[i] = v; mem(K, T); paint(); tally(); }; p.onclick = () => set(true); q.onclick = () => set(false); paint(); return h('div', { class: 't' }, h('span', null, s), p, q); };
+        const report = async () => {
+          const txt = ['DZG test: ' + a.name + ' ' + ver(a) + (d.hash ? ' (' + d.hash + ')' : ''), device(), ...a.test.map((s, i) => (T.a[i] === true ? '✓ ' : T.a[i] === false ? '✗ ' : '– ') + s), T.n ? 'Notes: ' + T.n : ''].filter(Boolean).join('\n');
+          try { if (navigator.share && /iPhone|iPad|Android/.test(navigator.userAgent)) { await navigator.share({ text: txt }); say.textContent = 'Sent. Claude turns it into bugs here.'; } else { await navigator.clipboard.writeText(txt); say.textContent = 'Copied. Paste it in any Claude chat.'; } }
+          catch (e) { if (e.name === 'AbortError') return; note.value = txt; note.select(); say.textContent = 'Copy the text above and paste it in a Claude chat.'; }
+        };
+        const count = part('test', 'Test this build', '', a.test.map(t), note, h('button', { class: 'go', onclick: report }, 'Send results to Claude'), say); tally();
+      }
+      const bugs = [...(d.bugs || [])].sort((x, y) => y.open - x.open || y.n - x.n), n = bugs.filter(b => b.open).length;
+      if (a.stage !== 'building') part('bugs', 'Bugs and ideas', n ? n + ' open' : 'none', bugs.length ? bugs.slice(0, 20).map(b => { const k = b.open ? (b.idea ? 'n' : 'f') : 'y'; return h('a', { class: 'r ' + k, href: b.url, ...out }, svg(k), h('div', null, b.t, h('span', { class: 'quiet' }, b.open ? (b.idea ? 'Idea, ' : 'Open, ') + ago(b.at) : 'Fixed ' + ago(b.done)))); }) : h('p', { class: 'p quiet' }, 'What you mark as bad lands here.'));
+      if (r) part('store', 'Ready for the store', r.n + ' of ' + r.of, r.own.map(row), r.of > r.own.length ? h('p', { class: 'p quiet' }, 'The other ' + (r.of - r.own.length) + ' steps are the automatic tests' + ((d.checks || []).length ? '.' : ', and nothing runs them on this app yet.')) : null);
+      if ((d.checks || []).length) part('auto', 'Automatic tests', d.checks.filter(c => c.ok).length + ' of ' + d.checks.length, d.checks.map(c => row({ t: c.t, s: c.ok ? 'y' : 'f', why: c.why })), d.tested ? h('p', { class: 'p quiet' }, 'They ran ' + ago(d.tested) + '.') : null, h('img', { class: 'shot', src: DATA + 'shots/' + a.id + '.jpg?' + (d.hash || ''), alt: a.name + ' on an iPhone, build ' + d.build, loading: 'lazy' }));
+      const log = (d.log || a.log || []).filter(x => !/^auto: /.test(x[1])); if (log.length) part('log', 'What changed', ago(log[0][0]), log.slice(0, 10).map(([w, s]) => h('div', { class: 'l' }, s, h('span', { class: 'quiet' }, ago(w)))));
+      part('about', 'About', [a.kind, a.price === 'Free' ? 'will be free' : ''].filter(Boolean).join(', '), h('p', { class: 'p' }, a.what));
+    }
+    const sub = mac ? 'Mac app ' + a.version + ', ' + (a.size / 1e6).toFixed(0) + '\u00a0MB, ' + ago(a.date).replace(/ /g, '\u00a0') : [R.stages[a.stage], ver(a)].filter(Boolean).join(', ').replace(/^(\w+), (\d+\.)/, '$1 $2');
+    one.replaceChildren(h('main', { class: 'page' }, h('div', { class: 'hero' }, pic(a.id), h('div', null, h('h1', { tabindex: '-1' }, a.name), h('p', { class: 'quiet' }, sub))), head.flat().filter(Boolean), mac ? null : parts)); was = sign();
+    document.title = a.name + ' · DZG';
   }
+  const known = id => R && (R.apps.some(a => a.id === id) || (R.mac && R.mac.id === id)), sign = () => JSON.stringify([R.apps.find(a => a.id === cur) || R.mac, L.apps[cur]]);
 
-  // DZ Central's download: always the newest version, read from its own release list
-  function mac(m) {
-    const phone = /iPhone|iPad|Android|Mobile/.test(navigator.userAgent), say = h('p', { class: 'say', role: 'status' });
-    const send = async () => { try { if (navigator.share) await navigator.share({ title: m.name, url: m.url }); else { await navigator.clipboard.writeText(m.url); say.textContent = 'Link copied. Open it on your Mac.'; } } catch {} };
-    return h('article', { class: 'app' },
-      h('div', { class: 'head' }, h('img', { class: 'ico', src: 'icons/' + m.id + '-s.jpg', alt: '' }), h('div', null, h('div', { class: 'nm' }, m.name), h('div', { class: 'sub' }, 'Mac app · ' + m.version), h('div', { class: 'sub' }, (m.size / 1e6).toFixed(0) + ' MB · ' + ago(m.date)))),
-      h('p', { class: 'what' }, m.what),
-      h('div', { class: 'acts' }, phone ? h('button', { class: 'btn go', onclick: send }, 'Send to my Mac') : null, h('a', { class: 'btn' + (phone ? '' : ' go wide'), href: m.url }, phone ? 'Download' : 'Download for Mac')), h('p', { class: 'sub' }, m.first), say);
+  // the list stays underneath while an app's page is on top, so going back shows it under the finger
+  const under = y => { list.hidden = false; list.classList.add('under'); list.style.top = -y + 'px'; }, notUnder = () => { list.classList.remove('under'); list.style.top = ''; };
+  const page = () => location.pathname + location.search;
+  function showOne(id, slide) {
+    listY = slide ? scrollY : listY; cur = id; one.replaceChildren(); drawOne(); one.hidden = false;
+    if (slide && !calm.matches && one.animate) { under(listY); scrollTo(0, 0); one.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,.9,.24,1)' }).onfinish = () => { if (cur && !list.hidden && !one.style.translate) { notUnder(); list.hidden = true; } }; }
+    else { notUnder(); list.hidden = true; scrollTo(0, 0); }
+    if (slide) one.querySelector('h1').focus({ preventScroll: true }); window.navPaint && navPaint();
   }
+  function showList() { const id = cur; cur = null; one.hidden = true; list.hidden = false; notUnder(); drawList(); scrollTo(0, listY); document.title = 'DZG · DZ Games & Apps'; const e = id && list.querySelector('a[href="#' + id + '"]'); e && e.focus({ preventScroll: true, focusVisible: false }); window.navPaint && navPaint(); }
+  function open(id) { if (going || cur) return; history.pushState({ list: 1 }, '', '#' + id); showOne(id, true); }
+  function close() { const from = history.state && history.state.list; showList(); if (from) { going = true; history.back(); setTimeout(() => { going = false; }, 400); } else history.replaceState(null, '', page()); }
+  // opened straight on an app from another page of ours (More > DZ Central): there is no list behind it, so back leaves to where he was
+  const guest = () => !(history.state && history.state.list) && !!window.navFrom && !/\/dzg\//.test(navFrom);
+  window.navSheet = () => cur && !guest() ? { el: one, slide: true, begin: () => under(listY), cancel: () => { notUnder(); list.hidden = true; }, close } : null;
+  const route = () => { going = false; if (!R) return; const id = location.hash.slice(1); if (known(id)) { if (id !== cur) showOne(id); } else if (cur) showList(); };
+  addEventListener('popstate', route); addEventListener('hashchange', route);
+  try { history.scrollRestoration = 'manual'; } catch {}
+  addEventListener('pagehide', () => { try { sessionStorage.setItem('dzg-y', JSON.stringify([cur ? listY : scrollY, cur ? scrollY : 0])); } catch {} });
+
+  const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.text() : Promise.reject(r.status));
   async function newest() {
     const m = R.mac; if (!m || !m.list) return;
-    try { const x = (await get(m.list)).items.find(i => i.name === m.name); if (x && /^https:\/\/github\.com\/danstheproducer\/dzs-releases\//.test(x.url)) Object.assign(m, { version: x.version, url: x.url, size: x.size, date: x.date }); } catch {}
+    try { const x = JSON.parse(await get(m.list)).items.find(i => i.name === m.name); if (x && /^https:\/\/github\.com\/danstheproducer\/dzs-releases\//.test(x.url)) Object.assign(m, { version: x.version, url: x.url, size: x.size, date: x.date }); } catch {}
   }
-
-  function draw() {
-    const store = R.apps.filter(a => a.stage !== 'bench'), bench = R.apps.filter(a => a.stage === 'bench');
-    $('#app').replaceChildren(...[R.blocker ? h('section', { class: 'wait' }, h('b', null, R.blocker.title), h('p', null, R.blocker.text)) : null,
-      h('h2', null, 'Going to the store'), h('section', { class: 'list' }, store.map(tile)),
-      R.mac ? h('h2', null, 'For your Mac') : null, R.mac ? h('section', { class: 'list' }, mac(R.mac)) : null,
-      bench.length ? h('h2', null, 'Workbench') : null, bench.length ? h('section', { class: 'list' }, bench.map(tile)) : null].filter(Boolean));
-    const ios = /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone;
-    $('#foot').replaceChildren(...[h('span', null, 'Updates by itself when an app changes.' + (L.updated ? ' Last check ' + ago(L.updated) + '.' : '')), ios ? h('span', null, 'To keep it on your phone: Share, then Add to Home Screen.') : null].filter(Boolean));
+  let first = true;
+  function show() {
+    if (!cur) drawList(); else if (sign() !== was && document.activeElement.tagName !== 'TEXTAREA') drawOne();
+    if (!first) return; first = false; route();
+    const n = performance.getEntriesByType('navigation')[0]; if (!n || !['back_forward', 'reload'].includes(n.type)) return;   // back from an app, or opened again: same place as before
+    try { const [y, z] = JSON.parse(sessionStorage.getItem('dzg-y')) || [0, 0]; listY = y; scrollTo(0, cur ? z : y); } catch {}
   }
-  const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status));
-  async function load(first) {
-    try { R = await get('apps.json'); } catch { if (first) $('#app').replaceChildren(h('p', { class: 'err' }, 'Couldn’t load the apps. Check your connection and open it again.')); return; }
-    if (first) draw();
-    await Promise.all([get(DATA + 'data.json').then(j => { L = j; }, () => {}), newest()]);
-    draw(); if (first) { const a = R.apps.find(x => x.id === location.hash.slice(1)); if (a) card(a); }
+  async function load() {
+    let t; try { t = await get('apps.json'); R = JSON.parse(t); keep('dzg-apps', t); } catch { if (!R) $('#all').replaceChildren(h('p', { class: 'quiet why' }, 'Couldn’t load the apps. Check your connection and open it again.')); return; }
+    show(); await Promise.all([get(DATA + 'data.json').then(j => { L = JSON.parse(j); missed = false; keep('dzg-data', j); }, () => { missed = true; }), newest()]).catch(() => {}); show();
   }
-  const D = $('#card'); D.addEventListener('click', e => { if (e.target === D) D.close(); }); D.addEventListener('close', () => { history.replaceState(null, '', location.pathname); if (R) draw(); });
-  addEventListener('hashchange', () => { const x = R && R.apps.find(y => y.id === location.hash.slice(1)); if (x && !D.open) card(x); });
-  load(true); let t = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && !D.open && Date.now() - t > 6e4) { t = Date.now(); load(); } });
+  try { const j = keep('dzg-data'); if (j) L = JSON.parse(j); const t = keep('dzg-apps'); if (t) { R = JSON.parse(t); show(); } } catch { R = null; L = { apps: {} }; first = true; }
+  load(); let t = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - t > 6e4) { t = Date.now(); load(); } });
+  if (navigator.serviceWorker) addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(() => {}));
 })();
 </script>
 </body>
