@@ -147,6 +147,39 @@
       "next": "Go through the phrase well and take out any line that comes from a real song."
     },
     {
+      "id": "tripalabra",
+      "name": "Tripalabra",
+      "what": "Everybody puts in three words, and together they make one crossword. Solve it before your friends, each on their own phone.",
+      "stage": "beta",
+      "kind": "Game",
+      "group": "games",
+      "price": "Free",
+      "page": "tripalabra.html",
+      "paths": [
+        "tripalabra.html"
+      ],
+      "store": {
+        "name": ["wip", "Tripalabra is a working title. No other app with it was found"],
+        "texts": ["no", ""],
+        "privacy": ["no", "Needs its page"],
+        "pictures": ["wip", "Taken on simulated phones"],
+        "ios": ["no", ""],
+        "android": ["no", ""],
+        "iphone": ["no", ""],
+        "phone": ["no", ""]
+      },
+      "test": [
+        "The camera opens the code and you are in the game",
+        "Writing your three words is quick",
+        "All the words are in the crossword",
+        "Typing feels instant on the keyboard",
+        "Somebody leaves and comes back to their place",
+        "Going again takes one tap"
+      ],
+      "next": "Play a whole game on real phones, with sound. For the store it needs its own server to connect the players.",
+      "version": "1.0"
+    },
+    {
       "id": "timbiriche",
       "name": "Timbiriche",
       "what": "The notebook game of dots and lines. Close a square and it is yours, two to six players, each on their own phone.",
