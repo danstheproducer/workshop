@@ -10,6 +10,8 @@ This repo is PUBLIC and is Daniel's website: https://danstheproducer.github.io/w
 - `sw.js` keeps the last home and DZG on the phone for when there is no network or it takes more than 0.8 s; the new version is then seen the next time. It touches nothing else. A new shared file that those two pages need goes in its list.
 - The look: one typeface (Onest), ink on white or white on near black by the phone's setting, icons bring the color, pink (`--pink`) only for what is new and for keyboard focus. No boxes, lines or descriptions on the home. Fonts live in `fonts/`, never load them from Google.
 
+- `pull.js` (home and DZG): pull down at the top, hold a moment, and the page is fetched again and reopened. Only in the iPhone's Home Screen window; browsers already do it.
+
 ## The way back: nav.js
 Every page has `<script src="nav.js"></script>` in its head (`../nav.js` from a folder), except the home and any unlisted page. It adds the round button at the top left and the swipe from the edge in the iPhone's Home Screen window. A page leaves room for the button with `.has-nav` in its CSS, hides it with `body.some-state ~ #nav-back`, and says what is open with `window.navSheet`, so that going back closes that first. The button, the title and whatever is at the right share one line of 44 px, 12 px from the top; `--nav-x` is the page's own margin on a phone, and on a computer the button stays in the corner of the window. The top of `nav.js` explains it. In México en vuelo it loads only on the website and shows only on the title screen; the same lines are in the game's source on DANBOT. Never link back to the Workshop in any other way.
 
