@@ -14,6 +14,7 @@
   },
   "mac": {
     "id": "dzcentral",
+    "public": true,
     "name": "DZ Central",
     "what": "The Mac app for the music side. It installs every Dead Zero plug-in and keeps them up to date.",
     "list": "https://raw.githubusercontent.com/danstheproducer/dzs-releases/main/manifest.json",
@@ -48,6 +49,7 @@
   "apps": [
     {
       "id": "mexico",
+      "public": true,
       "name": "México en vuelo",
       "what": "A flight across Mexico through twelve years, 1976 to 2126. Each one plays and looks like the games of its time, and every full cycle brings a better aircraft.",
       "stage": "beta",
@@ -148,6 +150,7 @@
     },
     {
       "id": "tripalabra",
+      "public": true,
       "name": "Tripalabra",
       "what": "Everybody puts in three words, and together they make one crossword or one word search. Solve it before your friends, each on their own phone, or play alone with words written for you.",
       "stage": "beta",
@@ -183,6 +186,7 @@
     },
     {
       "id": "timbiriche",
+      "public": true,
       "name": "Timbiriche",
       "what": "The notebook game of dots and lines. Close a square and it is yours, two to six players, each on their own phone, or you against the machine.",
       "stage": "beta",
@@ -217,6 +221,8 @@
     },
     {
       "id": "hondo",
+      "public": true,
+      "tall": "pics/hondo.webp",
       "name": "Hondo",
       "what": "A possum with his tail on fire falls down a pothole to the center of the Earth, and past it. It never ends and it is different every time. The faster you fall, the brighter he burns.",
       "stage": "beta",
@@ -310,6 +316,7 @@
     },
     {
       "id": "promo",
+      "public": true,
       "name": "Promo",
       "what": "Release cards for Instagram from a song link or your own cover.",
       "stage": "beta",
@@ -340,6 +347,7 @@
     },
     {
       "id": "qr",
+      "public": true,
       "name": "QR",
       "what": "Turns a link or a text into a code that never expires.",
       "stage": "beta",

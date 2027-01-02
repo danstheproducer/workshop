@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workshop">
+<meta name="description" content="Games, music apps and useful tools.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)">
+<title>Workshop</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
+<script src="nav.js"></script>
+</head>
+<body>
+<script>if (location.hash.length > 1) { const h = document.documentElement; h.classList.add('deep'); setTimeout(() => h.classList.remove('deep'), 2500); }   // straight to an app's page: the home is not seen for an instant before it</script>
+<div class="page" id="front">
+  <header class="top"><h1><span>Workshop</span><i aria-hidden="true">Testing</i></h1><button class="side" aria-pressed="false"><b>Test</b></button></header>
+  <!-- written by "node home.js" from dzg/apps.json -->
+  <main class="home" id="home" data-up="../" data-list="../dzg/apps.json" data-here="mexico/ motif.html lyric.html tripalabra.html timbiriche.html hondo.html promo.html qr.html dzg/ icon.svg apple-touch-icon.png fonts/onest.woff2"><section class="games"><h2>Games</h2><div class="row four"><a class="i lead" href="mexico/" data-id="mexico" data-page><span class="pic"><span class="win"><span class="art"><img src="pics/mexico-2076.webp" alt="" class="now"><img class="old" src="pics/mexico-1976.webp" alt=""><u></u></span></span></span><b>México en vuelo</b></a><a class="i" href="tripalabra.html" data-id="tripalabra" data-page><span class="pic"><img src="../dzg/icons/tripalabra-s.jpg" alt=""></span><b>Tripalabra</b></a><a class="i" href="timbiriche.html" data-id="timbiriche" data-page><span class="pic"><img src="../dzg/icons/timbiriche-s.jpg" alt=""></span><b>Timbiriche</b></a><a class="i tall" href="hondo.html" data-id="hondo" data-page><span class="pic"><img src="pics/hondo.webp" alt="" data-s="../dzg/icons/hondo-s.jpg"></span><b>Hondo</b></a></div></section><section><h2>Create</h2><div class="row"><div class="cell"><a class="i" href="motif.html" data-id="motif" data-page><span class="pic"><img src="../dzg/icons/motif-s.jpg" alt=""></span><b>Motif</b></a><button class="hear" aria-label="Play your melody" hidden></button></div><a class="i" href="lyric.html" data-id="lyric" data-page><span class="pic"><img src="../dzg/icons/lyric-s.jpg" alt=""></span><b>Lyric</b></a><a class="i" href="#marea" data-id="marea" data-page><span class="pic"><img src="../dzg/icons/marea-s.jpg" alt=""></span><b>Marea</b></a></div></section><section><h2>Utilities</h2><div class="row"><a class="i" href="promo.html" data-id="promo" data-page><span class="pic"><img src="../dzg/icons/promo-s.jpg" alt=""></span><b>Promo</b></a><a class="i" href="qr.html" data-id="qr" data-page><span class="pic"><img src="../dzg/icons/qr-s.jpg" alt=""></span><b>QR</b></a></div></section><div class="corner"><button class="m more" aria-expanded="false" aria-controls="rest"><span class="pic folder"><img src="../dzg/icons/node-mesh-s.jpg" alt=""><img src="../dzg/icons/pulse-s.jpg" alt=""><img src="../dzg/icons/dzcentral-s.jpg" alt=""><img src="../dzg/icons/dzg-s.jpg" alt=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"></path></svg></span><b>More</b></button><div class="rest" id="rest"><div><a class="m" href="../node-mesh.html" data-id="node-mesh"><span class="pic"><img src="../dzg/icons/node-mesh-s.jpg" alt=""></span><b>Node-mesh</b></a><a class="m" href="../pulse.html" data-id="pulse"><span class="pic"><img src="../dzg/icons/pulse-s.jpg" alt=""></span><b>Pulse</b></a><a class="m" href="#dzcentral" data-id="dzcentral" data-page><span class="pic"><img src="../dzg/icons/dzcentral-s.jpg" alt=""></span><b>DZ Central<i class="kind">Mac</i></b></a><a class="m" href="dzg/" data-id="dzg"><span class="pic"><img src="../dzg/icons/dzg-s.jpg" alt=""></span><b>DZG<i class="kind">to share</i></b></a></div></div></div></main>
+</div>
+<div id="dim"></div>
+<div id="one" role="dialog" aria-modal="true" hidden></div>
+<script src="things.js"></script>
+<script src="page.js"></script>
+<script src="home.js"></script>
+<script src="pull.js"></script>
+</body>
+</html>
